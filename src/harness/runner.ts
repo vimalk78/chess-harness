@@ -119,7 +119,8 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
         : candidate
         ? `${candidate} is not legal in this position.`
         : `I couldn't find a "MOVE: <san>" line in your reply.`;
-    const reask = renderReask(config, game, problem);
+    // A short answer to a re-ask tends to drop the notes, leaving last move's plan in place.
+    const reask = renderReask(config, game, config.keepNotes ? `${problem} ${NOTES_REMINDER}` : problem);
     messages.push({ role: "assistant", content: asSent(res) }, { role: "user", content: reask });
     log.push({ kind: "prompt", text: reask });
     res = await callWithAnalysis();
@@ -133,6 +134,9 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
   log.push({ kind: "note", text: `No legal move after ${reasks + 1} tries; submitting the last answer to the referee.` });
   return withReason({ move: lastAnswer, log }, res);
 }
+
+/** Added to re-asks when the harness keeps notes. */
+export const NOTES_REMINDER = 'Before the MOVE line, write your "NOTES:" line for next move, in a few words.';
 
 /** What the model is told when its reply hit the provider's length limit before giving a move. */
 export const OUT_OF_ROOM =

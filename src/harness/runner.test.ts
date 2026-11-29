@@ -2,7 +2,7 @@ import { Chess } from "chess.js";
 import { describe, expect, it, vi } from "vitest";
 import type { AgentDeps, ChatMessage, GameView, LlmClient, StreamDelta } from "../agents/types";
 import type { HarnessConfig } from "./config";
-import { HARNESSED_PRESET, RAW_PRESET, TACTICAL_PRESET } from "./presets";
+import { HARNESSED_PRESET, PLANNER_NOTES_PRESET, RAW_PRESET, TACTICAL_PRESET } from "./presets";
 import { createHarnessAgent, renderPrompts } from "./runner";
 
 function fakeLlm(replies: string[], reasoning?: string) {
@@ -197,6 +197,24 @@ describe("replies that hit the provider's length limit", () => {
     const res = await run(RAW_PRESET, outOfRoom("Nf3"), view([]));
     expect(res.move).toBe("");
     expect(res.noMoveReason).toMatch(/^your reply hit the limit on reply length before you gave a move; don't analyze everything again/);
+  });
+
+  it("asks for the notes again when the harness keeps notes, so last move's plan isn't left in place", async () => {
+    const calls: ChatMessage[][] = [];
+    const inner = outOfRoom("NOTES: push the c-pawn\nMOVE: Nf3");
+    const llm: LlmClient = { chat: async (req) => (calls.push(req.messages.map((m) => ({ ...m }))), inner.chat(req)) };
+    const res = await run(PLANNER_NOTES_PRESET, llm, view([]));
+    expect(res.move).toBe("Nf3");
+    expect(calls[1].at(-1)!.content).toMatch(/answer briefly\. Before the MOVE line, write your "NOTES:" line for next move, in a few words\. Choose one move/);
+    expect(res.log).toContainEqual({ kind: "notes", text: "push the c-pawn" });
+  });
+
+  it("doesn't ask for notes when the harness keeps none", async () => {
+    const calls: ChatMessage[][] = [];
+    const inner = outOfRoom("MOVE: Nf3");
+    const llm: LlmClient = { chat: async (req) => (calls.push(req.messages.map((m) => ({ ...m }))), inner.chat(req)) };
+    await run(HARNESSED_PRESET, llm, view([]));
+    expect(calls[1].at(-1)!.content).not.toMatch(/NOTES/);
   });
 
   it("gives no reason when the reply still had a move in it", async () => {
