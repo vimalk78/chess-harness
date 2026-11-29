@@ -1,6 +1,6 @@
 # Results summary
 
-13 submitted games, grouped by player and opponent. CI rewrites this file from the results in this folder after each push to main (`npm run results -- --write`), so don't edit it by hand.
+14 submitted games, grouped by player and opponent. CI rewrites this file from the results in this folder after each push to main (`npm run results -- --write`), so don't edit it by hand.
 
 | Player | Opponent | Games | W-D-L | Moves | Accuracy | Avg loss (cp) | Blunders/game | Mistakes/game | Re-asks/game | Stopped | Back-and-forth/game | Longest quiet run | Cost/game |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@
 | Planner + notes · particle-1 (free) | Stockfish 1320 | 1 | 1-0-0 | 46 | 93.0% | 39 | 3.0 | 0.0 | 0.0 | 0 | 0.0 | 5 | $0.00 |
 | Attacker + notes · particle-1 (free) | Stockfish 1320 | 1 | 1-0-0 | 22 | 91.9% | 46 | 1.0 | 1.0 | 0.0 | 0 | 0.0 | 2 | $0.00 |
 | Raw (no harness) · particle-1 (free) | Stockfish 1320 | 2 | 0-0-2 | 23 | 83.3% | 68 | 2.0 | 1.5 | 0.0 | 0 | 1.0 | 9 | $0.00 |
-| Planner + structured · particle-1 (free) | Stockfish 1600 | 1 | 1-0-0 | 48 | 93.9% | 25 | 2.0 | 0.0 | 0.0 | 0 | 2.0 | 3 | $0.00 |
+| Planner + structured · particle-1 (free) | Stockfish 1600 | 2 | 1-0-1 | 42 | 91.5% | 45 | 2.0 | 0.5 | 0.0 | 0 | 2.5 | 4 | $0.00 |
 | Planner + threats · particle-1 (free) | Stockfish 1600 | 1 | 0-0-1 | 67 | 90.5% | 45 | 2.0 | 1.0 | 8.0 | 1 | 12.0 | 10 | $0.00 |
 | Planner + full safety · particle-1 (free) | Stockfish 1600 | 1 | 0-0-1 | 37 | 92.9% | 55 | 1.0 | 1.0 | 4.0 | 0 | 3.0 | 6 | $0.00 |
 | Planner + safety · particle-1 (free) | Stockfish 1600 | 1 | 0-0-1 | 45 | 89.4% | 66 | 1.0 | 2.0 | 6.0 | 2 | 6.0 | 7 | $0.00 |
