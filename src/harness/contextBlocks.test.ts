@@ -1,6 +1,6 @@
 import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
-import { ALL_VARIABLE_NAMES, CONTEXT_BLOCKS, opponentChecks, variableSources, type VariableContext } from "./contextBlocks";
+import { ALL_VARIABLE_NAMES, attackedLandings, CONTEXT_BLOCKS, opponentChecks, variableSources, type VariableContext } from "./contextBlocks";
 import { renderTemplate } from "./template";
 
 function ctx(history: string[], extra: Partial<VariableContext> = {}): VariableContext {
@@ -57,6 +57,26 @@ describe("context blocks", () => {
     expect(v("opponent_checks", ctx(["e4", "e5", "Bc4", "Nc6", "Qh5", "Nf6", "Qxf7#"]))).toMatch(/^none listed: you are in check/);
   });
 
+  it("attacked_landings lists every move onto an attacked square, defended or not, undefended first", () => {
+    const fenAfter = (pgn: string) => {
+      const c = new Chess();
+      c.loadPgn(pgn);
+      return c.fen();
+    };
+    // Planner + threats vs Stockfish 1600, before 11.Bc4?? dxc4.
+    const bc4 = attackedLandings(fenAfter("1. e4 c5 2. Nf3 a6 3. d4 Nf6 4. Nc3 e6 5. Bd3 d5 6. e5 Nfd7 7. Be3 Nc6 8. O-O b6 9. Bg5 Be7 10. Bxe7 Qxe7"));
+    expect(bc4).toContain("- Bc4: attacked by pawn d5; defended by nothing");
+    // Planner + safety vs Stockfish 1600, before 21.Rf4?? exf4: defended, so move_safety missed it.
+    const rf4 = attackedLandings(
+      fenAfter("1. e4 Nc6 2. Nf3 Nf6 3. Nc3 e6 4. d4 Bb4 5. Bd3 Bxc3+ 6. bxc3 d6 7. d5 Na5 8. Bg5 e5 9. O-O Qe7 10. c4 O-O 11. Nd2 h6 12. Be3 Ng4 13. h3 Nxe3 14. fxe3 b6 15. Nf3 Nb7 16. Rb1 g6 17. g4 h5 18. Nd2 Nc5 19. Be2 hxg4 20. hxg4 Qg5"),
+    );
+    expect(rf4).toContain("- Rf4: attacked by pawn e5, queen g5; defended by pawn e3");
+    const lines = rf4.split("\n");
+    const firstDefended = lines.findIndex((l) => !l.endsWith("defended by nothing"));
+    expect(lines.slice(firstDefended).every((l) => !l.endsWith("defended by nothing"))).toBe(true);
+    expect(attackedLandings(new Chess().fen())).toBe("- none: no move puts the moved piece on a square your opponent attacks.");
+  });
+
   it("attacks shows both sides with defenders and flags undefended pieces", () => {
     expect(v("attacks", ctx(FORK))).toBe(
       [
@@ -101,9 +121,9 @@ describe("context blocks", () => {
     expect(v("move_safety", ctx(["e4", "d5", "e5", "f5"]))).toContain("exf6");
   });
 
-  it("every block has a description and a fairness tag; only move_safety is borderline", () => {
+  it("every block has a description and a fairness tag; only the one-move-ahead blocks are borderline", () => {
     for (const b of CONTEXT_BLOCKS) expect(b.description.length).toBeGreaterThan(10);
-    expect(CONTEXT_BLOCKS.filter((b) => b.fairness === "borderline").map((b) => b.name)).toEqual(["move_safety"]);
-    expect(ALL_VARIABLE_NAMES.size).toBe(9 + 13); // 9 game variables (incl. my_notes) + 13 context blocks
+    expect(CONTEXT_BLOCKS.filter((b) => b.fairness === "borderline").map((b) => b.name)).toEqual(["move_safety", "attacked_landings"]);
+    expect(ALL_VARIABLE_NAMES.size).toBe(9 + 14); // 9 game variables (incl. my_notes) + 14 context blocks
   });
 });

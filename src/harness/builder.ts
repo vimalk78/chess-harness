@@ -43,6 +43,7 @@ export const BUILDER_ITEMS: BuilderItemInfo[] = [
   { name: "captures", group: "Facts from the rules", defaultHeading: "Your captures:", multiline: false },
   { name: "checks", group: "Facts from the rules", defaultHeading: "Your checking moves:", multiline: false },
   { name: "opponent_checks", group: "Facts from the rules", defaultHeading: "Your opponent's checking moves if it were their turn now (# = checkmate):", multiline: false },
+  { name: "attacked_landings", group: "Facts from the rules", defaultHeading: "Moves that put the moved piece on a square your opponent attacks (from the rules, one move ahead; pins ignored):", multiline: true },
   { name: "move_safety", group: "Facts from the rules", defaultHeading: "Warning, from the rules (one move ahead):", multiline: false },
   { name: "legal_moves", group: "Your moves", defaultHeading: "Legal moves:", multiline: false },
   { name: "legal_moves_by_piece", group: "Your moves", defaultHeading: "Your legal moves, by piece:", multiline: true },

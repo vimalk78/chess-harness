@@ -111,6 +111,26 @@ export function opponentChecks(fen: string): string {
   return [...mates.map((m) => `${m} <- CHECKMATE`), ...checks.filter((m) => !m.endsWith("#"))].join(", ");
 }
 
+/** Moves whose piece lands on a square the opponent attacks, undefended ones first. Pins are ignored. */
+export function attackedLandings(fen: string): string {
+  const chess = new Chess(fen);
+  const lines: { line: string; undefended: boolean }[] = [];
+  for (const m of chess.moves({ verbose: true })) {
+    if (m.piece === "k") continue; // a king can't move onto an attacked square
+    chess.move(m);
+    const to = m.to as Square;
+    const attackers = chess.attackers(to, other(m.color));
+    const defenders = chess.attackers(to, m.color);
+    if (attackers.length) {
+      const line = `- ${m.san}: attacked by ${squaresLabel(chess, attackers)}; defended by ${squaresLabel(chess, defenders)}`;
+      lines.push({ line, undefended: defenders.length === 0 });
+    }
+    chess.undo();
+  }
+  if (!lines.length) return "- none: no move puts the moved piece on a square your opponent attacks.";
+  return [...lines.filter((l) => l.undefended), ...lines.filter((l) => !l.undefended)].map((l) => l.line).join("\n");
+}
+
 const BASE: (VariableInfo & { value: (ctx: VariableContext) => string })[] = [
   { name: "side", label: "Your side", description: "White or Black.", fairness: "game", value: ({ game }) => colorName(game.myColor) },
   { name: "opponent", label: "Opponent side", description: "White or Black.", fairness: "game", value: ({ game }) => colorName(other(game.myColor)) },
@@ -346,6 +366,14 @@ const BLOCKS: (VariableInfo & { value: (ctx: VariableContext) => string })[] = [
         ? `Moves that leave the moved piece undefended and attacked: ${unsafe.join(", ")}`
         : "No move leaves the moved piece undefended and attacked.";
     },
+  },
+  {
+    name: "attacked_landings",
+    label: "Moves onto attacked squares (borderline)",
+    description:
+      "Every legal move after which the moved piece stands on a square the opponent attacks, with its attackers and defenders there (\"Rf4: attacked by pawn e5; defended by pawn e3\"). Unlike move_safety it includes defended squares, so a piece left where a pawn can take it shows up. Looks one move ahead, so it's marked borderline.",
+    fairness: "borderline",
+    value: ({ game }) => attackedLandings(game.fen),
   },
 ];
 
