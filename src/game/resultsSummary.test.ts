@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ResultFile } from "./resultFile";
-import { aimlessness, summarize, summaryTable } from "./resultsSummary";
+import { aimlessness, playerName, summarize, summaryTable } from "./resultsSummary";
 
 describe("aimlessness", () => {
   it("counts pieces going straight back, per colour", () => {
@@ -33,5 +33,10 @@ describe("summarize", () => {
     expect(rows[0]).toMatchObject({ player: "Planner + notes · m1 (free)", opponent: "Stockfish 1320", games: 2, wins: 0, draws: 0, losses: 2, accuracy: 40, avgLoss: 300, blundersPerGame: 2, costPerGame: 0.5, avgMoves: 2 });
     expect(summarize([file("1-0", sf, side({}))], { engines: true }).map((r) => r.player).sort()).toEqual(["Planner + notes · m1 (free)", "Stockfish 1320"]);
     expect(summaryTable(rows)).toMatch(/\| Planner \+ notes · m1 \(free\) \| Stockfish 1320 \| 2 \| 0-0-2 \|/);
+  });
+
+  it("names the reasoning effort when one was set, so it gets its own row", () => {
+    expect(playerName(side({}) as never)).toBe("Planner + notes · m1 (free)");
+    expect(playerName(side({ effort: "medium" }) as never)).toBe("Planner + notes · m1 (free) · medium effort");
   });
 });

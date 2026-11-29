@@ -53,7 +53,8 @@ const shortModel = (id = "?") => id.replace(/^[^/]*\//, "").replace(/:free$/, " 
 
 export function playerName(s: ResultSide): string {
   if (s.kind === "engine" && s.engine) return `Stockfish ${s.engine.elo ?? "full"}`;
-  if (s.kind === "llm") return `${s.harness?.name ?? "?"} · ${shortModel(s.model)}`;
+  // Effort changes how the model plays, so games at different efforts get their own rows.
+  if (s.kind === "llm") return `${s.harness?.name ?? "?"} · ${shortModel(s.model)}${s.effort ? ` · ${s.effort} effort` : ""}`;
   return "Human";
 }
 
