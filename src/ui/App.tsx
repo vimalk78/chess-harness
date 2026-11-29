@@ -564,6 +564,7 @@ export default function App() {
               localStorage.setItem(LIVE_EVAL_STORAGE, String(on));
             }}
             paused={!!state.thinking && engineLevel(active[state.thinking.color].agentId) !== undefined}
+            started={state.status !== "setup"}
           />
 
           <MoveList history={state.history} result={state.result} />

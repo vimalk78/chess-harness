@@ -48,10 +48,12 @@ interface Props {
   onToggle: (on: boolean) => void;
   /** An engine side is thinking. */
   paused: boolean;
+  /** A game has started (or been loaded): before that the board is just the starting position. */
+  started: boolean;
 }
 
-export function LiveEvalPanel({ history, fen, enabled, onToggle, paused }: Props) {
-  const { current, shown } = useLiveEval(history, fen, enabled, paused);
+export function LiveEvalPanel({ history, fen, enabled, onToggle, paused, started }: Props) {
+  const { current, shown } = useLiveEval(history, fen, enabled && started, paused);
   const over = new Chess(fen).isGameOver();
   const stale = !current && !!shown;
 
@@ -66,14 +68,15 @@ export function LiveEvalPanel({ history, fen, enabled, onToggle, paused }: Props
         <label className="check">
           <input type="checkbox" checked={enabled} onChange={(e) => onToggle(e.target.checked)} /> Live evaluation
         </label>
-        {enabled && shown && !over && (
+        {enabled && !started && <span className="hint">Starts with the game.</span>}
+        {enabled && started && shown && !over && (
           <span className={stale ? "stale" : ""}>
             <strong>{shown.text}</strong> · White's chances {shown.whitePct}%{shown.best ? ` · best ${shown.best}` : ""}
           </span>
         )}
-        {enabled && status && <span className="hint">{status}</span>}
+        {enabled && started && status && <span className="hint">{status}</span>}
       </div>
-      {enabled && (
+      {enabled && started && (
         <>
           <div className="eval-bar" role="img" aria-label={shown ? `White's chances ${shown.whitePct}%` : "No evaluation yet"}>
             <div className="eval-white" style={{ width: `${shown && !over ? shown.whitePct : 50}%` }} />
