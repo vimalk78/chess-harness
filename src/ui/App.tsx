@@ -1,5 +1,6 @@
 import { Chess } from "chess.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { engineLevel } from "../agents/engine";
 import { agentExists, customAgentId, getAgent, harnessConfigFor, isLibraryHarness } from "../agents/registry";
 import type { HarnessConfig, Validation } from "../harness/config";
 import { HARNESSED_PRESET } from "../harness/presets";
@@ -17,6 +18,7 @@ import { buildTranscript } from "../game/transcript";
 import { AgentLog } from "./AgentLog";
 import { Board } from "./Board";
 import { KeyInput } from "./KeyInput";
+import { LiveEvalPanel } from "./LiveEval";
 import { MoveList } from "./MoveList";
 import { SideConfig } from "./SideConfig";
 import { FREE_MODEL_PREFERENCES, withFreeModels } from "./sides";
@@ -27,6 +29,7 @@ import { copyText } from "./clipboard";
 const KEY_STORAGE = "arena.openrouterKey";
 const SIDES_STORAGE = "arena.sides";
 const FREE_ONLY_STORAGE = "arena.freeOnly";
+const LIVE_EVAL_STORAGE = "arena.liveEval";
 
 const DEFAULT_SIDES: Record<Color, Side> = {
   // Free models, so the defaults work on a free OpenRouter account:
@@ -102,6 +105,7 @@ export default function App() {
   const [models, setModels] = useState<ModelInfo[] | null>(null);
   const [modelsError, setModelsError] = useState<string | null>(null);
   const [freeOnly, setFreeOnly] = useState(() => localStorage.getItem(FREE_ONLY_STORAGE) !== "false");
+  const [liveEval, setLiveEval] = useState(() => localStorage.getItem(LIVE_EVAL_STORAGE) !== "false");
   const freeOnlyAtLoad = useRef(freeOnly);
   const [quota, setQuota] = useState<FreeQuota | null>(null);
   const [quotaError, setQuotaError] = useState<string | null>(null);
@@ -551,6 +555,17 @@ export default function App() {
             onHumanMove={humanMove}
           />
 
+          <LiveEvalPanel
+            history={state.history}
+            fen={state.fen}
+            enabled={liveEval}
+            onToggle={(on) => {
+              setLiveEval(on);
+              localStorage.setItem(LIVE_EVAL_STORAGE, String(on));
+            }}
+            paused={!!state.thinking && engineLevel(active[state.thinking.color].agentId) !== undefined}
+          />
+
           <MoveList history={state.history} result={state.result} />
 
           {state.history.length > 0 && (
@@ -636,7 +651,7 @@ export default function App() {
       )}
 
       <footer>
-        The referee only enforces the rules. No chess engine helps an LLM agent: Stockfish only plays as an opponent you choose, and reviews games after they end.
+        The referee only enforces the rules. No chess engine helps an LLM agent: Stockfish only plays as an opponent you choose, shows you (never the agents) a live evaluation, and reviews games after they end.
       </footer>
     </div>
   );

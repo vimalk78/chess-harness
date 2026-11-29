@@ -27,19 +27,29 @@ export function engineLevel(agentId: string): number | null | undefined {
 
 export const engineLabel = (elo: number | null) => `${ENGINE_NAME} · ${elo ? `Elo ${elo}` : "full strength"}`;
 
+function startEngine(): UciEngine {
+  const worker = new Worker(import.meta.env.BASE_URL + ENGINE_SCRIPT);
+  const listeners: ((line: string) => void)[] = [];
+  worker.onmessage = (e: MessageEvent) => {
+    for (const line of String(e.data).split("\n")) if (line) for (const l of listeners) l(line);
+  };
+  return new UciEngine({ send: (c) => worker.postMessage(c), onLine: (l) => listeners.push(l) });
+}
+
 let shared: UciEngine | null = null;
+let watcher: UciEngine | null = null;
 
 /** One engine for the page, started on first use (shared by the engine agents and game reviews). */
 export function browserEngine(): UciEngine {
-  if (!shared) {
-    const worker = new Worker(import.meta.env.BASE_URL + ENGINE_SCRIPT);
-    const listeners: ((line: string) => void)[] = [];
-    worker.onmessage = (e: MessageEvent) => {
-      for (const line of String(e.data).split("\n")) if (line) for (const l of listeners) l(line);
-    };
-    shared = new UciEngine({ send: (c) => worker.postMessage(c), onLine: (l) => listeners.push(l) });
-  }
-  return shared;
+  return (shared ??= startEngine());
+}
+
+/**
+ * A second engine, only for the live evaluation shown to the person watching. Its own worker,
+ * so its searches never queue behind (or change the settings of) an engine side's.
+ */
+export function watcherEngine(): UciEngine {
+  return (watcher ??= startEngine());
 }
 
 /** "12. Nf3 Nc6 13. Bb5" or "12... Nc6 13. Bb5", numbered from the position. */

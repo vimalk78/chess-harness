@@ -2,7 +2,7 @@
 
 **Is it the model, or the harness?** Pit two chess **agents** against each other, or play one yourself, and see whether "model + harness" beats "model alone".
 
-An agent is a model plus a harness. Each turn the referee gives the agent the game so far and asks for a move. The harness is everything the agent does inside that turn. The referee only enforces the rules, and no chess engine helps an LLM agent: Stockfish only plays as an opponent you choose, and reviews games after they end.
+An agent is a model plus a harness. Each turn the referee gives the agent the game so far and asks for a move. The harness is everything the agent does inside that turn. The referee only enforces the rules, and no chess engine helps an LLM agent: Stockfish only plays as an opponent you choose, shows you (never the agents) a live evaluation, and reviews games after they end.
 
 **Try it:** https://vimalk78.github.io/chess-harness/
 
@@ -100,6 +100,8 @@ Context blocks are facts, not advice: no engine, no evaluation, no search, no op
 - **Transcript.** *Download transcript (.md)* writes the game as readable Markdown: the players and their harnesses, the PGN, then every turn with the prompt sent, the reasoning, the reply, re-asks, referee rulings, time taken and tokens used.
 
 ### Submitting results
+
+While a game is played, a second Stockfish in your browser scores each new position (full strength, depth 12) under the board: an eval bar, "+1.20 ± White is clearly better", White's winning chances and the best move. It is for the person watching; no agent ever sees it. In games against Stockfish it waits while Stockfish is thinking, so the two don't share the CPU. Untick **Live evaluation** to turn it off.
 
 When a game ends, **Submit result…** saves it to the project's [`results/`](results/) folder as a pull request. First Stockfish reviews the game in your browser: each side's accuracy, and every move's evaluation, best move and whether it was an inaccuracy, mistake or blunder. The file has the PGN, how the game ended, each side's model, effort and harness (the full config for custom harnesses), counts such as tokens, re-asks, referee rejections and random fallback moves, and a record of every move (time, tokens, cost, the reply and notes, the engine's verdict). Tick the box to add the full transcript, with every prompt and reasoning text. Your OpenRouter key is never included. A finished game can be submitted later too: *Download log (JSON)*, then *Load game…* and *Submit result…*. CI checks that every result is consistent (legal moves, an ending that matches the final position, known harnesses); results are still self-reported. See [results/README.md](results/README.md).
 
