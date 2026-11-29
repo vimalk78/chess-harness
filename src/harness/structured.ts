@@ -46,8 +46,16 @@ export function enforcementNote(level: "json_object" | "prompt"): string {
 /** The name OpenRouter passes on to the provider with the schema. */
 export const SCHEMA_NAME = "chess_move";
 
-/** The JSON schema for this turn: strict (every field required, nothing extra), moves limited to `legalMoves`. */
-export function replySchema(legalMoves: string[], withNotes: boolean): Record<string, unknown> {
+/** Notes limits from this up get the long-notes description (the default limit is 800). */
+const LONG_NOTES_FROM = 1200;
+
+/**
+ * The JSON schema for this turn: strict (every field required, nothing extra), moves limited to `legalMoves`.
+ * `notesMaxChars`: the harness's notes limit when it keeps notes (undefined: no notes field).
+ * Harnesses with a generous limit are asked for fuller notes; the rest keep the short wording.
+ */
+export function replySchema(legalMoves: string[], notesMaxChars?: number): Record<string, unknown> {
+  const withNotes = notesMaxChars !== undefined;
   const legal = { type: "string", enum: legalMoves };
   const text = (description: string) => ({ type: "string", description });
   const properties: Record<string, unknown> = {
@@ -76,7 +84,15 @@ export function replySchema(legalMoves: string[], withNotes: boolean): Record<st
       },
     },
     choice: text("Why you chose your move over the others, in one sentence."),
-    ...(withNotes ? { notes: text("Notes for your next move: your plan, the pawn break you are preparing, threats against you to watch. A few short lines.") } : {}),
+    ...(withNotes
+      ? {
+          notes: text(
+            notesMaxChars >= LONG_NOTES_FROM
+              ? `Notes for your next move, up to about ${Math.round((notesMaxChars * 0.75) / 100) * 100} characters: your plan, your opponent's plan, tactics to watch, ideas you rejected and why, and the pawn structure.`
+              : "Notes for your next move: your plan, the pawn break you are preparing, threats against you to watch. A few short lines.",
+          ),
+        }
+      : {}),
     move: legal,
   };
   return { type: "object", properties, required: Object.keys(properties), additionalProperties: false };

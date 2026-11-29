@@ -65,7 +65,7 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
   const log: LogEntry[] = [{ kind: "prompt", text: system ? `[system]\n${system}\n\n[user]\n${user}` : user }];
 
   const structured = config.replyFormat === "json";
-  const responseFormat = structured ? { name: SCHEMA_NAME, schema: replySchema(game.legalMoves, !!config.keepNotes) } : undefined;
+  const responseFormat = structured ? { name: SCHEMA_NAME, schema: replySchema(game.legalMoves, config.keepNotes ? (config.notesMaxChars ?? DEFAULT_NOTES_MAX_CHARS) : undefined) } : undefined;
   /** The move a reply names: the JSON's "move", or a "MOVE:" line (also the fallback if the JSON is broken). */
   const moveIn = (text: string) => (structured ? (parseStructuredReply(text)?.move ?? extractMove(text)) : extractMove(text));
 

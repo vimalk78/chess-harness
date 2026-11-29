@@ -12,13 +12,16 @@ const reply = {
 
 describe("structured replies", () => {
   it("builds a strict schema with the moves limited to the legal ones", () => {
-    const s = replySchema(["e4", "d4"], true) as { required: string[]; additionalProperties: boolean; properties: Record<string, any> };
+    const s = replySchema(["e4", "d4"], 800) as { required: string[]; additionalProperties: boolean; properties: Record<string, any> };
     expect(s.required).toEqual(["threats", "opponent_best_move", "candidates", "choice", "notes", "move"]);
     expect(s.additionalProperties).toBe(false);
     expect(s.properties.move).toEqual({ type: "string", enum: ["e4", "d4"] });
     expect(s.properties.candidates.items.properties.move.enum).toEqual(["e4", "d4"]);
     expect(s.properties.candidates.items.additionalProperties).toBe(false);
-    expect(replySchema(["e4"], false).required).not.toContain("notes");
+    expect(replySchema(["e4"]).required).not.toContain("notes");
+    expect(s.properties.notes.description).toMatch(/A few short lines\.$/);
+    const long = replySchema(["e4"], 2000) as { properties: Record<string, { description: string }> };
+    expect(long.properties.notes.description).toMatch(/^Notes for your next move, up to about 1500 characters: your plan, your opponent's plan/);
   });
 
   it("reads plain, fenced and wrapped JSON, and refuses replies without a move", () => {
