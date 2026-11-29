@@ -70,6 +70,8 @@ export interface LlmClient {
     model: string;
     messages: ChatMessage[];
     reasoningEffort?: ReasoningEffort;
+    /** Ask for a JSON reply in this shape (OpenRouter's response_format, strict). */
+    responseFormat?: { name: string; schema: Record<string, unknown> };
     signal: AbortSignal;
     /** Called with each streamed piece of reply or reasoning text. */
     onDelta?: (delta: { content?: string; reasoning?: string }) => void;
@@ -84,7 +86,16 @@ export interface ChatResult {
   cutOff?: CutOff;
   /** Set when the provider ended the reply at its length limit (finish_reason "length"). */
   hitTokenLimit?: boolean;
+  /** For a JSON reply: how the format was enforced (see JsonEnforcement). */
+  jsonEnforcement?: JsonEnforcement;
 }
+
+/**
+ * How a JSON reply is enforced, strongest first: a strict JSON schema (structured outputs), JSON
+ * mode (any JSON object), or only the instructions in the prompt. The client uses the strongest
+ * one the model's providers accept.
+ */
+export type JsonEnforcement = "schema" | "json_object" | "prompt";
 
 export interface AgentDeps {
   llm: LlmClient;

@@ -1,4 +1,4 @@
-import type { ChatMessage, ChatResult, LlmClient, ReasoningEffort, Usage } from "../agents/types";
+import type { ChatMessage, ChatResult, JsonEnforcement, LlmClient, ReasoningEffort, Usage } from "../agents/types";
 import { LoopGuard } from "./loopGuard";
 import { abortableSleep, RateLimiter } from "./rateLimiter";
 
@@ -36,6 +36,9 @@ export interface OpenRouterOptions {
 
 export const isFreeModel = (model: string) => model.endsWith(":free");
 
+/** Errors that mean the model's providers don't accept the requested response format. */
+const FORMAT_REFUSED = /requested parameters|response_format|json_schema|json_object|structured output|json mode/i;
+
 /** Calls OpenRouter straight from the browser. The key never goes anywhere else. */
 export class OpenRouterClient implements LlmClient {
   private readonly getKey: () => string;
@@ -45,6 +48,8 @@ export class OpenRouterClient implements LlmClient {
   private readonly now: () => number;
   private readonly onWait: (info: WaitInfo | null) => void;
   private readonly timeoutMs: number;
+  /** The strongest JSON enforcement each model's providers accepted, learnt from refusals. */
+  private readonly jsonLevel = new Map<string, JsonEnforcement>();
 
   constructor(getKey: () => string, fetchFn: FetchFn = (u, i) => fetch(u, i), opts: OpenRouterOptions = {}) {
     this.getKey = getKey;
@@ -60,6 +65,7 @@ export class OpenRouterClient implements LlmClient {
     model: string;
     messages: ChatMessage[];
     reasoningEffort?: ReasoningEffort;
+    responseFormat?: { name: string; schema: Record<string, unknown> };
     signal: AbortSignal;
     onDelta?: (delta: { content?: string; reasoning?: string }) => void;
   }): Promise<ChatResult> {
@@ -73,6 +79,27 @@ export class OpenRouterClient implements LlmClient {
       stream: true,
     };
     if (req.reasoningEffort) body.reasoning = { effort: req.reasoningEffort };
+    // JSON replies: start from the strongest enforcement this model hasn't refused, and step down
+    // (schema, then JSON mode, then the prompt alone) when its providers refuse one.
+    let level: JsonEnforcement | undefined = req.responseFormat ? (this.jsonLevel.get(req.model) ?? "schema") : undefined;
+    const applyLevel = () => {
+      delete body.response_format;
+      delete body.provider;
+      if (!req.responseFormat || !level || level === "prompt") return;
+      body.response_format =
+        level === "schema"
+          ? { type: "json_schema", json_schema: { name: req.responseFormat.name, strict: true, schema: req.responseFormat.schema } }
+          : { type: "json_object" };
+      // Only providers that honour it: otherwise one could silently ignore the format.
+      body.provider = { require_parameters: true };
+    };
+    applyLevel();
+    const stepDown = () => {
+      level = level === "schema" ? "json_object" : "prompt";
+      this.jsonLevel.set(req.model, level);
+      applyLevel();
+    };
+    const withLevel = (r: ChatResult): ChatResult => (level ? { ...r, jsonEnforcement: level } : r);
 
     for (let attempt = 0; ; attempt++) {
       if (isFreeModel(req.model)) {
@@ -115,10 +142,15 @@ export class OpenRouterClient implements LlmClient {
         try {
           const result = await readStream(res, req.model, req.onDelta);
           this.onWait(null);
-          return result;
+          return withLevel(result);
         } catch (err) {
           if (req.signal.aborted) throw err;
           if (timeout.aborted) throw timedOut();
+          // A provider can refuse the format only once the stream has started.
+          if (level && level !== "prompt" && err instanceof Error && FORMAT_REFUSED.test(err.message)) {
+            stepDown();
+            continue;
+          }
           throw err;
         }
       }
@@ -130,6 +162,11 @@ export class OpenRouterClient implements LlmClient {
         if (req.signal.aborted) throw err; // paused/stopped by the user
         if (timeout.aborted) throw timedOut();
         throw new Error(`OpenRouter ${res.status} (${req.model}): unreadable response`);
+      }
+
+      if (level && level !== "prompt" && (res.status === 400 || res.status === 404) && FORMAT_REFUSED.test(`${data.error?.message ?? ""} ${rawDetail(data)}`)) {
+        stepDown();
+        continue;
       }
 
       if (res.status === 429) {
@@ -163,7 +200,7 @@ export class OpenRouterClient implements LlmClient {
         : undefined;
       const out: ChatResult = reasoning ? { text, usage, reasoning } : { text, usage };
       if (data.choices?.[0]?.finish_reason === "length") out.hitTokenLimit = true;
-      return out;
+      return withLevel(out);
     }
   }
 

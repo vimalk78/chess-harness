@@ -103,14 +103,24 @@ export function HarnessEditor({ initial, readOnly, isNew, previewGame, onClose, 
   const asksForAnalysis = /analy[sz]e\s*:/i.test(draft.systemPrompt + draft.turnPrompt);
   const setAnalysis = (rounds: number) =>
     setDraft((d) => {
-      const { analysisRounds: _a, ...rest } = d;
+      const { analysisRounds: _a, replyFormat: _f, ...rest } = d; // ANALYZE lines need text replies
       if (!rounds) return { ...rest, systemPrompt: d.systemPrompt.replace(`\n\n${ANALYSIS_SYSTEM_INSTRUCTIONS}`, "").replace(ANALYSIS_SYSTEM_INSTRUCTIONS, "").trimEnd() };
       const has = /analy[sz]e\s*:/i.test(d.systemPrompt + d.turnPrompt);
       return { ...rest, analysisRounds: rounds, systemPrompt: has ? d.systemPrompt : addAnalysisText(d.systemPrompt) };
     });
 
-  // Notes only work if the prompts ask for a NOTES block and pass {{my_notes}} back.
-  const asksForNotes = /notes\s*:/i.test(draft.systemPrompt + draft.turnPrompt);
+  // JSON replies: the provider enforces the shape (structured.ts). They rule out the analysis board.
+  const setReplyFormat = (json: boolean) =>
+    setDraft((d) => {
+      const { replyFormat: _f, ...rest } = d;
+      if (!json) return rest;
+      const { analysisRounds: _a, ...noAnalysis } = rest;
+      return { ...noAnalysis, replyFormat: "json" };
+    });
+
+  // Notes only work if the prompts ask for a NOTES block and pass {{my_notes}} back. A JSON reply
+  // always has a notes field, so it needs no NOTES instructions.
+  const asksForNotes = draft.replyFormat === "json" || /notes\s*:/i.test(draft.systemPrompt + draft.turnPrompt);
   const notesProblem = !draft.keepNotes
     ? null
     : !used.has("my_notes")
@@ -359,6 +369,19 @@ export function HarnessEditor({ initial, readOnly, isNew, previewGame, onClose, 
                 Before answering, the model can write "ANALYZE: Nxe5 Nxe5 d4" to play out lines; the harness replies with facts from the
                 rules at the end of each line (captures, material, what's attacked, checks, mate). No evaluation: the model picks the lines and
                 judges them. Each round is one more call.
+              </p>
+              <div className="row">
+                <label htmlFor="h-reply">Reply format</label>
+                <select id="h-reply" value={draft.replyFormat ?? "text"} onChange={(e) => setReplyFormat(e.target.value === "json")}>
+                  <option value="text">text, ending with a MOVE: line</option>
+                  <option value="json">JSON (structured)</option>
+                </select>
+              </div>
+              <p className="hint">
+                JSON: the model answers with an object: threats, the opponent's most dangerous move, up to three candidates with the best
+                reply to each, its choice, notes and the move. Each move gets a short summary you can read. Works with every model: enforced
+                as a schema (moves limited to legal ones) where the provider supports it, otherwise JSON mode or the prompt alone, and the
+                log says which. Rules out the analysis board.
               </p>
               {!!draft.analysisRounds && !asksForAnalysis && (
                 <p className="hint warn">

@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
 import type { Color } from "../agents/types";
+import { prettyReply } from "../harness/structured";
 import type { LiveOutput, PanelEntry } from "./useGame";
 
 interface Props {
@@ -131,7 +132,7 @@ function Entry({ entry }: { entry: PanelEntry }) {
               <pre>{entry.reasoning}</pre>
             </details>
           )}
-          <pre>{entry.text || "(empty reply)"}</pre>
+          <pre>{entry.text ? prettyReply(entry.text) : "(empty reply)"}</pre>
           {entry.usage && (
             <div className="usage">
               {entry.usage.promptTokens} in / {entry.usage.completionTokens} out

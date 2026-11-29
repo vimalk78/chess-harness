@@ -12,16 +12,22 @@ import { DEFAULT_NOTES_MAX_CHARS, extractNotes } from "./notes";
 import { formatAnalysis, hasFinalMove, NO_ROUNDS_LEFT, parseAnalyzeRequests } from "./analysis";
 import { renderTemplate } from "./template";
 import { describeCutOff } from "../llm/loopGuard";
+import { enforcementNote, parseStructuredReply, replySchema, replyTemplate, SCHEMA_NAME } from "./structured";
 
 type PromptGame = VariableContext["game"];
 
 /** The exact messages the model receives at the start of a turn (also used by the editor preview). */
 export function renderPrompts(config: HarnessConfig, game: PromptGame): { system: string; user: string } {
   const sources = variableSources({ game });
-  return {
-    system: config.systemPrompt ? renderTemplate(config.systemPrompt, sources) : "",
-    user: renderTemplate(config.turnPrompt, sources),
-  };
+  let system = config.systemPrompt ? renderTemplate(config.systemPrompt, sources) : "";
+  let user = renderTemplate(config.turnPrompt, sources);
+  // JSON replies: the same template for every model, whether or not its provider enforces it.
+  if (config.replyFormat === "json") {
+    const template = replyTemplate(!!config.keepNotes);
+    if (system) system = `${system}\n\n${template}`;
+    else user = `${user}\n\n${template}`;
+  }
+  return { system, user };
 }
 
 export function renderReask(config: HarnessConfig, game: PromptGame, problem: string): string {
@@ -38,8 +44,10 @@ export function createHarnessAgent(config: HarnessConfig, settings: AgentSetting
         const max = config.notesMaxChars ?? DEFAULT_NOTES_MAX_CHARS;
         const responses = result.log.flatMap((e) => (e.kind === "response" ? [e] : [])).reverse();
         const notes =
-          responses.map((r) => extractNotes(r.text, max)).find((n) => n) ??
-          responses.map((r) => extractNotes(r.reasoning ?? "", max)).find((n) => n);
+          config.replyFormat === "json"
+            ? responses.map((r) => parseStructuredReply(r.text)?.notes?.trim().slice(0, max)).find((n) => n)
+            : (responses.map((r) => extractNotes(r.text, max)).find((n) => n) ??
+              responses.map((r) => extractNotes(r.reasoning ?? "", max)).find((n) => n));
         if (notes) result.log.push({ kind: "notes", text: notes });
         else result.log.push({ kind: "note", text: "No NOTES block in the reply; last move's notes are kept." });
       }
@@ -56,12 +64,18 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
   messages.push({ role: "user", content: user });
   const log: LogEntry[] = [{ kind: "prompt", text: system ? `[system]\n${system}\n\n[user]\n${user}` : user }];
 
+  const structured = config.replyFormat === "json";
+  const responseFormat = structured ? { name: SCHEMA_NAME, schema: replySchema(game.legalMoves, !!config.keepNotes) } : undefined;
+  /** The move a reply names: the JSON's "move", or a "MOVE:" line (also the fallback if the JSON is broken). */
+  const moveIn = (text: string) => (structured ? (parseStructuredReply(text)?.move ?? extractMove(text)) : extractMove(text));
+
   const call = async () => {
     game.onStream?.({ start: true });
     const res = await llm.chat({
       model: settings.model,
       messages,
       reasoningEffort: settings.reasoningEffort,
+      ...(responseFormat ? { responseFormat } : {}),
       signal: game.signal,
       onDelta: (d) => game.onStream?.(d),
     });
@@ -69,6 +83,10 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
     log.push({ kind: "response", text: res.text, usage: res.usage, reasoning: res.reasoning, ...(stopped ? { stopped } : {}) });
     if (stopped) log.push({ kind: "note", text: `${stopped} Its tokens and cost aren't known: a stopped stream has no usage report.` });
     if (res.hitTokenLimit) log.push({ kind: "note", text: OUT_OF_ROOM_NOTE });
+    if (res.jsonEnforcement && res.jsonEnforcement !== "schema") {
+      const note = enforcementNote(res.jsonEnforcement);
+      if (!log.some((e) => e.kind === "note" && e.text === note)) log.push({ kind: "note", text: note });
+    }
     return res;
   };
 
@@ -104,7 +122,7 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
   let lastAnswer = "";
   let res = await callWithAnalysis();
   for (let attempt = 0; attempt <= reasks; attempt++) {
-    const candidate = extractMove(res.text);
+    const candidate = moveIn(res.text);
     lastAnswer = candidate ?? res.text.trim().slice(0, 60);
     if (!config.precheck) return withReason({ move: lastAnswer, log }, res);
 
@@ -118,9 +136,12 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
         ? OUT_OF_ROOM
         : candidate
         ? `${candidate} is not legal in this position.`
-        : `I couldn't find a "MOVE: <san>" line in your reply.`;
+        : structured
+          ? `I couldn't read a move from your reply. Answer with the JSON object; its "move" must be one of the legal moves.`
+          : `I couldn't find a "MOVE: <san>" line in your reply.`;
     // A short answer to a re-ask tends to drop the notes, leaving last move's plan in place.
-    const reask = renderReask(config, game, config.keepNotes ? `${problem} ${NOTES_REMINDER}` : problem);
+    // (A JSON reply always has its notes field.)
+    const reask = renderReask(config, game, config.keepNotes && !structured ? `${problem} ${NOTES_REMINDER}` : problem);
     messages.push({ role: "assistant", content: asSent(res) }, { role: "user", content: reask });
     log.push({ kind: "prompt", text: reask });
     res = await callWithAnalysis();

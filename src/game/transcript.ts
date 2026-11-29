@@ -3,6 +3,7 @@
 
 import type { Color, LogEntry } from "../agents/types";
 import type { HarnessConfig } from "../harness/config";
+import { prettyReply } from "../harness/structured";
 import type { SavedGame } from "./savedGame";
 
 const NAME: Record<Color, string> = { w: "White", b: "Black" };
@@ -136,7 +137,7 @@ export function buildTranscript(g: SavedGame, pgn: string): string {
         tokens[c].out += e.usage.completionTokens;
         usage = ` (${n(e.usage.promptTokens)} prompt tokens, ${n(e.usage.completionTokens)} reply tokens)`;
       }
-      parts.push(`**Reply**${usage}:`, "", e.text.trim() ? fence(e.text) : "_(empty)_");
+      parts.push(`**Reply**${usage}:`, "", e.text.trim() ? fence(prettyReply(e.text)) : "_(empty)_");
       return parts.join("\n");
     }
     if (e.kind === "notes") return ["**Notes kept for next move:**", "", fence(e.text)].join("\n");

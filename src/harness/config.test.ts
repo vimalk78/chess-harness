@@ -19,6 +19,8 @@ describe("validateHarness", () => {
     [{ ...good, fallback: "forfeit" }, /fallback/],
     [{ ...good, precheck: "yes" }, /precheck/],
     [{ ...good, systemPrompt: "x".repeat(20_001) }, /longer than/],
+    [{ ...good, replyFormat: "xml" }, /replyFormat/],
+    [{ ...good, replyFormat: "json", analysisRounds: 2 }, /analysis board needs text replies/],
   ])("rejects %#", (input, msg) => {
     const r = validateHarness(input);
     expect(r.ok).toBe(false);

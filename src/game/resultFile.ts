@@ -332,9 +332,19 @@ function checkMoves(raw: unknown, history: string[]): string | null {
     if (m.stopped !== undefined && !isCount(m.stopped)) return `${at}.stopped must be a whole number.`;
     if (m.reply !== undefined && (typeof m.reply !== "string" || m.reply.length > 1000)) return `${at}.reply must be text of at most 1000 characters.`;
     if (m.notes !== undefined && (typeof m.notes !== "string" || m.notes.length > 1000)) return `${at}.notes must be text of at most 1000 characters.`;
+    if (m.structured !== undefined && !isStructured(m.structured)) return `${at}.structured must hold the reply's fields as short texts.`;
     if (m.class !== undefined && !["inaccuracy", "mistake", "blunder"].includes(m.class as string)) return `${at}.class is not inaccuracy, mistake or blunder.`;
   }
   return null;
+}
+
+/** A structured reply as moveRecords stores it: short texts, at most three candidates. */
+function isStructured(x: unknown): boolean {
+  const short = (v: unknown) => typeof v === "string" && v.length <= 400;
+  const allShort = (o: unknown, keys: string[]) => isObj(o) && keys.every((k) => short(o[k]));
+  if (!isObj(x) || !allShort(x, ["threats", "choice", "move"]) || (x.notes !== undefined && !short(x.notes))) return false;
+  if (!allShort(x.opponent_best_move, ["move", "why"])) return false;
+  return Array.isArray(x.candidates) && x.candidates.length <= 3 && x.candidates.every((c) => allShort(c, ["move", "idea", "opponent_best_reply", "verdict"]));
 }
 
 function checkReview(raw: unknown): string | null {

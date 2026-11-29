@@ -2,7 +2,7 @@ import { Chess } from "chess.js";
 import { describe, expect, it, vi } from "vitest";
 import type { AgentDeps, ChatMessage, GameView, LlmClient, StreamDelta } from "../agents/types";
 import type { HarnessConfig } from "./config";
-import { HARNESSED_PRESET, PLANNER_NOTES_PRESET, RAW_PRESET, TACTICAL_PRESET } from "./presets";
+import { HARNESSED_PRESET, PLANNER_NOTES_PRESET, PLANNER_STRUCTURED_PRESET, RAW_PRESET, TACTICAL_PRESET } from "./presets";
 import { createHarnessAgent, renderPrompts } from "./runner";
 
 function fakeLlm(replies: string[], reasoning?: string) {
@@ -222,5 +222,53 @@ describe("replies that hit the provider's length limit", () => {
     const res = await run(RAW_PRESET, llm, view([]));
     expect(res).toMatchObject({ move: "Nf3" });
     expect(res.noMoveReason).toBeUndefined();
+  });
+});
+
+describe("structured (JSON) replies", () => {
+  const json = (move: string, notes = "push the c-pawn") =>
+    JSON.stringify({ threats: "none", opponent_best_move: { move: "Nf6", why: "develops" }, candidates: [{ move, idea: "centre", opponent_best_reply: "e5", verdict: "equal" }], choice: "best", notes, move });
+
+  it("sends the schema with this turn's legal moves, and reads the move and notes from the JSON", async () => {
+    const formats: unknown[] = [];
+    const llm: LlmClient = { chat: async (req) => (formats.push(req.responseFormat), { text: json("e4") }) };
+    const g = view([]);
+    const res = await run(PLANNER_STRUCTURED_PRESET, llm, g);
+    expect(res.move).toBe("e4");
+    expect(res.log).toContainEqual({ kind: "notes", text: "push the c-pawn" });
+    const f = formats[0] as { name: string; schema: { properties: { move: { enum: string[] } } } };
+    expect(f.name).toBe("chess_move");
+    expect(f.schema.properties.move.enum).toEqual(g.legalMoves);
+  });
+
+  it("falls back to a MOVE line when the reply isn't JSON", async () => {
+    const res = await run(PLANNER_STRUCTURED_PRESET, { chat: async () => ({ text: "I'll go with MOVE: d4" }) }, view([]));
+    expect(res.move).toBe("d4");
+  });
+
+  it("re-asks for the JSON when no move can be read, without the NOTES-line reminder", async () => {
+    const calls: ChatMessage[][] = [];
+    let n = 0;
+    const llm: LlmClient = { chat: async (req) => (calls.push(req.messages.map((m) => ({ ...m }))), { text: n++ ? json("Nf3") : "hmm" }) };
+    const res = await run(PLANNER_STRUCTURED_PRESET, llm, view([]));
+    expect(res.move).toBe("Nf3");
+    const reask = calls[1].at(-1)!.content;
+    expect(reask).toMatch(/^I couldn't read a move from your reply\. Answer with the JSON object; its "move" must be one of the legal moves\. Answer with the JSON object again/);
+    expect(reask).not.toMatch(/NOTES/);
+  });
+
+  it("puts the same JSON template in every model's prompt, and notes when the format wasn't enforced", async () => {
+    const { system } = renderPrompts(PLANNER_STRUCTURED_PRESET, view([]));
+    expect(system).toMatch(/Reply with only a JSON object, no other text, in this form \(candidates: up to three\):\n\{"threats":/);
+    expect(system).toMatch(/"notes":"…","move":"<one of your legal moves>"\}$/);
+    const res = await run(PLANNER_STRUCTURED_PRESET, { chat: async () => ({ text: json("e4"), jsonEnforcement: "prompt" }) }, view([]));
+    expect(res.move).toBe("e4");
+    expect(res.log).toContainEqual({ kind: "note", text: "JSON asked for in the prompt only: this model's providers don't support structured outputs." });
+  });
+
+  it("sends no schema for text harnesses", async () => {
+    const formats: unknown[] = [];
+    await run(HARNESSED_PRESET, { chat: async (req) => (formats.push(req.responseFormat), { text: "MOVE: e4" }) }, view([]));
+    expect(formats).toEqual([undefined]);
   });
 });

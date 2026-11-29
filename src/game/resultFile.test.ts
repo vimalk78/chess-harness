@@ -49,6 +49,21 @@ function build(g = game(), extra: object = {}): ResultFile {
 }
 
 describe("result files", () => {
+  it("keeps a structured reply's fields per move, and validates them", () => {
+    const fields = { threats: "none", opponent_best_move: { move: "e5", why: "centre" }, candidates: [{ move: "f3", idea: "?", opponent_best_reply: "e5", verdict: "bad" }], choice: "f3", notes: "n", move: "f3" };
+    const g = game();
+    g.events = g.events.map((e) =>
+      e.t === 1 && e.event.type === "log" ? { ...e, event: { ...e.event, entries: [{ kind: "response" as const, text: JSON.stringify(fields) }] } } : e,
+    );
+    const f = build(g);
+    expect(f.moves![0].structured).toEqual(fields);
+    expect(f.moves![0].reply).toBeUndefined();
+    expect(f.moves![1].structured).toBeUndefined();
+    expect(validateResultFile(f, LIBRARY).ok).toBe(true);
+    const bad = { ...f, moves: f.moves!.map((m, i) => (i ? m : { ...m, structured: { ...fields, candidates: "lots" } })) };
+    expect(validateResultFile(bad, LIBRARY)).toMatchObject({ ok: false, error: expect.stringMatching(/structured/) });
+  });
+
   it("counts requests, tokens, re-asks, rejections, random moves and empty replies per side", () => {
     expect(sideStats(game(), "w")).toEqual({
       requests: 4, promptTokens: 400, completionTokens: 200, costUsd: 0.004, reasks: 1, refereeRejections: 1, randomMoves: 1, emptyReplies: 1, analysisRounds: 0,

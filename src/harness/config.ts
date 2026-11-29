@@ -34,6 +34,11 @@ export interface HarnessConfig {
    */
   analysisRounds?: number;
   /**
+   * "json": the model answers with a JSON object whose shape the provider enforces (threats, the
+   * opponent's best move, candidates, choice, notes, move; see structured.ts). Text when absent.
+   */
+  replyFormat?: "json";
+  /**
    * Set when the turn prompt was made with the editor's builder (a checklist of what the
    * model sees). turnPrompt always holds the generated text; this only lets the editor
    * show the checklist again. Dropped if the two disagree.
@@ -75,6 +80,8 @@ export function validateHarness(input: unknown): Validation {
   if (x.analysisRounds !== undefined && (!Number.isInteger(x.analysisRounds) || (x.analysisRounds as number) < 0 || (x.analysisRounds as number) > 8)) {
     return { ok: false, error: '"analysisRounds" must be a whole number from 0 to 8.' };
   }
+  if (x.replyFormat !== undefined && x.replyFormat !== "text" && x.replyFormat !== "json") return { ok: false, error: '"replyFormat" must be "text" or "json".' };
+  if (x.replyFormat === "json" && x.analysisRounds) return { ok: false, error: "The analysis board needs text replies (ANALYZE lines): turn one of them off." };
   let builder: BuilderSpec | undefined;
   if (x.builder !== undefined) {
     const b = validateBuilder(x.builder);
@@ -96,6 +103,7 @@ export function validateHarness(input: unknown): Validation {
     ...(x.keepNotes ? { keepNotes: true } : {}),
     ...(x.keepNotes && x.notesMaxChars !== undefined ? { notesMaxChars: x.notesMaxChars as number } : {}),
     ...(x.analysisRounds ? { analysisRounds: x.analysisRounds as number } : {}),
+    ...(x.replyFormat === "json" ? { replyFormat: "json" as const } : {}),
     ...(builder ? { builder } : {}),
   };
   return { ok: true, config };

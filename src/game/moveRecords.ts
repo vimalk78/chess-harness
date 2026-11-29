@@ -5,6 +5,7 @@
 // transcript has them.
 
 import type { Color } from "../agents/types";
+import { clipStructured, parseStructuredReply, type StructuredReply } from "../harness/structured";
 import type { SavedGame } from "./savedGame";
 
 export const MAX_REPLY_CHARS = 600;
@@ -34,8 +35,10 @@ export interface MoveRecord {
   emptyReplies?: number;
   /** Calls the app stopped: the model was looping, or far too long (their tokens aren't counted). */
   stopped?: number;
-  /** The last reply's visible text (no reasoning), trimmed. */
+  /** The last reply's visible text (no reasoning), trimmed. Absent when the reply was structured. */
   reply?: string;
+  /** The last reply's fields, when the harness asks for a JSON reply (texts trimmed). */
+  structured?: StructuredReply;
   /** The notes kept after this move, trimmed. */
   notes?: string;
 }
@@ -111,7 +114,9 @@ export function moveRecords(game: SavedGame): MoveRecord[] {
         // One call per attempt the referee saw, plus analysis rounds; the rest were pre-check re-asks.
         if (rec.requests) rec.reasks = Math.max(0, rec.requests - 1 - (rec.rejected?.length ?? 0) - (rec.analysisRounds ?? 0));
         if (hasCost) rec.costUsd = Math.round(cost * 1e6) / 1e6;
-        if (reply) rec.reply = clip(reply, MAX_REPLY_CHARS);
+        const fields = reply.trim().startsWith("{") ? parseStructuredReply(reply) : null;
+        if (fields) rec.structured = clipStructured(fields);
+        else if (reply) rec.reply = clip(reply, MAX_REPLY_CHARS);
         out.push(rec);
         cur = null;
         turnStart = null;
