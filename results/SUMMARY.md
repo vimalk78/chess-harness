@@ -1,6 +1,6 @@
 # Results summary
 
-12 submitted games, grouped by player and opponent. CI rewrites this file from the results in this folder after each push to main (`npm run results -- --write`), so don't edit it by hand.
+13 submitted games, grouped by player and opponent. CI rewrites this file from the results in this folder after each push to main (`npm run results -- --write`), so don't edit it by hand.
 
 | Player | Opponent | Games | W-D-L | Moves | Accuracy | Avg loss (cp) | Blunders/game | Mistakes/game | Re-asks/game | Stopped | Back-and-forth/game | Longest quiet run | Cost/game |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | Planner + safety · particle-1 (free) | Stockfish 1600 | 1 | 0-0-1 | 45 | 89.4% | 66 | 1.0 | 2.0 | 6.0 | 2 | 6.0 | 7 | $0.00 |
 | Planner + notes · particle-1 (free) | Stockfish 1600 | 1 | 0-0-1 | 30 | 87.6% | 86 | 3.0 | 1.0 | 0.0 | 0 | 1.0 | 3 | $0.00 |
 | Attacker + notes · ernie-5.5-flash-preview (free) | Stockfish 1600 | 1 | 0-0-1 | 13 | 86.1% | 98 | 1.0 | 0.0 | 0.0 | 0 | 0.0 | 3 | $0.00 |
+| Planner + structured, long notes · particle-1 (free) | Stockfish 1600 | 1 | 0-0-1 | 17 | 78.9% | 116 | 3.0 | 0.0 | 0.0 | 0 | 0.0 | 2 | $0.00 |
 | Calculator (analysis board) · particle-1 (free) | Stockfish full | 1 | 0-0-1 | 22 | 91.8% | 53 | 1.0 | 1.0 | 0.0 | 0 | 2.0 | 6 | $0.00 |
 
 Moves: own moves per game. Accuracy, avg loss, blunders and mistakes come from Stockfish's review (– when a result has none). Back-and-forth: a piece moving straight back to the square it came from. Longest quiet run: most own moves in a row without a pawn move or capture. Stopped: replies the loop guard cut off.
