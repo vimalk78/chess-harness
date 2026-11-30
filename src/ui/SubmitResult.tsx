@@ -44,6 +44,7 @@ function SideSummary({ title, side }: { title: string; side: ResultSide }) {
           moves{!!s.analysisRounds && ` · ${s.analysisRounds} analysis rounds`}
           {s.emptyReplies > 0 && ` · ${s.emptyReplies} empty replies`}
           {!!s.stoppedReplies && ` · ${s.stoppedReplies} stopped (looping or too long)`}
+          {!!s.moveChecks && ` · ${s.moveChecks} move-check warnings`}
         </div>
       )}
     </div>

@@ -105,6 +105,14 @@ function HarnessCard({ config, selected, side, onUse, onView }: { config: Harnes
             JSON reply
           </span>
         )}
+        {s.moveCheck && (
+          <span
+            className="chip borderline"
+            title="Borderline: after the model picks a move, the harness warns once if the opponent could then mate in one or win material (looks two half-moves ahead)"
+          >
+            Move check ⚠
+          </span>
+        )}
         {!s.usesFen && s.blocks.length === 0 && <span className="chip muted">Moves only (PGN)</span>}
       </div>
       <p className="card-meta">

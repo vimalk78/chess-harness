@@ -39,7 +39,9 @@ export type LogEntry =
   /** Notes the agent keeps for its next move. The referee hands the latest back as GameView.myNotes. */
   | { kind: "notes"; text: string }
   /** Analysis board results sent back to the model (each one is followed by another model call). */
-  | { kind: "analysis"; text: string };
+  | { kind: "analysis"; text: string }
+  /** The harness's move check flagged `move` and told the model (text); one more call follows. */
+  | { kind: "moveCheck"; move: string; text: string };
 
 export interface AgentResult {
   /** SAN or UCI */

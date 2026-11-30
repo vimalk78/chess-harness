@@ -2,7 +2,7 @@ import { Chess } from "chess.js";
 import { describe, expect, it, vi } from "vitest";
 import type { AgentDeps, ChatMessage, GameView, LlmClient, StreamDelta } from "../agents/types";
 import type { HarnessConfig } from "./config";
-import { HARNESSED_PRESET, PLANNER_NOTES_PRESET, PLANNER_STRUCTURED_PRESET, RAW_PRESET, TACTICAL_PRESET } from "./presets";
+import { HARNESSED_PRESET, PLANNER_NOTES_PRESET, PLANNER_STRUCTURED_CHECK_PRESET, PLANNER_STRUCTURED_PRESET, RAW_PRESET, TACTICAL_PRESET } from "./presets";
 import { createHarnessAgent, renderPrompts } from "./runner";
 
 function fakeLlm(replies: string[], reasoning?: string) {
@@ -270,5 +270,63 @@ describe("structured (JSON) replies", () => {
     const formats: unknown[] = [];
     await run(HARNESSED_PRESET, { chat: async (req) => (formats.push(req.responseFormat), { text: "MOVE: e4" }) }, view([]));
     expect(formats).toEqual([undefined]);
+  });
+});
+
+describe("Move check", () => {
+  // 6.Qc4?? exf3 from a batch game: the e4 pawn takes the f3 knight.
+  const QC4 = "rnbqkb1r/ppp1n1pp/8/3P1p2/4p3/2N2N2/PPPPQPPP/R1B1KB1R w KQkq - 2 6";
+  const at = (fen: string): GameView => {
+    const chess = new Chess(fen);
+    return { history: [], fen, legalMoves: chess.moves(), myColor: chess.turn(), previousAttempts: [], signal: new AbortController().signal };
+  };
+  const json = (move: string) => JSON.stringify({ threats: "", opponent_best_move: { move: "", why: "" }, candidates: [], choice: "", notes: "plan", move });
+
+  it("is the only difference between Planner + structured and its move-check version", () => {
+    const { id: _a, name: _b, description: _c, moveCheck, ...withCheck } = PLANNER_STRUCTURED_CHECK_PRESET;
+    const { id: _d, name: _e, description: _f, ...without } = PLANNER_STRUCTURED_PRESET;
+    expect(moveCheck).toBe(true);
+    expect(withCheck).toEqual(without);
+  });
+
+  it("warns once about a move that loses material, and plays the move chosen after the warning", async () => {
+    const { llm, calls } = fakeLlm([json("Qc4"), json("Nd4")]);
+    const res = await run(PLANNER_STRUCTURED_CHECK_PRESET, llm, at(QC4));
+    expect(res.move).toBe("Nd4");
+    expect(calls).toHaveLength(2);
+    expect(calls[1].at(-2)).toEqual({ role: "assistant", content: json("Qc4") });
+    expect(calls[1].at(-1)!.content).toMatch(/^Move check \(from the rules, not an engine\): After Qc4, your opponent can play exf3, taking your knight with a pawn\./);
+    expect(res.log.find((e) => e.kind === "moveCheck")).toMatchObject({ move: "Qc4" });
+  });
+
+  it("lets the model keep its move, without warning again", async () => {
+    const { llm, calls } = fakeLlm([json("Qc4"), json("Qc4")]);
+    const res = await run(PLANNER_STRUCTURED_CHECK_PRESET, llm, at(QC4));
+    expect(res.move).toBe("Qc4");
+    expect(calls).toHaveLength(2);
+  });
+
+  it("checks only once per turn, even if the second choice also loses material", async () => {
+    const { llm, calls } = fakeLlm([json("Qc4"), json("Qb5+")]);
+    expect((await run(PLANNER_STRUCTURED_CHECK_PRESET, llm, at(QC4))).move).toBe("Qb5+");
+    expect(calls).toHaveLength(2);
+  });
+
+  it("stays quiet for a safe move, and is off in harnesses without it", async () => {
+    const safe = fakeLlm([json("Ng5")]);
+    expect((await run(PLANNER_STRUCTURED_CHECK_PRESET, safe.llm, at(QC4))).move).toBe("Ng5");
+    expect(safe.calls).toHaveLength(1);
+    const off = fakeLlm([json("Qc4")]);
+    expect((await run(PLANNER_STRUCTURED_PRESET, off.llm, at(QC4))).move).toBe("Qc4");
+    expect(off.calls).toHaveLength(1);
+  });
+
+  it("doesn't use up the pre-check's re-asks, and works with text replies and no pre-check", async () => {
+    const noReasks = fakeLlm([json("Qc4"), json("Nd4")]);
+    expect((await run({ ...PLANNER_STRUCTURED_CHECK_PRESET, maxReasks: 0 }, noReasks.llm, at(QC4))).move).toBe("Nd4");
+    const text = fakeLlm(["Qc4", "d3"]);
+    const res = await run({ ...RAW_PRESET, moveCheck: true }, text.llm, at(QC4));
+    expect(res.move).toBe("d3");
+    expect(text.calls[1].at(-1)!.content).toMatch(/End with "MOVE: <san>": Qc4 or another legal move\.$/);
   });
 });

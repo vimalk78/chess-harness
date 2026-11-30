@@ -205,6 +205,8 @@ footer { margin-top: 20px; color: var(--muted); font-size: 0.82rem; text-align: 
 
 /* Live streaming output */
 .entry.notes { border-left: 3px solid var(--accent); padding-left: 8px; }
+.entry.move-check { border-left: 3px solid var(--bad); padding-left: 8px; }
+.entry.move-check .notes-label { color: var(--bad); }
 .notes-label { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
 .entry.live { border: 1px dashed var(--accent); padding: 8px; }
 .live-label { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }

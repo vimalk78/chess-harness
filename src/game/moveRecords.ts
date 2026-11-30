@@ -29,6 +29,8 @@ export interface MoveRecord {
   /** Moves the referee rejected this turn. */
   rejected?: string[];
   analysisRounds?: number;
+  /** The harness's move check flagged this move (SAN) and asked again; the move played may still be it. */
+  flagged?: string;
   /** The harness gave up and played a random legal move. */
   random?: true;
   /** Calls that came back empty. */
@@ -102,6 +104,7 @@ export function moveRecords(game: SavedGame): MoveRecord[] {
             }
           }
           if (e.kind === "analysis") cur.analysisRounds = (cur.analysisRounds ?? 0) + 1;
+          if (e.kind === "moveCheck") cur.flagged = e.move;
           if (e.kind === "note" && /random legal move/.test(e.text)) cur.random = true;
           if (e.kind === "notes") cur.notes = clip(e.text, MAX_NOTES_CHARS);
         }
@@ -111,8 +114,8 @@ export function moveRecords(game: SavedGame): MoveRecord[] {
         const rec: MoveRecord = cur && cur.color === event.color ? cur : fresh(event.color);
         rec.san = event.san;
         if (turnStart !== null) rec.thinkMs = Math.max(0, t - turnStart - pausedMs);
-        // One call per attempt the referee saw, plus analysis rounds; the rest were pre-check re-asks.
-        if (rec.requests) rec.reasks = Math.max(0, rec.requests - 1 - (rec.rejected?.length ?? 0) - (rec.analysisRounds ?? 0));
+        // One call per attempt the referee saw, plus analysis rounds and the move check's question; the rest were pre-check re-asks.
+        if (rec.requests) rec.reasks = Math.max(0, rec.requests - 1 - (rec.rejected?.length ?? 0) - (rec.analysisRounds ?? 0) - (rec.flagged ? 1 : 0));
         if (hasCost) rec.costUsd = Math.round(cost * 1e6) / 1e6;
         const fields = reply.trim().startsWith("{") ? parseStructuredReply(reply) : null;
         if (fields) rec.structured = clipStructured(fields);

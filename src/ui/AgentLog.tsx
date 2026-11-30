@@ -159,6 +159,13 @@ function Entry({ entry }: { entry: PanelEntry }) {
         </details>
       );
     }
+    case "moveCheck":
+      return (
+        <div className="entry move-check">
+          <div className="notes-label">Move check on {entry.move}</div>
+          <pre>{entry.text}</pre>
+        </div>
+      );
     case "illegal":
       return <div className="entry illegal">{entry.text}</div>;
     case "turn":

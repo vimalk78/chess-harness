@@ -39,6 +39,12 @@ export interface HarnessConfig {
    */
   replyFormat?: "json";
   /**
+   * Move check: after the model picks a legal move, the harness looks at that move with the rules
+   * (moveCheck.ts). If the opponent could then mate in one or win material, it tells the model once
+   * and lets it keep the move or choose another. Off when absent.
+   */
+  moveCheck?: boolean;
+  /**
    * Set when the turn prompt was made with the editor's builder (a checklist of what the
    * model sees). turnPrompt always holds the generated text; this only lets the editor
    * show the checklist again. Dropped if the two disagree.
@@ -81,6 +87,7 @@ export function validateHarness(input: unknown): Validation {
     return { ok: false, error: '"analysisRounds" must be a whole number from 0 to 8.' };
   }
   if (x.replyFormat !== undefined && x.replyFormat !== "text" && x.replyFormat !== "json") return { ok: false, error: '"replyFormat" must be "text" or "json".' };
+  if (x.moveCheck !== undefined && typeof x.moveCheck !== "boolean") return { ok: false, error: '"moveCheck" must be true or false.' };
   if (x.replyFormat === "json" && x.analysisRounds) return { ok: false, error: "The analysis board needs text replies (ANALYZE lines): turn one of them off." };
   let builder: BuilderSpec | undefined;
   if (x.builder !== undefined) {
@@ -104,6 +111,7 @@ export function validateHarness(input: unknown): Validation {
     ...(x.keepNotes && x.notesMaxChars !== undefined ? { notesMaxChars: x.notesMaxChars as number } : {}),
     ...(x.analysisRounds ? { analysisRounds: x.analysisRounds as number } : {}),
     ...(x.replyFormat === "json" ? { replyFormat: "json" as const } : {}),
+    ...(x.moveCheck ? { moveCheck: true } : {}),
     ...(builder ? { builder } : {}),
   };
   return { ok: true, config };

@@ -12,6 +12,7 @@ import { DEFAULT_NOTES_MAX_CHARS, extractNotes } from "./notes";
 import { formatAnalysis, hasFinalMove, NO_ROUNDS_LEFT, parseAnalyzeRequests } from "./analysis";
 import { renderTemplate } from "./template";
 import { describeCutOff } from "../llm/loopGuard";
+import { checkMove, moveCheckPrompt } from "./moveCheck";
 import { enforcementNote, parseStructuredReply, replySchema, replyTemplate, SCHEMA_NAME } from "./structured";
 
 type PromptGame = VariableContext["game"];
@@ -121,12 +122,40 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
   const reasks = config.precheck ? config.maxReasks : 0;
   let lastAnswer = "";
   let res = await callWithAnalysis();
+
+  // Move check: once per turn, on the first legal move the model names. If the opponent could
+  // then mate or win material, say so and ask again; whatever the model answers next stands.
+  let checked = false;
+  const flagged = async (san: string) => {
+    if (!config.moveCheck || checked) return false;
+    checked = true;
+    const problem = checkMove(game.fen, san);
+    if (!problem) return false;
+    const warning = moveCheckPrompt(san, problem, structured);
+    const text = config.keepNotes && !structured ? `${warning} ${NOTES_REMINDER}` : warning;
+    messages.push({ role: "assistant", content: asSent(res) }, { role: "user", content: text });
+    log.push({ kind: "moveCheck", move: san, text });
+    res = await callWithAnalysis();
+    return true;
+  };
+
   for (let attempt = 0; attempt <= reasks; attempt++) {
     const candidate = moveIn(res.text);
     lastAnswer = candidate ?? res.text.trim().slice(0, 60);
-    if (!config.precheck) return withReason({ move: lastAnswer, log }, res);
+    if (!config.precheck) {
+      const legal = config.moveCheck && candidate ? legalSan(game.fen, candidate) : null;
+      if (legal && (await flagged(legal))) {
+        attempt--; // the warning isn't a re-ask
+        continue;
+      }
+      return withReason({ move: lastAnswer, log }, res);
+    }
 
     const san = candidate ? legalSan(game.fen, candidate) : null;
+    if (san && (await flagged(san))) {
+      attempt--;
+      continue;
+    }
     if (san) return { move: san, log };
     if (attempt === reasks) break;
 

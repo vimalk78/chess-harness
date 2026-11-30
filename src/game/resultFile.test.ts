@@ -71,6 +71,22 @@ describe("result files", () => {
     expect(sideStats(game(), "b")).toMatchObject({ requests: 2, reasks: 0, refereeRejections: 0 });
   });
 
+  it("counts move-check warnings apart from re-asks, and records the flagged move", () => {
+    const g = game();
+    const usage = { promptTokens: 100, completionTokens: 50 };
+    g.events = g.events.map((e) =>
+      e.t === 3 && e.event.type === "log"
+        ? { ...e, event: { ...e.event, entries: [{ kind: "response" as const, text: "MOVE: Qh5", usage }, { kind: "moveCheck" as const, move: "Qh5", text: "Move check: …" }, { kind: "response" as const, text: "MOVE: e5", usage }] } }
+        : e,
+    );
+    expect(sideStats(g, "b")).toMatchObject({ requests: 3, reasks: 0, moveChecks: 1 });
+    const f = build(g);
+    expect(f.moves![1]).toMatchObject({ san: "e5", flagged: "Qh5", reasks: 0, requests: 2 });
+    expect(validateResultFile(JSON.parse(JSON.stringify(f)), LIBRARY).ok).toBe(true);
+    const bad = { ...f, moves: f.moves!.map((m, i) => (i === 1 ? { ...m, flagged: "not a move!" } : m)) };
+    expect(validateResultFile(bad, LIBRARY)).toMatchObject({ ok: false, error: expect.stringMatching(/flagged/) });
+  });
+
   it("builds a file that passes validation, referencing presets by id", () => {
     const f = build(game(), { submittedBy: "  someone  ", comment: "fool's mate" });
     expect(f).toMatchObject({ result: "0-1", termination: "checkmate", plies: 4, submittedBy: "someone", startedAt: "2026-11-27T08:00:00.000Z", finishedAt: "2026-11-27T08:04:00.000Z" });

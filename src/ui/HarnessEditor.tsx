@@ -118,6 +118,12 @@ export function HarnessEditor({ initial, readOnly, isNew, previewGame, onClose, 
       return { ...noAnalysis, replyFormat: "json" };
     });
 
+  const setMoveCheck = (on: boolean) =>
+    setDraft((d) => {
+      const { moveCheck: _m, ...rest } = d;
+      return on ? { ...rest, moveCheck: true } : rest;
+    });
+
   // Notes only work if the prompts ask for a NOTES block and pass {{my_notes}} back. A JSON reply
   // always has a notes field, so it needs no NOTES instructions.
   const asksForNotes = draft.replyFormat === "json" || /notes\s*:/i.test(draft.systemPrompt + draft.turnPrompt);
@@ -329,6 +335,16 @@ export function HarnessEditor({ initial, readOnly, isNew, previewGame, onClose, 
                   </select>
                 </div>
               )}
+              <label className="check">
+                <input type="checkbox" checked={!!draft.moveCheck} onChange={(e) => setMoveCheck(e.target.checked)} />
+                Move check <em className="tag">borderline</em>
+              </label>
+              <p className="hint">
+                After the model picks a legal move, the harness looks at that move with the rules: if the opponent could then mate in one,
+                or take a piece you can't take back or with a cheaper piece, it tells the model once and lets it keep the move or choose
+                another. It looks two half-moves ahead (their capture, your recapture) and uses the usual piece values only to decide
+                whether to warn; it never suggests a move. One more call when it warns.
+              </p>
               <label className="check">
                 <input type="checkbox" checked={!!draft.keepNotes} onChange={(e) => toggleNotes(e.target.checked)} />
                 Keep notes between moves

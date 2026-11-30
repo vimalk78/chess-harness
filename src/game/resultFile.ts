@@ -43,6 +43,8 @@ export interface SideStats {
   emptyReplies: number;
   /** Analysis board rounds used (each one is an extra call). Absent in results from before the analysis board. */
   analysisRounds?: number;
+  /** Moves the harness's move check flagged (each one is an extra call). Absent when the harness has no move check. */
+  moveChecks?: number;
   /** Replies the app stopped because the model was looping or far too long (their tokens aren't counted). */
   stoppedReplies?: number;
 }
@@ -131,10 +133,11 @@ export function sideStats(game: SavedGame, color: Color): SideStats {
       }
       if (e.kind === "note" && /random legal move/.test(e.text)) s.randomMoves++;
       if (e.kind === "analysis") s.analysisRounds++;
+      if (e.kind === "moveCheck") s.moveChecks = (s.moveChecks ?? 0) + 1;
     }
   }
-  // Each move takes one call, plus one per referee rejection and one per analysis round; anything beyond that was a pre-check re-ask.
-  s.reasks = Math.max(0, s.requests - moves - s.refereeRejections - s.analysisRounds);
+  // Each move takes one call, plus one per referee rejection, analysis round and move-check question; anything beyond that was a pre-check re-ask.
+  s.reasks = Math.max(0, s.requests - moves - s.refereeRejections - s.analysisRounds - (s.moveChecks ?? 0));
   if (hasCost) s.costUsd = Math.round(cost * 1e6) / 1e6;
   return s;
 }
@@ -250,7 +253,7 @@ function sideLine(label: string, side: ResultSide): string {
   if (s) {
     parts.push(`${s.requests} requests`, `${(s.promptTokens + s.completionTokens).toLocaleString("en")} tokens`);
     if (s.costUsd !== undefined) parts.push(`$${s.costUsd.toFixed(2)}`);
-    const problems = [s.reasks && count(s.reasks, "re-ask"), s.refereeRejections && `${s.refereeRejections} rejected`, s.randomMoves && count(s.randomMoves, "random move"), s.stoppedReplies && count(s.stoppedReplies, "stopped reply")].filter(Boolean);
+    const problems = [s.reasks && count(s.reasks, "re-ask"), s.refereeRejections && `${s.refereeRejections} rejected`, s.randomMoves && count(s.randomMoves, "random move"), s.stoppedReplies && count(s.stoppedReplies, "stopped reply"), s.moveChecks && count(s.moveChecks, "move-check warning")].filter(Boolean);
     if (problems.length) parts.push(problems.join(", "));
   }
   return parts.join(" · ");
@@ -310,9 +313,9 @@ function checkSide(raw: unknown, name: string, library: HarnessConfig[]): string
     return `${name}.harness "${h.id}" isn't in harnesses/; include its config.`;
   }
   if (!isObj(raw.stats)) return `${name}.stats is missing.`;
-  for (const k of ["requests", "promptTokens", "completionTokens", "reasks", "refereeRejections", "randomMoves", "emptyReplies", "analysisRounds"]) {
+  for (const k of ["requests", "promptTokens", "completionTokens", "reasks", "refereeRejections", "randomMoves", "emptyReplies", "analysisRounds", "moveChecks"]) {
     const n = raw.stats[k];
-    if (k === "analysisRounds" && n === undefined) continue;
+    if ((k === "analysisRounds" || k === "moveChecks") && n === undefined) continue;
     if (!Number.isInteger(n) || (n as number) < 0) return `${name}.stats.${k} must be a whole number.`;
   }
   return null;
@@ -330,6 +333,7 @@ function checkMoves(raw: unknown, history: string[]): string | null {
     if (!isObj(m) || m.ply !== i + 1 || m.san !== history[i] || m.color !== (i % 2 === 0 ? "w" : "b")) return `${at} doesn't match half-move ${i + 1} (${history[i]}) of the PGN.`;
     for (const k of ["requests", "promptTokens", "completionTokens", "reasoningChars", "reasks"]) if (!isCount(m[k])) return `${at}.${k} must be a whole number.`;
     if (m.stopped !== undefined && !isCount(m.stopped)) return `${at}.stopped must be a whole number.`;
+    if (m.flagged !== undefined && (typeof m.flagged !== "string" || !/^[A-Za-z0-9+#=-]{2,10}$/.test(m.flagged))) return `${at}.flagged must be a move in SAN.`;
     if (m.reply !== undefined && (typeof m.reply !== "string" || m.reply.length > 1000)) return `${at}.reply must be text of at most 1000 characters.`;
     if (m.notes !== undefined && (typeof m.notes !== "string" || m.notes.length > 1000)) return `${at}.notes must be text of at most 1000 characters.`;
     if (m.structured !== undefined && !isStructured(m.structured)) return `${at}.structured must hold the reply's fields as short texts.`;

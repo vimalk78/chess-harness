@@ -12,7 +12,7 @@ const raw = {
   ...import.meta.glob<string>("../../harnesses/*", { eager: true, query: "?raw", import: "default" }),
   ...import.meta.glob<string>("../../harnesses/community/*", { eager: true, query: "?raw", import: "default" }),
 };
-const KNOWN_KEYS = new Set(["version", "id", "name", "description", "author", "systemPrompt", "turnPrompt", "reaskPrompt", "precheck", "maxReasks", "fallback", "keepNotes", "notesMaxChars", "analysisRounds", "replyFormat", "builder"]);
+const KNOWN_KEYS = new Set(["version", "id", "name", "description", "author", "systemPrompt", "turnPrompt", "reaskPrompt", "precheck", "maxReasks", "fallback", "keepNotes", "notesMaxChars", "analysisRounds", "replyFormat", "moveCheck", "builder"]);
 
 const files = Object.entries(raw)
   .filter(([p]) => p.endsWith(".json"))
@@ -25,7 +25,7 @@ const files = Object.entries(raw)
 
 describe("harnesses/ folder", () => {
   it("has the built-in presets", () => {
-    expect(PRESETS.map((p) => p.id)).toEqual(["raw", "harnessed", "harnessed-tactics", "harnessed-notes", "facts-as-lists", "attacker", "attacker-notes", "planner-notes", "planner-threats", "planner-safety", "planner-full-safety", "planner-structured", "planner-structured-long-notes", "calculator"]);
+    expect(PRESETS.map((p) => p.id)).toEqual(["raw", "harnessed", "harnessed-tactics", "harnessed-notes", "facts-as-lists", "attacker", "attacker-notes", "planner-notes", "planner-threats", "planner-safety", "planner-full-safety", "planner-structured", "planner-structured-long-notes", "planner-structured-check", "calculator"]);
   });
 
   it("has only .json harness files in community/ (plus its README)", () => {
