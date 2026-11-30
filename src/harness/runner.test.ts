@@ -321,6 +321,15 @@ describe("Move check", () => {
     expect(off.calls).toHaveLength(1);
   });
 
+  it("says nothing about a forced move", async () => {
+    // 35.Kh2 was White's only move, and it allows Qg3#.
+    const forced = at("6k1/1p3pp1/2p4p/p1P2R2/6P1/4q2P/PPQ3K1/6r1 w - - 10 35");
+    expect(forced.legalMoves).toEqual(["Kh2"]);
+    const { llm, calls } = fakeLlm([json("Kh2")]);
+    expect((await run(PLANNER_STRUCTURED_CHECK_PRESET, llm, forced)).move).toBe("Kh2");
+    expect(calls).toHaveLength(1);
+  });
+
   it("doesn't use up the pre-check's re-asks, and works with text replies and no pre-check", async () => {
     const noReasks = fakeLlm([json("Qc4"), json("Nd4")]);
     expect((await run({ ...PLANNER_STRUCTURED_CHECK_PRESET, maxReasks: 0 }, noReasks.llm, at(QC4))).move).toBe("Nd4");

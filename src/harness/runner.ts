@@ -129,6 +129,7 @@ async function playTurn(config: HarnessConfig, settings: AgentSettings, llm: Age
   const flagged = async (san: string) => {
     if (!config.moveCheck || checked) return false;
     checked = true;
+    if (game.legalMoves.length === 1) return false; // forced: nothing to choose instead
     const problem = checkMove(game.fen, san);
     if (!problem) return false;
     const warning = moveCheckPrompt(san, problem, structured);
