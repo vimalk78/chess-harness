@@ -17,5 +17,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/**/*.node.test.ts", "src/env.d.ts"]
+  "include": ["src/**/*.node.test.ts", "src/**/*.node.ts", "src/env.d.ts"]
 }

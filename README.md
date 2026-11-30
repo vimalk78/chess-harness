@@ -105,6 +105,22 @@ While a game is played, a second Stockfish in your browser scores each new posit
 
 When a game ends, **Submit result…** saves it to the project's [`results/`](results/) folder as a pull request. First Stockfish reviews the game in your browser: each side's accuracy, and every move's evaluation, best move and whether it was an inaccuracy, mistake or blunder. The file has the PGN, how the game ended, each side's model, effort and harness (the full config for custom harnesses), counts such as tokens, re-asks, referee rejections and random fallback moves, and a record of every move (time, tokens, cost, the reply and notes, the engine's verdict). Tick the box to add the full transcript, with every prompt and reasoning text. Your OpenRouter key is never included. A finished game can be submitted later too: *Download log (JSON)*, then *Load game…* and *Submit result…*. CI checks that every result is consistent (legal moves, an ending that matches the final position, known harnesses); results are still self-reported. See [results/README.md](results/README.md).
 
+### Playing many games (batch runner)
+
+One game says little: the same harness can win one game and lose the next. `npm run arena` plays a series of games with no browser, using the site's own code (the same referee, harnesses, OpenRouter client and Stockfish build), then reviews each game and writes the same result file and transcript that *Submit result…* makes:
+
+```sh
+export OPENROUTER_API_KEY=sk-or-...
+npm run arena -- --white planner-structured --black stockfish:1600 --model particle-ai/particle-1:free --games 6
+```
+
+- Colours swap every other game (`--no-alternate` keeps them).
+- `--parallel 2` plays two games at once. Each has its own Stockfish; the calls share one free-model rate limit, and free providers may not like several long requests from one key at once, so try 2 before more.
+- With a free model it checks your daily free-model allowance before each game and starts no more below `--min-free` requests (default 100). A game against Stockfish takes about one request per move, typically 30–50.
+- Result files go to `results/`; commit them (or open a pull request) to add them. Full logs go to `batch-logs/` (not committed); open one with *Load game…* to watch the game in the site.
+- API errors pause the game and retry after a minute; after 6 in a row the game is given up and left unfinished. First Ctrl-C finishes the games in progress and starts no more; a second stops at once.
+- Harnesses saved in your browser aren't available here: use a preset id, `community:<id>`, or `stockfish:<1320|1600|2000|2400|full>`. `npm run arena -- --help` lists every option.
+
 ## Code-level agents
 
 For anything a harness config can't express (several calls per move, voting, critique loops), write an agent in code: add a file to `src/agents/` that exports an `AgentDefinition`, then add it to `CODE_AGENTS` in `src/agents/registry.ts`.
