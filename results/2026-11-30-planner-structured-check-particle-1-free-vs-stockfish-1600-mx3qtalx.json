@@ -1,0 +1,2845 @@
+{
+  "format": "chess-agent-arena-result",
+  "version": 1,
+  "startedAt": "2026-11-30T20:51:02.517Z",
+  "finishedAt": "2026-11-30T22:53:42.488Z",
+  "arenaVersion": "dfa090d",
+  "result": "0-1",
+  "termination": "checkmate",
+  "reason": "checkmate",
+  "plies": 86,
+  "pgn": "[Event \"Chess Agent Arena\"]\n[Site \"?\"]\n[Date \"2026.12.01\"]\n[Round \"?\"]\n[White \"Planner + structured + move check · particle-ai/particle-1:free\"]\n[Black \"Stockfish 19 lite · Elo 1600\"]\n[Result \"0-1\"]\n[Termination \"checkmate\"]\n\n1. e4 c5 2. Nf3 g6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Qa5 6. Nb3 Qd8 7. Be3 e5 8. Bc4 Nc6 9. O-O a6 10. f4 d6 11. f5 b5 12. Bd5 Nxd5 13. exd5 Na5 14. f6 Nc4 15. Bc1 h5 16. Ne4 Qb6+ 17. Rf2 Bd7 18. Qd3 Rc8 19. Qf3 a5 20. c3 a4 21. Nbd2 Ne3 22. h3 Nxd5 23. Nf1 Bc6 24. Qg3 Rc7 25. b4 h4 26. Qg5 Rh5 27. Qg4 Bb7 28. Bg5 Rc4 29. Bxh4 Nxc3 30. Nxd6+ Bxd6 31. Qg3 Ne2+ 32. Kh1 Nxg3+ 33. Bxg3 Bxb4 34. Rb1 Rxh3+ 35. Kg1 Rh5 36. Bh2 Bc5 37. Rb2 Rc1 38. Re2 Qc6 39. Kh1 b4 40. Rxe5+ Rxe5 41. Bxe5 Bxf2 42. Bf4 g5 43. Bxc1 Qxg2# 0-1",
+  "white": {
+    "player": "Planner + structured + move check · particle-ai/particle-1:free",
+    "kind": "llm",
+    "model": "particle-ai/particle-1:free",
+    "harness": {
+      "id": "planner-structured-check",
+      "name": "Planner + structured + move check",
+      "source": "preset"
+    },
+    "stats": {
+      "requests": 52,
+      "promptTokens": 121289,
+      "completionTokens": 1357461,
+      "reasks": 2,
+      "refereeRejections": 0,
+      "randomMoves": 0,
+      "emptyReplies": 2,
+      "analysisRounds": 0,
+      "stoppedReplies": 2,
+      "moveChecks": 7,
+      "costUsd": 0
+    }
+  },
+  "black": {
+    "player": "Stockfish 19 lite · Elo 1600",
+    "kind": "engine",
+    "engine": {
+      "id": "stockfish:1600",
+      "name": "Stockfish 19 lite",
+      "elo": 1600
+    }
+  },
+  "moves": [
+    {
+      "ply": 1,
+      "color": "w",
+      "san": "e4",
+      "requests": 1,
+      "promptTokens": 1728,
+      "completionTokens": 653,
+      "reasoningChars": 1188,
+      "reasks": 0,
+      "notes": "Plan: Nf3, Bc4/Bb5, O-O; meet ...c5 with d4; watch ...d5 and ...Nf6; avoid early queen moves.",
+      "thinkMs": 6461,
+      "costUsd": 0,
+      "structured": {
+        "threats": "None yet; Black has no immediate threats. The main issue is to claim the centre and develop quickly.",
+        "opponent_best_move": {
+          "move": "c5",
+          "why": "Sicilian: fights for d4 and the centre, creating an unbalanced game."
+        },
+        "candidates": [
+          {
+            "move": "e4",
+            "idea": "Claim the centre and open lines for the bishop and queen.",
+            "opponent_best_reply": "c5: Sicilian defence, challenging d4.",
+            "verdict": "Good: ambitious, flexible, and keeps initiative."
+          },
+          {
+            "move": "d4",
+            "idea": "Build a broad pawn centre and develop behind it.",
+            "opponent_best_reply": "Nf6: controls e4 and prepares kingside development.",
+            "verdict": "Good, but allows a more solid black setup."
+          },
+          {
+            "move": "Nf3",
+            "idea": "Develop a knight and prepare e4/d4.",
+            "opponent_best_reply": "d5: Black claims central space.",
+            "verdict": "Reasonable, but less forcing than e4."
+          }
+        ],
+        "choice": "1.e4 is the most ambitious classical start: it stakes a central claim and prepares rapid development.",
+        "notes": "Plan: Nf3, Bc4/Bb5, O-O; meet ...c5 with d4; watch ...d5 and ...Nf6; avoid early queen moves.",
+        "move": "e4"
+      },
+      "eval": 28,
+      "best": "e4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 2,
+      "color": "b",
+      "san": "c5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1017,
+      "eval": 38,
+      "best": "e6",
+      "loss": 10,
+      "winDrop": 0.9,
+      "accuracy": 96
+    },
+    {
+      "ply": 3,
+      "color": "w",
+      "san": "Nf3",
+      "requests": 1,
+      "promptTokens": 1852,
+      "completionTokens": 1093,
+      "reasoningChars": 2464,
+      "reasks": 0,
+      "notes": "Plan: Nf3, d4, Nxd4, then Be3/Be2 and O-O. Watch ...Qb6 hitting b2/d4 and ...d5 breaks.",
+      "thinkMs": 7005,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black has no immediate threat; ...d5 and ...Nc6/...Nf6 are next, and ...Qb6 may pressure b2/d4 later.",
+        "opponent_best_move": {
+          "move": "d5",
+          "why": "Challenges e4 immediately and fights for the centre if given a free move."
+        },
+        "candidates": [
+          {
+            "move": "Nf3",
+            "idea": "Develop a knight, control d4/e5, and prepare d4 against the Sicilian.",
+            "opponent_best_reply": "d6: Black prepares ...Nf6 and ...Nc6; White can continue d4.",
+            "verdict": "Best developing move; keeps the initiative and follows the open-Sicilian plan."
+          },
+          {
+            "move": "d4",
+            "idea": "Open the centre at once.",
+            "opponent_best_reply": "cxd4: Black can follow with ...Nc6, and White's queen is not yet well placed after 3.Qxd4.",
+            "verdict": "Premature; better after Nf3."
+          },
+          {
+            "move": "Nc3",
+            "idea": "Develop and control d5.",
+            "opponent_best_reply": "Nc6: Black develops normally; White still needs Nf3/d4.",
+            "verdict": "Playable but less active than Nf3."
+          }
+        ],
+        "choice": "Nf3 is the natural Sicilian move: develop, prepare d4, and keep the queen back.",
+        "notes": "Plan: Nf3, d4, Nxd4, then Be3/Be2 and O-O. Watch ...Qb6 hitting b2/d4 and ...d5 breaks.",
+        "move": "Nf3"
+      },
+      "eval": 45,
+      "best": "Nf3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 4,
+      "color": "b",
+      "san": "g6",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1007,
+      "eval": 49,
+      "best": "e6",
+      "loss": 4,
+      "winDrop": 0.4,
+      "accuracy": 98.4
+    },
+    {
+      "ply": 5,
+      "color": "w",
+      "san": "d4",
+      "requests": 1,
+      "promptTokens": 1874,
+      "completionTokens": 1523,
+      "reasoningChars": 3542,
+      "reasks": 0,
+      "notes": "Plan after d4: if ...cxd4, Nxd4; develop Be3/Be2 and O-O. Watch ...Bg7, ...Nc6, ...Qb6 pressure on d4/b2; prepare c4 or Be3.",
+      "thinkMs": 15847,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black has no immediate threat; he is preparing ...Bg7 and ...Nc6, with pressure on d4/c-file. Watch ...Qb6 hitting b2 and d4 later.",
+        "opponent_best_move": {
+          "move": "Bg7",
+          "why": "Develops the bishop, controls the long diagonal, and supports ...Nc6/...d6 pressure against White's centre."
+        },
+        "candidates": [
+          {
+            "move": "d4",
+            "idea": "Stake a big claim in the centre; if ...cxd4, recapture with Nxd4 and develop smoothly.",
+            "opponent_best_reply": "cxd4: after Nxd4, Black continues ...Bg7 or ...Nc6 while White has gained central space.",
+            "verdict": "Good: central space and active piece play."
+          },
+          {
+            "move": "Nc3",
+            "idea": "Develop a knight and prepare d4.",
+            "opponent_best_reply": "Bg7: Black develops and prepares ...Nc6, keeping the centre under pressure.",
+            "verdict": "Solid but less forcing than d4."
+          },
+          {
+            "move": "c3",
+            "idea": "Prepare d4 with a solid pawn chain.",
+            "opponent_best_reply": "Bg7: Black develops comfortably and may play ...Nc6/...d5.",
+            "verdict": "Reasonable but slower."
+          }
+        ],
+        "choice": "3.d4 is the natural ambitious central move. The d4 pawn is defended by the queen and knight, and after ...cxd4 White recaptures with Nxd4, gaining space and active development.",
+        "notes": "Plan after d4: if ...cxd4, Nxd4; develop Be3/Be2 and O-O. Watch ...Bg7, ...Nc6, ...Qb6 pressure on d4/b2; prepare c4 or Be3.",
+        "move": "d4"
+      },
+      "eval": 51,
+      "best": "d4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 6,
+      "color": "b",
+      "san": "cxd4",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1009,
+      "eval": 41,
+      "best": "cxd4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 7,
+      "color": "w",
+      "san": "Nxd4",
+      "requests": 1,
+      "promptTokens": 1993,
+      "completionTokens": 4357,
+      "reasoningChars": 12691,
+      "reasks": 0,
+      "notes": "After Nxd4 Bg7, play Nc3, Be3/Be2, O-O. Watch ...Nc6 and ...Qb6 pressure on d4/b2; consider c4 or Be3 to support the centre.",
+      "thinkMs": 35465,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's d4-pawn is undefended; no immediate mate threat. Be aware of ...Qa5+ and ...Bg7/...Nc6 pressure on d4.",
+        "opponent_best_move": {
+          "move": "Qa5+",
+          "why": "Checks along the a5-e1 diagonal and may force White to block before finishing development."
+        },
+        "candidates": [
+          {
+            "move": "Nxd4",
+            "idea": "Recapture the central pawn and centralize the knight.",
+            "opponent_best_reply": "Bg7: fianchettoes, pressures d4 and prepares ...Nc6.",
+            "verdict": "Best; White regains the pawn and can develop Nc3/Be3 and castle."
+          },
+          {
+            "move": "Qxd4",
+            "idea": "Recapture with the queen and keep the knight on f3.",
+            "opponent_best_reply": "Nc6: attacks the queen and gains development tempo.",
+            "verdict": "Inferior; the queen is exposed and White loses time."
+          },
+          {
+            "move": "c3",
+            "idea": "Challenge the d4-pawn and prepare to develop the b1-knight.",
+            "opponent_best_reply": "dxc3: trades the d-pawn for the c-pawn and forces Nxc3.",
+            "verdict": "Playable but less precise than Nxd4; White gets less central control."
+          }
+        ],
+        "choice": "Nxd4 is the natural recapture: it removes Black's advanced pawn, centralizes the knight, and keeps the development plan intact. Qxd4 loses time to ...Nc6, while c3 is less ambitious.",
+        "notes": "After Nxd4 Bg7, play Nc3, Be3/Be2, O-O. Watch ...Nc6 and ...Qb6 pressure on d4/b2; consider c4 or Be3 to support the centre.",
+        "move": "Nxd4"
+      },
+      "eval": 34,
+      "best": "Nxd4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 8,
+      "color": "b",
+      "san": "Nf6",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1008,
+      "eval": 45,
+      "best": "Bg7",
+      "loss": 11,
+      "winDrop": 1,
+      "accuracy": 95.6
+    },
+    {
+      "ply": 9,
+      "color": "w",
+      "san": "Nc3",
+      "requests": 1,
+      "promptTokens": 2049,
+      "completionTokens": 3869,
+      "reasoningChars": 10245,
+      "reasks": 0,
+      "notes": "Plan: Be3, Qd2, O-O-O or O-O; pressure d6 and watch ...Nc6, ...Bg7, ...Qb6 hitting d4/b2. If ...Nxe4, recapture with Nxe4 and meet ...Qa5+ calmly.",
+      "thinkMs": 17504,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's Nf6 attacks the undefended e4 pawn; ...Nxe4 wins it, and ...Qa5+ is available while c3 is empty.",
+        "opponent_best_move": {
+          "move": "Nxe4",
+          "why": "wins the loose e4 pawn; White has to defend or recapture accurately."
+        },
+        "candidates": [
+          {
+            "move": "Nc3",
+            "idea": "Develop the knight and defend e4 indirectly, preparing Be3/Qd2 and castling.",
+            "opponent_best_reply": "Bg7: Black develops and pressures d4, but White can continue Be3/Qd2 and O-O-O.",
+            "verdict": "Best: handles the e4 threat while developing naturally."
+          },
+          {
+            "move": "Qd3",
+            "idea": "Defend e4 and develop the queen, preparing Be3.",
+            "opponent_best_reply": "Nc6: develops and hits d4, while the queen is exposed to ...Nb4 ideas.",
+            "verdict": "Playable but brings the queen out early and is less harmonious."
+          },
+          {
+            "move": "e5",
+            "idea": "Attack the Nf6 and gain space in the centre.",
+            "opponent_best_reply": "Qa5+: checks and gains tempo while White must block.",
+            "verdict": "Premature; gives Black useful activity."
+          }
+        ],
+        "choice": "Nc3 develops a piece, protects e4, and makes ...Qa5+ less effective because the knight can block or recapture.",
+        "notes": "Plan: Be3, Qd2, O-O-O or O-O; pressure d6 and watch ...Nc6, ...Bg7, ...Qb6 hitting d4/b2. If ...Nxe4, recapture with Nxe4 and meet ...Qa5+ calmly.",
+        "move": "Nc3"
+      },
+      "eval": 33,
+      "best": "Nc3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 10,
+      "color": "b",
+      "san": "Qa5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1009,
+      "eval": 164,
+      "best": "Nc6",
+      "loss": 131,
+      "winDrop": 11.6,
+      "accuracy": 59,
+      "class": "mistake"
+    },
+    {
+      "ply": 11,
+      "color": "w",
+      "san": "Nb3",
+      "requests": 1,
+      "promptTokens": 2232,
+      "completionTokens": 9601,
+      "reasoningChars": 28261,
+      "reasks": 0,
+      "notes": "After ...Qb6: Be3, Be2/f3, O-O; watch ...Qxb2 answered by Bxb2 and ...Nxe4 by Nxe4. Aim to pressure d6/d5.",
+      "thinkMs": 49287,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Qa5 eyes c3 and a2. Qxc3+ is not a real threat because bxc3 wins the queen, and ...Nxe4 can be met by Nxe4. Black will keep probing with ...Qb6/...Qb4 and develop ...Bg7/...O-O.",
+        "opponent_best_move": {
+          "move": "Qb6",
+          "why": "It hits b2 and the d4-knight, keeping the queen active and trying to create pressure before White finishes development."
+        },
+        "candidates": [
+          {
+            "move": "Nb3",
+            "idea": "Attacks the queen immediately and gains a tempo; the knight also controls a5/c5 and c3 remains defended.",
+            "opponent_best_reply": "Qb6: the queen retreats but keeps hitting b2 and d4.",
+            "verdict": "Best forcing move: White gains time to develop Be3/Be2 and castle comfortably."
+          },
+          {
+            "move": "Be3",
+            "idea": "Develops the bishop and supports the centre while keeping c3 defended.",
+            "opponent_best_reply": "Qb4: harasses b2 and c3, though both are defended.",
+            "verdict": "Solid but less forcing; Black keeps the queen active without being punished."
+          },
+          {
+            "move": "Be2",
+            "idea": "Develops and prepares castling; c3 remains defended.",
+            "opponent_best_reply": "Qb4: pressures b2 and c3.",
+            "verdict": "Safe but less ambitious than forcing the queen back."
+          }
+        ],
+        "choice": "6.Nb3 hits the queen at once, forcing it to move and gaining a developing tempo. The apparent ...Qxc3+ tactic fails to bxc3, winning the queen.",
+        "notes": "After ...Qb6: Be3, Be2/f3, O-O; watch ...Qxb2 answered by Bxb2 and ...Nxe4 by Nxe4. Aim to pressure d6/d5.",
+        "move": "Nb3"
+      },
+      "eval": 164,
+      "best": "Nb3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 12,
+      "color": "b",
+      "san": "Qd8",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1011,
+      "eval": 194,
+      "best": "Qc7",
+      "loss": 30,
+      "winDrop": 2.5,
+      "accuracy": 89.4
+    },
+    {
+      "ply": 13,
+      "color": "w",
+      "san": "Be3",
+      "requests": 1,
+      "promptTokens": 2138,
+      "completionTokens": 6888,
+      "reasoningChars": 19154,
+      "reasks": 0,
+      "notes": "Plan: Be3, Qd2, O-O-O, then pressure d6/d5 and consider h4-h5 or Bh6 against Black's g6 structure. Watch for ...Ng4 hitting Be3 and ...d5 central breaks.",
+      "thinkMs": 46433,
+      "costUsd": 0,
+      "structured": {
+        "threats": "No immediate tactical threat. Black's Nf6 eyes e4 but Nc3 defends it, and Black still needs to develop with ...Bg7, ...O-O and possibly ...d5/...Nc6.",
+        "opponent_best_move": {
+          "move": "Bg7",
+          "why": "Develops the dark bishop, prepares castling, and increases pressure on the centre/e4."
+        },
+        "candidates": [
+          {
+            "move": "Be3",
+            "idea": "Develop the c1-bishop, control d4, and prepare Qd2 and O-O-O.",
+            "opponent_best_reply": "Bg7: Black develops and prepares O-O; White continues Qd2 and O-O-O with a comfortable game.",
+            "verdict": "Good: natural development, keeps initiative, and supports a queenside-castling plan."
+          },
+          {
+            "move": "Be2",
+            "idea": "Develop the f1-bishop and prepare kingside castling.",
+            "opponent_best_reply": "Bg7: Black develops smoothly and will castle; White is solid but less active.",
+            "verdict": "Playable but less ambitious than Be3."
+          },
+          {
+            "move": "Qd2",
+            "idea": "Prepare queenside castling and connect the rooks.",
+            "opponent_best_reply": "Bg7: Black develops and castles; White may have to spend another tempo on Be3.",
+            "verdict": "Reasonable but brings the queen out before the bishop; Be3 is more flexible."
+          }
+        ],
+        "choice": "Be3 develops the worst-placed piece, controls the dark squares, and prepares Qd2/O-O-O. There is no immediate danger on e4 because Nc3 defends it.",
+        "notes": "Plan: Be3, Qd2, O-O-O, then pressure d6/d5 and consider h4-h5 or Bh6 against Black's g6 structure. Watch for ...Ng4 hitting Be3 and ...d5 central breaks.",
+        "move": "Be3"
+      },
+      "eval": 90,
+      "best": "e5",
+      "loss": 104,
+      "winDrop": 8.9,
+      "accuracy": 66.8,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 14,
+      "color": "b",
+      "san": "e5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1011,
+      "eval": 209,
+      "best": "d6",
+      "loss": 119,
+      "winDrop": 10.1,
+      "accuracy": 63.2,
+      "class": "mistake"
+    },
+    {
+      "ply": 15,
+      "color": "w",
+      "san": "Bc4",
+      "requests": 1,
+      "promptTokens": 2386,
+      "completionTokens": 21706,
+      "reasoningChars": 63620,
+      "reasks": 0,
+      "notes": "After Bc4: castle O-O, then Qd2/Rfd1, pressure d5/f7. Watch ...b5 (retreat Bb3), ...Ng4 (answer h3), and keep the e4/d5 tactics in mind; ...d5 is bad while the d-file is controlled.",
+      "thinkMs": 135278,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's ...e5 attacks d4/f4, and Nf6 eyes e4, but Nc3 defends e4. Black may try ...Ng4 hitting Be3, ...b5 chasing the bishop, or ...Bg7/...Be7 and castling. The central break ...d5 is tactically unsafe while White's queen controls the d-file.",
+        "opponent_best_move": {
+          "move": "Ng4",
+          "why": "It attacks Be3 and h2, forcing White to spend a move; ...b5 is also possible to gain space and hit the bishop."
+        },
+        "candidates": [
+          {
+            "move": "Bc4",
+            "idea": "Develop the bishop to an active diagonal, attack f7, prepare O-O, and make ...d5 tactically bad because exd5 Nxd5 Nxd5 Qxd5 can be met by Bxd5/Qxd5.",
+            "opponent_best_reply": "Be7: 9.O-O, White completes development with an active bishop and central pressure.",
+            "verdict": "Best: active development and a concrete deterrent against ...d5."
+          },
+          {
+            "move": "Be2",
+            "idea": "Solid development, preparing kingside castling and keeping the position safe.",
+            "opponent_best_reply": "Bg7: 9.O-O, Black completes development and equalizes comfortably.",
+            "verdict": "Safe but passive; does not exploit Black's central looseness."
+          },
+          {
+            "move": "f4",
+            "idea": "Challenge the e5 pawn and try to open the f-file for an attack.",
+            "opponent_best_reply": "exf4: 9.Bxf4 Bg7, Black develops while White's king remains in the centre.",
+            "verdict": "Ambitious but loosens White's king and gives Black useful play."
+          }
+        ],
+        "choice": "Bc4 is the most ambitious developing move: it activates the bishop, attacks f7, prepares castling, and punishes any ...d5 because White's queen and knight can recapture favourably.",
+        "notes": "After Bc4: castle O-O, then Qd2/Rfd1, pressure d5/f7. Watch ...b5 (retreat Bb3), ...Ng4 (answer h3), and keep the e4/d5 tactics in mind; ...d5 is bad while the d-file is controlled.",
+        "move": "Bc4"
+      },
+      "eval": 177,
+      "best": "Qd2",
+      "loss": 32,
+      "winDrop": 2.6,
+      "accuracy": 88.9
+    },
+    {
+      "ply": 16,
+      "color": "b",
+      "san": "Nc6",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1011,
+      "eval": 173,
+      "best": "Bb4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 17,
+      "color": "w",
+      "san": "O-O",
+      "requests": 1,
+      "promptTokens": 2545,
+      "completionTokens": 8213,
+      "reasoningChars": 23956,
+      "reasks": 0,
+      "notes": "Plan: O-O, then Qd2/Rfd1, pressurize d5/f7. Meet ...b5 with Bb3 and ...Ng4 with h3. Watch ...Nxe4 and ...Qa5+ lines; next target is the d5 outpost.",
+      "thinkMs": 41270,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's Nf6 eyes the e4-pawn (it is defended), and ...b5 can hit the c4-bishop with tempo while ...Ng4 can attack Be3/f2. No immediate mate or winning capture.",
+        "opponent_best_move": {
+          "move": "b5",
+          "why": "Drives the c4-bishop away, gains queenside space, and prepares ...Bb7 and ...b4."
+        },
+        "candidates": [
+          {
+            "move": "O-O",
+            "idea": "Castle kingside, connect the rooks, and keep pressure on f7 with Bc4.",
+            "opponent_best_reply": "b5: White answers Bb3, keeping the bishop safe and maintaining pressure.",
+            "verdict": "Solid and safe; follows the planned development without tactical concession."
+          },
+          {
+            "move": "Nd5",
+            "idea": "Occupy the d5 outpost; if Black takes, exd5 gives White a strong central pawn.",
+            "opponent_best_reply": "Nxd5: after exd5, Black can continue ...Ne7 or ...Qa5+ while White's king is still central.",
+            "verdict": "Playable, but less safe with the king uncastled."
+          },
+          {
+            "move": "Qd2",
+            "idea": "Connect the rooks and prepare Rfd1 or queenside castling, while watching d5.",
+            "opponent_best_reply": "b5: drives the c4-bishop away with tempo and gains queenside space.",
+            "verdict": "Reasonable, but delays king safety."
+          }
+        ],
+        "choice": "Castle now: it safeguards the king, activates the h1-rook, and keeps the position flexible. The d5 outpost can be used next, while ...b5 is met by Bb3.",
+        "notes": "Plan: O-O, then Qd2/Rfd1, pressurize d5/f7. Meet ...b5 with Bb3 and ...Ng4 with h3. Watch ...Nxe4 and ...Qa5+ lines; next target is the d5 outpost.",
+        "move": "O-O"
+      },
+      "eval": 143,
+      "best": "h4",
+      "loss": 30,
+      "winDrop": 2.5,
+      "accuracy": 89.2
+    },
+    {
+      "ply": 18,
+      "color": "b",
+      "san": "a6",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1011,
+      "eval": 238,
+      "best": "d6",
+      "loss": 95,
+      "winDrop": 7.7,
+      "accuracy": 70.5,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 19,
+      "color": "w",
+      "san": "f4",
+      "requests": 1,
+      "promptTokens": 2559,
+      "completionTokens": 26381,
+      "reasoningChars": 79239,
+      "reasks": 0,
+      "notes": "Plan after ...exf4: Bxf4, Qd2, Rad1/Rf3, pressuring d6/f7. Meet ...b5 with Bb3. Watch ...Be7/...Bg7 and avoid unnecessary queen moves; e4 is adequately defended by Nc3.",
+      "thinkMs": 161646,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black prepared ...b5, hitting the c4-bishop and gaining queenside space; ...Be7/...Bg7 will complete development. The e4-pawn is attacked by Nf6 but tactically defended by Nc3.",
+        "opponent_best_move": {
+          "move": "b5",
+          "why": "Drives the active c4-bishop away and starts queenside expansion with ...Bb7."
+        },
+        "candidates": [
+          {
+            "move": "f4",
+            "idea": "Hit e5, open the f-file, and prepare Qd2/Rf3 or Rad1 against the uncastled king.",
+            "opponent_best_reply": "exf4: Bxf4 b5 Bb3 Be7 gives White the more active bishops and removes Black's central e5-pawn.",
+            "verdict": "Best active plan; Black's e5-pawn is put under pressure and White's pieces get good squares."
+          },
+          {
+            "move": "Nd5",
+            "idea": "Centralize and challenge Nf6; if ...Nxd5, recapture and attack the c6-knight.",
+            "opponent_best_reply": "Nxd5: exd5 Ne7 d6 forces the knight back and gives White space, but Black can simplify.",
+            "verdict": "Solid and forcing, but Black can equalize by trading the central knight."
+          },
+          {
+            "move": "Qd2",
+            "idea": "Connect the rooks and prepare Rad1/Rfd1 and f4.",
+            "opponent_best_reply": "b5: Bb3 Be7 lets Black develop comfortably while White is still preparing.",
+            "verdict": "Reasonable but slower; f4 is more vigorous."
+          }
+        ],
+        "choice": "Play f4, attacking e5 and opening lines while Black's king is still in the centre. Nxe4 is not a real threat because Nxe4 wins a piece for Black after the d5 tactics fail.",
+        "notes": "Plan after ...exf4: Bxf4, Qd2, Rad1/Rf3, pressuring d6/f7. Meet ...b5 with Bb3. Watch ...Be7/...Bg7 and avoid unnecessary queen moves; e4 is adequately defended by Nc3.",
+        "move": "f4"
+      },
+      "eval": 225,
+      "best": "Nd5",
+      "loss": 13,
+      "winDrop": 1,
+      "accuracy": 95.6
+    },
+    {
+      "ply": 20,
+      "color": "b",
+      "san": "d6",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1014,
+      "eval": 193,
+      "best": "d6",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 21,
+      "color": "w",
+      "san": "f5",
+      "requests": 1,
+      "promptTokens": 2580,
+      "completionTokens": 27987,
+      "reasoningChars": 81917,
+      "reasks": 0,
+      "notes": "Plan: f5, meet ...gxf5 with exf5 and follow with Nd5/Bd5. If ...Bxf5, exf5 and Rxf5 win material. Watch ...b5, ...exf4 and ...Nxe4; keep Bc4 safe. Next develop Qd2/Rad1 or play Bc5.",
+      "thinkMs": 160642,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black may play ...exf4 (met by Bxf4), ...b5 hitting Bc4, or ...Nxe4; Nxe4 is tactically bad because Nxe4 wins the knight. Nf6 also pressures e4, but it is adequately defended.",
+        "opponent_best_move": {
+          "move": "b5",
+          "why": "gains queenside space, attacks the c4 bishop and prepares ...Na5/...b4 while Black completes development."
+        },
+        "candidates": [
+          {
+            "move": "f5",
+            "idea": "Thematic Sicilian/Dragon break: attacks g6, opens the f-file, and creates tactical pressure on f7.",
+            "opponent_best_reply": "gxf5: 12.exf5 e4 13.Nd5 Nxd5 14.Bxd5 gives White active bishops and the better game.",
+            "verdict": "Best: forces Black to deal with the f-pawn and keeps the initiative."
+          },
+          {
+            "move": "Nd5",
+            "idea": "Challenge Nf6 and use d5 as an outpost for the bishop after exchanges.",
+            "opponent_best_reply": "Nxd5: 12.Bxd5 Be6 13.Bxc6+ bxc6 leads to roughly equal material with White slightly more active.",
+            "verdict": "Solid but less forcing than f5."
+          },
+          {
+            "move": "Qd2",
+            "idea": "Connect the rooks, prepare Rad1/Rf3, and meet ...exf4 with Bxf4.",
+            "opponent_best_reply": "exf4: 12.Bxf4 Be7/O-O leaves White active but gives Black time to consolidate.",
+            "verdict": "Reasonable, but slower and allows Black to finish development."
+          }
+        ],
+        "choice": "11.f5! is the strongest thematic break: it attacks g6, opens the f-file, and if Black captures on f5 White gets a strong passed f-pawn and active bishops. Black's other captures on f5 lose material to exf5/Rxf5.",
+        "notes": "Plan: f5, meet ...gxf5 with exf5 and follow with Nd5/Bd5. If ...Bxf5, exf5 and Rxf5 win material. Watch ...b5, ...exf4 and ...Nxe4; keep Bc4 safe. Next develop Qd2/Rad1 or play Bc5.",
+        "move": "f5"
+      },
+      "eval": 218,
+      "best": "f5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 22,
+      "color": "b",
+      "san": "b5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1014,
+      "eval": 318,
+      "best": "gxf5",
+      "loss": 100,
+      "winDrop": 7.3,
+      "accuracy": 72,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 23,
+      "color": "w",
+      "san": "Bd5",
+      "requests": 1,
+      "promptTokens": 2670,
+      "completionTokens": 24923,
+      "reasoningChars": 74608,
+      "reasks": 0,
+      "notes": "After ...Nxd5 exd5, pressure Nc6 and consider f6 or Bc5. If ...Nxe4, Bxc6+ wins material. Watch ...b4 and ...Nd4; keep the initiative on the kingside/centre.",
+      "thinkMs": 205684,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's last ...b5 attacks the undefended Bc4; ...bxc4 wins a piece, and ...b4 would hit Nc3 and gain queenside space.",
+        "opponent_best_move": {
+          "move": "bxc4",
+          "why": "captures the undefended bishop on c4 and wins material immediately."
+        },
+        "candidates": [
+          {
+            "move": "Bd5",
+            "idea": "Save the attacked bishop actively, attack Nc6 and f7, and occupy the centre.",
+            "opponent_best_reply": "Nxd5: exd5 hits the c6-knight and gives White a strong central pawn.",
+            "verdict": "Good; Black cannot win the bishop, and 12...Nxe4 runs into Bxc6+."
+          },
+          {
+            "move": "Bd3",
+            "idea": "Retreat the bishop while keeping an eye on b5/a6 and prepare Qe2.",
+            "opponent_best_reply": "b4: drives the c3-knight away and gives Black queenside play.",
+            "verdict": "Safe but passive; lets Black seize the initiative."
+          },
+          {
+            "move": "Bxb5",
+            "idea": "Sacrifice the bishop for two pawns and activate the b5-knight with pressure on d6/c7.",
+            "opponent_best_reply": "axb5: Nxb5 leaves White down material without a forced attack.",
+            "verdict": "Speculative; not clearly enough compensation."
+          }
+        ],
+        "choice": "Bd5 is the strongest: it solves the attacked bishop by centralizing, attacks Nc6, and if Black takes it, exd5 gives White a powerful centre and hits the remaining knight.",
+        "notes": "After ...Nxd5 exd5, pressure Nc6 and consider f6 or Bc5. If ...Nxe4, Bxc6+ wins material. Watch ...b4 and ...Nd4; keep the initiative on the kingside/centre.",
+        "move": "Bd5"
+      },
+      "eval": 356,
+      "best": "Bd5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 24,
+      "color": "b",
+      "san": "Nxd5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1018,
+      "eval": 490,
+      "best": "Bd7",
+      "loss": 134,
+      "winDrop": 7.1,
+      "accuracy": 72.6,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 25,
+      "color": "w",
+      "san": "exd5",
+      "requests": 1,
+      "promptTokens": 2503,
+      "completionTokens": 30400,
+      "reasoningChars": 94121,
+      "reasks": 0,
+      "notes": "After ...Na5/Nd4, use Nd4/Bxd4 or Nxd4; keep f5 pressure, target d6/c6, and watch ...Be6 hitting d5 plus ...Qh4 ideas.",
+      "thinkMs": 118865,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's Nd5 attacks the undefended Be3 and Nc3; ...Nxe3 wins the bishop and also hits Qd1/Rf1. White must deal with the knight on d5.",
+        "opponent_best_move": {
+          "move": "Nxe3",
+          "why": "captures the undefended bishop e3 and attacks the queen/rook, leaving Black clearly better if White ignores the knight."
+        },
+        "candidates": [
+          {
+            "move": "exd5",
+            "idea": "Recapture the knight with the pawn, removing both attacks and putting a cramping pawn on d5 that attacks Nc6.",
+            "opponent_best_reply": "Na5: the knight escapes the pawn and hits b3; White can answer 14.Nd4 or 14.Nxa5.",
+            "verdict": "Cleanest: restores material, eliminates ...Nxe3, and forces Black's knight to move."
+          },
+          {
+            "move": "Nxd5",
+            "idea": "Recapture with the c3-knight, centralizing it on d5.",
+            "opponent_best_reply": "Be6: hits the knight on d5 and develops with tempo; White must move the knight again.",
+            "verdict": "Playable but less forcing; Black gets easy play against the centralized knight."
+          },
+          {
+            "move": "Qxd5",
+            "idea": "Centralize the queen and attack the c6-knight.",
+            "opponent_best_reply": "Nb4!: the c6-knight hits the queen on d5 and forces it to move.",
+            "verdict": "Allows Black to gain a tempo on the queen; inferior to exd5."
+          }
+        ],
+        "choice": "exd5 is the most forcing recapture: it removes the knight's threats on Be3/Nc3, restores material, and makes Black spend a move relocating the c6-knight.",
+        "notes": "After ...Na5/Nd4, use Nd4/Bxd4 or Nxd4; keep f5 pressure, target d6/c6, and watch ...Be6 hitting d5 plus ...Qh4 ideas.",
+        "move": "exd5"
+      },
+      "eval": 126,
+      "best": "Nxd5",
+      "loss": 364,
+      "winDrop": 24.5,
+      "accuracy": 32.4,
+      "class": "blunder"
+    },
+    {
+      "ply": 26,
+      "color": "b",
+      "san": "Na5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1015,
+      "eval": 203,
+      "best": "Ne7",
+      "loss": 77,
+      "winDrop": 6.5,
+      "accuracy": 74.7,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 27,
+      "color": "w",
+      "san": "f6",
+      "requests": 1,
+      "promptTokens": 2410,
+      "completionTokens": 14923,
+      "reasoningChars": 44952,
+      "reasks": 0,
+      "notes": "Plan: Qd2, Rf3, then Raf1/Rg3; target e5/d6 and watch ...Be6 and ...g5. Keep f6 and d5 pressure; do not trade Nb3 until f5 is safe.",
+      "thinkMs": 65324,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black’s last ...Na5 hits Nb3, but the real threat is ...Bxf5: bishop c8 and pawn g6 attack f5, which is only defended by Rf1, so ...Bxf5 wins material or the exchange.",
+        "opponent_best_move": {
+          "move": "Bxf5",
+          "why": "The bishop takes f5, backed by the g6-pawn; if Rxf5 then gxf5 wins the exchange, otherwise Black wins a pawn."
+        },
+        "candidates": [
+          {
+            "move": "f6",
+            "idea": "Save the attacked f5-pawn by advancing it, fix a wedge on f6, open the f-file for Rf1, and cramp Black’s king in the centre.",
+            "opponent_best_reply": "Qc7: Black moves the queen off d8 and prepares ...Bd7/...Be6; White continues Qd2 and Rf3 with a bind.",
+            "verdict": "Best: it removes the ...Bxf5 threat and keeps strong pressure."
+          },
+          {
+            "move": "Nxa5",
+            "idea": "Trade off the knight on a5 and remove the attacker of Nb3.",
+            "opponent_best_reply": "Qxa5: recaptures and activates the queen; f5 is still under ...Bxf5 pressure.",
+            "verdict": "Equal knight trade, but it ignores the main ...Bxf5 threat."
+          },
+          {
+            "move": "fxg6",
+            "idea": "Take the g6-pawn that supports ...Bxf5 and open the f-file if Black recaptures with the f-pawn.",
+            "opponent_best_reply": "hxg6: recaptures and keeps f7 intact; White has only traded f-pawn for g-pawn.",
+            "verdict": "Playable but less cramping and less forceful than f6."
+          }
+        ],
+        "choice": "14.f6! is the cleanest way to save f5 while creating a strong wedge and opening the f-file for a rook lift; Black’s king remains stuck in the centre.",
+        "notes": "Plan: Qd2, Rf3, then Raf1/Rg3; target e5/d6 and watch ...Be6 and ...g5. Keep f6 and d5 pressure; do not trade Nb3 until f5 is safe.",
+        "move": "f6"
+      },
+      "eval": 89,
+      "best": "Nxa5",
+      "loss": 114,
+      "winDrop": 9.7,
+      "accuracy": 64.3,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 28,
+      "color": "b",
+      "san": "Nc4",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1016,
+      "eval": 89,
+      "best": "Nc4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 29,
+      "color": "w",
+      "san": "Bc1",
+      "requests": 1,
+      "promptTokens": 2474,
+      "completionTokens": 35231,
+      "reasoningChars": 110427,
+      "reasks": 0,
+      "notes": "Plan: keep f6 and d5; challenge Nc4 with Nd2, then Qe2/Rf3/Raf1. Watch ...b4 hitting Nc3 and ...Be6/...g5; keep b2 covered.",
+      "thinkMs": 210015,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Knight c4 attacks the undefended bishop e3 and the pawn b2; if Black gets another move, ...Nxe3 wins a bishop, while ...Nxb2 wins a pawn and hits Qd1.",
+        "opponent_best_move": {
+          "move": "Nxe3",
+          "why": "Wins the undefended bishop on e3 for nothing."
+        },
+        "candidates": [
+          {
+            "move": "Bc1",
+            "idea": "Saves the attacked bishop and covers b2; keeps the strong f6/d5 grip.",
+            "opponent_best_reply": "b4: hits Nc3, but White answers Na4 or Ne2 and stays solid.",
+            "verdict": "Best: bishop is safe, b2 is protected, and White can challenge the c4 knight."
+          },
+          {
+            "move": "Qe2",
+            "idea": "Defends e3 and centralizes the queen.",
+            "opponent_best_reply": "Nxb2: wins b2 and the c4 knight escapes; White may regain b5 but loses time.",
+            "verdict": "Playable but less precise; it allows the c4 knight to grab b2."
+          },
+          {
+            "move": "Qc1",
+            "idea": "Defends both e3 and b2, but puts the queen passively on c1.",
+            "opponent_best_reply": "Nxe3: trades the active c4 knight for the bishop after Qxe3.",
+            "verdict": "Solid but gives Black a favorable trade and blocks the queen."
+          }
+        ],
+        "choice": "Bc1 moves the attacked bishop to safety while defending b2; it preserves the bishop and leaves Qe2/Nd2 ideas against the c4 knight.",
+        "notes": "Plan: keep f6 and d5; challenge Nc4 with Nd2, then Qe2/Rf3/Raf1. Watch ...b4 hitting Nc3 and ...Be6/...g5; keep b2 covered.",
+        "move": "Bc1"
+      },
+      "eval": 89,
+      "best": "Bc1",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 30,
+      "color": "b",
+      "san": "h5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1017,
+      "eval": 93,
+      "best": "Bf5",
+      "loss": 4,
+      "winDrop": 0.4,
+      "accuracy": 98.4
+    },
+    {
+      "ply": 31,
+      "color": "w",
+      "san": "Ne4",
+      "requests": 1,
+      "promptTokens": 2393,
+      "completionTokens": 32615,
+      "reasoningChars": 96467,
+      "reasks": 0,
+      "notes": "Knight e4 outpost; keep f6/d5. If ...Be6, look for Ng5 hitting e6/f7 and Qf3. If ...Qb6+, Kh1. Keep b2 covered; challenge Nc4 with Nd2 when convenient.",
+      "thinkMs": 240585,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's main idea is ...Qb6+ and ...b4 hitting the knight on c3; the knight on c4 eyes b2 but ...Nxb2 loses to Bxb2.",
+        "opponent_best_move": {
+          "move": "Qb6+",
+          "why": "Forcing check that may gain a tempo and prepare ...Be6 or ...b4 while the queen eyes b2/d4."
+        },
+        "candidates": [
+          {
+            "move": "Ne4",
+            "idea": "Centralise the knight, hit d6/g5, defend f6, and remove the ...b4 target on c3.",
+            "opponent_best_reply": "Qb6+: check; White plays Kh1 and keeps the f6/d5 bind.",
+            "verdict": "Most active; keeps initiative and improves the worst-placed piece."
+          },
+          {
+            "move": "Nd2",
+            "idea": "Challenge the strong knight on c4 and force a trade.",
+            "opponent_best_reply": "Nxd2: Black trades knights; White recaptures Bxd2.",
+            "verdict": "Safe and solid, but leaves White a bit passive."
+          },
+          {
+            "move": "a4",
+            "idea": "Undermine b5, the defender of the c4-knight.",
+            "opponent_best_reply": "bxa4: White recaptures Nxa4, trading pawns and loosening c4.",
+            "verdict": "Playable pawn break, but less central than Ne4."
+          }
+        ],
+        "choice": "Ne4 is the most ambitious and useful move: it places the knight on a strong outpost, attacks d6/g5, defends f6, and takes the sting out of ...b4.",
+        "notes": "Knight e4 outpost; keep f6/d5. If ...Be6, look for Ng5 hitting e6/f7 and Qf3. If ...Qb6+, Kh1. Keep b2 covered; challenge Nc4 with Nd2 when convenient.",
+        "move": "Ne4"
+      },
+      "eval": 65,
+      "best": "a4",
+      "loss": 28,
+      "winDrop": 2.5,
+      "accuracy": 89.3
+    },
+    {
+      "ply": 32,
+      "color": "b",
+      "san": "Qb6+",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1024,
+      "eval": 89,
+      "best": "Bf5",
+      "loss": 24,
+      "winDrop": 2.2,
+      "accuracy": 90.7
+    },
+    {
+      "ply": 33,
+      "color": "w",
+      "san": "Rf2",
+      "requests": 1,
+      "promptTokens": 2094,
+      "completionTokens": 29094,
+      "reasoningChars": 91376,
+      "reasks": 0,
+      "notes": "Keep Ne4; meet ...Be6 with Ng5, then Qf3. Do not play Nd2 while the black queen can hit d5 along c6/b7 unless the queen is blocked or d5 is tactically protected. Watch b2 and the f6 pawn.",
+      "thinkMs": 145739,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's Qb6 gives check along b6-c5-d4-e3-f2-g1. Nc4 also eyes b2, but Bc1 covers it. Black's next ideas are ...Be6 pressuring d5 and ...Qc6/...Qb7.",
+        "opponent_best_move": {
+          "move": "Qc7",
+          "why": "moves the queen off the checking diagonal while keeping it active and preventing White from gaining a free tempo with Ng5."
+        },
+        "candidates": [
+          {
+            "move": "Rf2",
+            "idea": "Block the check with the rook; the queen cannot profitably take because 18.Kxf2 wins the queen. It also keeps Ne4 strong and defends f6.",
+            "opponent_best_reply": "Qc7: keeps the queen safe; White can continue with Ng5 or Qf3.",
+            "verdict": "Safe and active; the rook becomes a useful defender of f6."
+          },
+          {
+            "move": "Kh1",
+            "idea": "Simple king move out of the check, preserving all pieces.",
+            "opponent_best_reply": "Be6: develops and pressures d5; White answers Ng5.",
+            "verdict": "Safe but less active; leaves the rook on f1 and gives Black a free developing move."
+          },
+          {
+            "move": "Nf2",
+            "idea": "Block with the knight; ...Qxf2+ Rxf2 would win the queen for a knight.",
+            "opponent_best_reply": "Qc6: keeps the queen active after the check is blocked.",
+            "verdict": "Safe but passive; removes the strong Ne4 from its outpost."
+          }
+        ],
+        "choice": "Rf2 is the best interposition: the rook is poisoned because ...Qxf2+ Kxf2 wins the queen, and it keeps Ne4 on its strong outpost while giving extra cover to f6.",
+        "notes": "Keep Ne4; meet ...Be6 with Ng5, then Qf3. Do not play Nd2 while the black queen can hit d5 along c6/b7 unless the queen is blocked or d5 is tactically protected. Watch b2 and the f6 pawn.",
+        "move": "Rf2"
+      },
+      "eval": 65,
+      "best": "Kh1",
+      "loss": 24,
+      "winDrop": 2.2,
+      "accuracy": 90.7
+    },
+    {
+      "ply": 34,
+      "color": "b",
+      "san": "Bd7",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1020,
+      "eval": 59,
+      "best": "Bf5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 35,
+      "color": "w",
+      "san": "Qd3",
+      "requests": 1,
+      "promptTokens": 2474,
+      "completionTokens": 47556,
+      "reasoningChars": 145432,
+      "reasks": 0,
+      "notes": "After Qd3, if ...Na3/a5 continue Ng5 and Qh3/Bg5. Keep queen on d3 or f3 while ...Ne3 is possible; watch the f2 pin. Do not play Nbd2/Ned2 while d2 must stay clear for Bc1-e3.",
+      "thinkMs": 239519,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black can castle queenside with ...O-O-O; the c4-knight can jump to e3 hitting Qd1/g2, and Qb6 pins the f2-rook along b6-g1.",
+        "opponent_best_move": {
+          "move": "O-O-O",
+          "why": "castles the king to c8 and connects the rooks, removing the king from the centre before White's attack grows."
+        },
+        "candidates": [
+          {
+            "move": "Qd3",
+            "idea": "Centralizes the queen, attacks the c4-knight, and covers c2/e3.",
+            "opponent_best_reply": "Na3: the knight escapes to the rim, but c2 is covered by the queen and Black has lost time.",
+            "verdict": "Forces the active knight away and keeps White's attack; best."
+          },
+          {
+            "move": "Ng5",
+            "idea": "Brings the knight to the kingside and eyes f7/e6/h7.",
+            "opponent_best_reply": "Ne3!: with d2 empty Black can hit Qd1 and g2; White can trade bishop for knight, but it is not forcing.",
+            "verdict": "Playable but less forcing than Qd3."
+          },
+          {
+            "move": "Nbd2",
+            "idea": "Challenges the c4-knight and develops the queenside knight.",
+            "opponent_best_reply": "Ne3!: the knight escapes with tempo by attacking Qd1; the white knight on d2 blocks Bc1 from capturing e3.",
+            "verdict": "Allows Black to solve the knight with tempo; inferior."
+          }
+        ],
+        "choice": "18.Qd3 wins a tempo from the strong c4-knight, covers c2, and keeps the f2 rook protected. Black must move the knight, after which White can continue with Ng5/Bg5 or Qh3.",
+        "notes": "After Qd3, if ...Na3/a5 continue Ng5 and Qh3/Bg5. Keep queen on d3 or f3 while ...Ne3 is possible; watch the f2 pin. Do not play Nbd2/Ned2 while d2 must stay clear for Bc1-e3.",
+        "move": "Qd3"
+      },
+      "eval": 58,
+      "best": "Qd3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 36,
+      "color": "b",
+      "san": "Rc8",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1019,
+      "eval": 52,
+      "best": "Rc8",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 37,
+      "color": "w",
+      "san": "Qf3",
+      "requests": 1,
+      "promptTokens": 2529,
+      "completionTokens": 64990,
+      "reasoningChars": 195674,
+      "reasks": 0,
+      "notes": "Plan: keep the b3-knight unless it can take d4; use Qf3 to cover f2/h5. Next improve with Ned2/Nbd2 only after accounting for ...Qd4, or use Ng5 if Black loosens h4/g6. Watch ...Qa5 and ...h4.",
+      "thinkMs": 353099,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's queen on b6 eyes the f2 rook, but Qxf2+ loses to Kxf2. The c4 knight attacks b2 but Nxb2 loses to Bxb2. The main threat is a later ...Qd4 hitting d3/f2; keep the b3 knight able to take d4.",
+        "opponent_best_move": {
+          "move": "Qd4",
+          "why": "Centralises the queen, attacks d3/f2, and would be annoying if the b3-knight had already moved."
+        },
+        "candidates": [
+          {
+            "move": "Qf3",
+            "idea": "Defend f2, cover h5, and stop ...Qd4 because Nxd4 wins the queen.",
+            "opponent_best_reply": "h4: Black gains space, but the queen remains safe and White can continue with Nbd2/Ned2 or Ng5.",
+            "verdict": "Solid improving move; keeps the b3-knight on its anti-Qd4 duty."
+          },
+          {
+            "move": "Ned2",
+            "idea": "Challenge the strong c4-knight while keeping the b3-knight back to punish Qd4.",
+            "opponent_best_reply": "Nxd2: Bxd2 equalises the minor pieces and leaves White with a playable f6/d5 bind.",
+            "verdict": "Good but trades off White's active e4-knight."
+          },
+          {
+            "move": "Ng5",
+            "idea": "Threaten Ne6, hitting the f8-bishop and increasing pressure on the king.",
+            "opponent_best_reply": "Bh6: sidesteps the attack and challenges the g5-knight.",
+            "verdict": "Promising, but Black has a useful defensive resource."
+          }
+        ],
+        "choice": "Qf3 is the cleanest: it defends the f2-rook, prevents ...Qd4 while the b3-knight remains, and keeps all attacking options (Nbd2, Ned2, Ng5) available.",
+        "notes": "Plan: keep the b3-knight unless it can take d4; use Qf3 to cover f2/h5. Next improve with Ned2/Nbd2 only after accounting for ...Qd4, or use Ng5 if Black loosens h4/g6. Watch ...Qa5 and ...h4.",
+        "move": "Qf3"
+      },
+      "eval": -86,
+      "best": "h3",
+      "loss": 138,
+      "winDrop": 12.6,
+      "accuracy": 56.4,
+      "class": "mistake"
+    },
+    {
+      "ply": 38,
+      "color": "b",
+      "san": "a5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1021,
+      "eval": -18,
+      "best": "h4",
+      "loss": 68,
+      "winDrop": 6.2,
+      "accuracy": 75.6,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 39,
+      "color": "w",
+      "san": "c3",
+      "requests": 1,
+      "promptTokens": 2571,
+      "completionTokens": 65021,
+      "reasoningChars": 198217,
+      "reasks": 0,
+      "notes": "Plan after c3: keep the b3-knight guarding d4/a5; if ...a4, answer with Nbd2 and watch ...Ne3/Nxd5. Next aim to play Ne2 or c4 to challenge the c4-knight, and use the f2-rook once the pin is relieved.",
+      "thinkMs": 212742,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's knight c4 keeps hitting b2/d2/e3 and Black may play ...a4 or ...b4; ...Qd4 is controlled by Nb3. The f2-rook is pinned by ...Qxf2+ ideas only if the recapture is lost.",
+        "opponent_best_move": {
+          "move": "a4",
+          "why": "Kicks the b3-knight and prepares to win b2 or break on the queenside; the knight is short of good squares."
+        },
+        "candidates": [
+          {
+            "move": "c3",
+            "idea": "Stops ...b4 and covers d4 so the b3-knight can move later; keeps the bishop defending b2 and d2 empty for e3 control.",
+            "opponent_best_reply": "a4: Black gains a tempo on Nb3, but White can meet it by Nbd2 and then use c4/Ne2 ideas.",
+            "verdict": "Solid, prophylactic; slightly slow but keeps the position stable."
+          },
+          {
+            "move": "Nc3",
+            "idea": "Moves the e4-knight to attack b5 and keeps the d2-e3 diagonal open so ...Ne3 is bad.",
+            "opponent_best_reply": "b4: The b5-pawn attacks the c3-knight and gains space.",
+            "verdict": "Good pressure on b5, but Black's ...b4 kick is annoying."
+          },
+          {
+            "move": "Ng5",
+            "idea": "Keeps d2 empty so ...Ne3 loses to Bxe3, and puts the knight on an active square hitting f7/e6/h7.",
+            "opponent_best_reply": "a4: Again attacks Nb3, forcing it to d2 or another awkward square.",
+            "verdict": "Active but Black can still chase the b3-knight with ...a4."
+          }
+        ],
+        "choice": "I prefer the prophylactic pawn move c3. It prevents ...b4 and ...Qd4, keeps the c1-bishop defending b2, and leaves White's pieces ready to meet ...a4 with Nbd2 and a later c4/Ne2 reorganisation.",
+        "notes": "Plan after c3: keep the b3-knight guarding d4/a5; if ...a4, answer with Nbd2 and watch ...Ne3/Nxd5. Next aim to play Ne2 or c4 to challenge the c4-knight, and use the f2-rook once the pin is relieved.",
+        "move": "c3"
+      },
+      "eval": -64,
+      "best": "Bg5",
+      "loss": 46,
+      "winDrop": 4.2,
+      "accuracy": 82.7
+    },
+    {
+      "ply": 40,
+      "color": "b",
+      "san": "a4",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1024,
+      "eval": -49,
+      "best": "Qb7",
+      "loss": 15,
+      "winDrop": 1.4,
+      "accuracy": 94
+    },
+    {
+      "ply": 41,
+      "color": "w",
+      "san": "Nbd2",
+      "requests": 1,
+      "promptTokens": 2543,
+      "completionTokens": 28626,
+      "reasoningChars": 85841,
+      "reasks": 0,
+      "notes": "After ...Nxd2 Bxd2, keep Ne4 and target h5/g6. If ...Ne3, consider Qg3 or Nf1; watch the d5-pawn and avoid leaving b3 hanging.",
+      "thinkMs": 126876,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's a4-pawn attacks the b3-knight; ...axb3 wins a knight for a pawn. ...Qxf2+ is not decisive because Qxf2 recaptures the queen.",
+        "opponent_best_move": {
+          "move": "axb3",
+          "why": "The a4-pawn takes the b3-knight; White only recovers a pawn, so Black wins material."
+        },
+        "candidates": [
+          {
+            "move": "Nbd2",
+            "idea": "Move the attacked knight to d2 and attack Black's c4-knight.",
+            "opponent_best_reply": "Ne3: the c4-knight jumps to e3, hitting d5 and g2; White can answer Qg3 and stay active.",
+            "verdict": "Best: saves the knight and forces Black to deal with the c4-knight."
+          },
+          {
+            "move": "Ng5",
+            "idea": "Activate the e4-knight toward f7/h7 and ignore the b3-knight.",
+            "opponent_best_reply": "axb3: Black wins the b3-knight for a pawn, and the attack is not decisive.",
+            "verdict": "Too loose; loses material."
+          },
+          {
+            "move": "Ned2",
+            "idea": "Move the e4-knight to d2, attacking c4 and defending b3.",
+            "opponent_best_reply": "axb3: the b3-knight is still lost to the a4-pawn.",
+            "verdict": "Fails to solve the threat."
+          }
+        ],
+        "choice": "Nbd2 is the clean way to save the attacked knight while challenging Black's active c4-knight; it keeps the f6 wedge and avoids losing material.",
+        "notes": "After ...Nxd2 Bxd2, keep Ne4 and target h5/g6. If ...Ne3, consider Qg3 or Nf1; watch the d5-pawn and avoid leaving b3 hanging.",
+        "move": "Nbd2"
+      },
+      "eval": -112,
+      "best": "h3",
+      "loss": 63,
+      "winDrop": 5.7,
+      "accuracy": 77.4,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 42,
+      "color": "b",
+      "san": "Ne3",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1025,
+      "eval": -146,
+      "best": "Ne3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 43,
+      "color": "w",
+      "san": "h3",
+      "requests": 1,
+      "promptTokens": 2483,
+      "completionTokens": 64978,
+      "reasoningChars": 192052,
+      "reasks": 0,
+      "notes": "Plan: after ...Nf5, play Ng3, meeting ...Nxg3 with Qxg3. Keep Rf2 on f2 as a blocker of Qb6–g1. Watch ...Nxd5; if allowed, look for c4/Ng3 and use the f6-pawn pressure.",
+      "thinkMs": 399025,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black knight e3 attacks d5 and c3; ...Ng4 can hit the f2-rook because the rook is also blocking Qb6–g1. ...Nxd5 also wins the d5-pawn.",
+        "opponent_best_move": {
+          "move": "Ng4",
+          "why": "Attacks Rf2 and uses the queen's diagonal; White must spend time with h3, after which ...Nxf2 wins the exchange."
+        },
+        "candidates": [
+          {
+            "move": "h3",
+            "idea": "Prevents ...Ng4 by controlling g4, gives the king luft, and prepares Ng3 against ...Nf5.",
+            "opponent_best_reply": "Nf5: after Ng3 Nxg3 Qxg3 White removes the knight while keeping the attack.",
+            "verdict": "Safe prophylactic; keeps the f2-rook protected and avoids the discovered-check tactic."
+          },
+          {
+            "move": "Nf1",
+            "idea": "Attacks e3 twice, threatening Nxe3 and Qxe3 to win the black queen.",
+            "opponent_best_reply": "Ng4: hits Rf2; after h3 Nxf2 Qxf2 Qxf2+ Kxf2 White is down the exchange.",
+            "verdict": "Too allowing; ...Ng4 solves Black's problems."
+          },
+          {
+            "move": "Qg3",
+            "idea": "Keeps pressure on e5/g6 and still eyes e3.",
+            "opponent_best_reply": "Ng4: again attacks Rf2 and forces h3/Nxf2 with an exchange-winning tactic.",
+            "verdict": "Also allows ...Ng4; less accurate than h3."
+          }
+        ],
+        "choice": "h3 is a necessary, useful pawn move: it stops ...Ng4 and prepares Ng3, so that if Black goes ...Nf5 the knight can be exchanged favourably. It also avoids the queen-diagonal tricks against the f2-rook.",
+        "notes": "Plan: after ...Nf5, play Ng3, meeting ...Nxg3 with Qxg3. Keep Rf2 on f2 as a blocker of Qb6–g1. Watch ...Nxd5; if allowed, look for c4/Ng3 and use the f6-pawn pressure.",
+        "move": "h3"
+      },
+      "eval": -92,
+      "best": "Nf1",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 44,
+      "color": "b",
+      "san": "Nxd5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1027,
+      "eval": -91,
+      "best": "Nxd5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 45,
+      "color": "w",
+      "san": "Nf1",
+      "requests": 1,
+      "promptTokens": 2421,
+      "completionTokens": 64927,
+      "reasoningChars": 196342,
+      "reasks": 0,
+      "notes": "Plan: Nf1, then Bg5/Ne3 and pressure e5/g6. Watch ...Nf4 (meet Bxf4), ...b4, and queen raids on f2. Keep the f6-pawn and rook f2 protected.",
+      "thinkMs": 386061,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black knight on d5 attacks f6 and c3; queen b6 eyes f2. ...Nf4 or ...b4 are coming.",
+        "opponent_best_move": {
+          "move": "Nf4",
+          "why": "It escapes the d5 pin, attacks g2/h3, and eyes d3."
+        },
+        "candidates": [
+          {
+            "move": "Nf1",
+            "idea": "Unblock Bc1, cover g3/e3, and meet ...Nf4 with Bxf4.",
+            "opponent_best_reply": "Nc7: Black retreats the knight; White has gained a tempo and can play Bg5/Ne3.",
+            "verdict": "Solid development, keeps the knight d5 from settling."
+          },
+          {
+            "move": "Qg3",
+            "idea": "Pressure g6/e5 and keep the queen safe; threaten Qxg6 ideas.",
+            "opponent_best_reply": "Nf4: The knight attacks h3/g2, though White can answer g3 or Qf3.",
+            "verdict": "Active but allows the knight to stir."
+          },
+          {
+            "move": "g3",
+            "idea": "Take f4 under control so ...Nf4 can be met by gxf4.",
+            "opponent_best_reply": "Ne7: The knight retreats, avoiding the pawn fork.",
+            "verdict": "Prevents the knight's best active square but slightly loosens the king."
+          }
+        ],
+        "choice": "Nf1 looks the most useful quiet move: it opens the c1-bishop, prepares Ne3/Bg5, and avoids giving Black a tactical target. The immediate knight attacks on f6/c3 are defended, while ...Nf4 can be met by Bxf4.",
+        "notes": "Plan: Nf1, then Bg5/Ne3 and pressure e5/g6. Watch ...Nf4 (meet Bxf4), ...b4, and queen raids on f2. Keep the f6-pawn and rook f2 protected.",
+        "move": "Nf1"
+      },
+      "eval": -178,
+      "best": "Ng5",
+      "loss": 87,
+      "winDrop": 7.5,
+      "accuracy": 71.2,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 46,
+      "color": "b",
+      "san": "Bc6",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1027,
+      "eval": -78,
+      "best": "Qc6",
+      "loss": 100,
+      "winDrop": 8.7,
+      "accuracy": 67.5,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 47,
+      "color": "w",
+      "san": "Qg3",
+      "requests": 1,
+      "promptTokens": 2427,
+      "completionTokens": 47556,
+      "reasoningChars": 147163,
+      "reasks": 0,
+      "notes": "Press e5/g6 with Qg3; meet ...Nf4 by Bxf4 exf4 Qxf4. Next develop with Ne3/Ng5 or Bd2; keep Ne4 from being pinned by Bc6 and watch ...Nb4.",
+      "thinkMs": 203948,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's Nd5 hits c3/f6; the main danger is ...Nb4/...Nf4 opening Bc6 against Ne4/Qf3. Qxf2+ loses to Qxf2.",
+        "opponent_best_move": {
+          "move": "Nb4",
+          "why": "It moves the knight off d5 and opens Bc6 against Ne4/Qf3, forcing White to solve the pin."
+        },
+        "candidates": [
+          {
+            "move": "Qg3",
+            "idea": "Move the queen off the c6–f3 diagonal, attack e5/g6, and prepare Bxf4 against ...Nf4.",
+            "opponent_best_reply": "Nb4: 25.Ng5 avoids the Bc6 pin and keeps White active.",
+            "verdict": "Best: unpins Ne4 and creates real pressure on e5/g6."
+          },
+          {
+            "move": "Ne3",
+            "idea": "Develop and attack Nd5.",
+            "opponent_best_reply": "Nf4: Bxf4 is blocked by the knight on e3, and Black gets play against h3/g2.",
+            "verdict": "Risky: allows ...Nf4 with a strong tempo."
+          },
+          {
+            "move": "Bd2",
+            "idea": "Develop the bishop and prepare Bxf4.",
+            "opponent_best_reply": "Nb4: Bc6 hits Ne4 while Qf3 is still behind it.",
+            "verdict": "Playable but less active than Qg3."
+          }
+        ],
+        "choice": "24.Qg3 moves the queen off the c6–f3 diagonal so ...Nxc3 or ...Nb4 no longer win the e4-knight, and it attacks e5/g6. If Black tries ...Nf4, Bxf4 exf4 Qxf4 wins the e-pawn.",
+        "notes": "Press e5/g6 with Qg3; meet ...Nf4 by Bxf4 exf4 Qxf4. Next develop with Ne3/Ng5 or Bd2; keep Ne4 from being pinned by Bc6 and watch ...Nb4.",
+        "move": "Qg3"
+      },
+      "eval": -158,
+      "best": "Qd3",
+      "loss": 80,
+      "winDrop": 7,
+      "accuracy": 72.8,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 48,
+      "color": "b",
+      "san": "Rc7",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1026,
+      "eval": -81,
+      "best": "h4",
+      "loss": 77,
+      "winDrop": 6.7,
+      "accuracy": 73.7,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 49,
+      "color": "w",
+      "san": "b4",
+      "requests": 2,
+      "promptTokens": 2578,
+      "completionTokens": 9964,
+      "reasoningChars": 229369,
+      "reasks": 1,
+      "emptyReplies": 1,
+      "stopped": 1,
+      "notes": "Watch ...Nf4/Nxh3 ideas. Next aim for Nc5, using b4 to guard c5; if ...Nxb4 then cxb4. ...Qxf2+ is safely met by Qxf2.",
+      "thinkMs": 324809,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's knight on d5 pressures f6/c3; ...Nf4 would hit h3/g2. ...Qxf2+ is not dangerous because Qxf2 wins the queen.",
+        "opponent_best_move": {
+          "move": "Nf4",
+          "why": "moves the knight off d5 with tempo against h3/g2 and avoids losing it to a c3-pawn trick."
+        },
+        "candidates": [
+          {
+            "move": "b4",
+            "idea": "Gain queenside space, bait ...Nxb4 so cxb4 wins the knight, and prepare Nc5 with the b4-pawn guarding c5.",
+            "opponent_best_reply": "Nf4: White should continue with Nc5 or develop calmly; the knight on f4 is annoying but not decisive.",
+            "verdict": "Good practical move; black cannot safely take b4 and White gets a useful pawn break."
+          },
+          {
+            "move": "Ne3",
+            "idea": "Develop the worst-placed knight and challenge the strong knight on d5.",
+            "opponent_best_reply": "Nf4: the knight escapes and White still has to handle pressure on h3/g2.",
+            "verdict": "Reasonable, but less forcing than b4."
+          },
+          {
+            "move": "h4",
+            "idea": "Stop ...h4 ideas and gain space on the kingside.",
+            "opponent_best_reply": "Nf4: Black still gets active play against h3/g2.",
+            "verdict": "Playable but does not address the central knight as well as b4."
+          }
+        ],
+        "choice": "b4 is a useful pawn break that prepares Nc5 and sets a trap: if Black takes on b4, cxb4 wins the knight. It also keeps the queen defence of f2 intact.",
+        "notes": "Watch ...Nf4/Nxh3 ideas. Next aim for Nc5, using b4 to guard c5; if ...Nxb4 then cxb4. ...Qxf2+ is safely met by Qxf2.",
+        "move": "b4"
+      },
+      "eval": -237,
+      "best": "b3",
+      "loss": 156,
+      "winDrop": 13.1,
+      "accuracy": 55.1,
+      "class": "mistake"
+    },
+    {
+      "ply": 50,
+      "color": "b",
+      "san": "h4",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1025,
+      "eval": -237,
+      "best": "h4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 51,
+      "color": "w",
+      "san": "Qg5",
+      "requests": 1,
+      "promptTokens": 2455,
+      "completionTokens": 37453,
+      "reasoningChars": 114343,
+      "reasks": 0,
+      "notes": "Queen g5; keep the f6 wedge. Watch ...Qxf2+ (Nxf2). If ...Nf4, play Bxf4 exf4 Qxf4. Next improve Nf1-e3/d2 or Bf4, target d6/b5; do not allow free ...Nxc3/Nxb4.",
+      "thinkMs": 156429,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's last h4 attacks Qg3; if the queen stays there, hxg3 wins it. Black also has ...Qxf2+, but that is met by Nxf2. The knight on d5 eyes c3, b4 and f6, though all are defended.",
+        "opponent_best_move": {
+          "move": "hxg3",
+          "why": "The h4-pawn can take the queen on g3 immediately; ...Qxf2+ is a check but loses the queen to Nxf2."
+        },
+        "candidates": [
+          {
+            "move": "Qg5",
+            "idea": "Move the queen to safety while attacking e5, g6 and h4; keep the f6 wedge and prepare Bf4/Nc5 ideas.",
+            "opponent_best_reply": "Nf4: Black hits h3/g2, but 27.Bxf4 exf4 28.Qxf4 removes the knight and wins the e5-pawn.",
+            "verdict": "Good: queen is safe and active; Black's knight captures on c3/b4/f6 lose material."
+          },
+          {
+            "move": "Qg4",
+            "idea": "Safe queen move attacking g6 and h4, keeping pressure on the dark squares.",
+            "opponent_best_reply": "Nf4: 27.Bxf4 exf4 28.Qxf4 is similar; ...Nf6 can be met by Nxf6+.",
+            "verdict": "Playable, but it pressures e5 less than Qg5."
+          },
+          {
+            "move": "Qd3",
+            "idea": "Centralize and attack the d5-knight and b5-pawn.",
+            "opponent_best_reply": "Nf4: Black hits d3/h3/g2, forcing the queen away; Qxd5 also fails to Bxd5 because the knight is defended.",
+            "verdict": "Inferior: the queen is exposed and d5 is defended by Bc6."
+          }
+        ],
+        "choice": "Qg5 is the most active safe queen move: it avoids hxg3, attacks e5/g6/h4, and if Black tries ...Nf4 then Bxf4 exf4 Qxf4 wins a pawn. Black's other knight captures lose material.",
+        "notes": "Queen g5; keep the f6 wedge. Watch ...Qxf2+ (Nxf2). If ...Nf4, play Bxf4 exf4 Qxf4. Next improve Nf1-e3/d2 or Bf4, target d6/b5; do not allow free ...Nxc3/Nxb4.",
+        "move": "Qg5"
+      },
+      "eval": -392,
+      "best": "Qd3",
+      "loss": 155,
+      "winDrop": 10.4,
+      "accuracy": 62.5,
+      "class": "mistake"
+    },
+    {
+      "ply": 52,
+      "color": "b",
+      "san": "Rh5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1032,
+      "eval": -397,
+      "best": "Rh5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 53,
+      "color": "w",
+      "san": "Qg4",
+      "requests": 1,
+      "promptTokens": 2642,
+      "completionTokens": 30236,
+      "reasoningChars": 92605,
+      "reasks": 0,
+      "notes": "Keep the f6 wedge. Queen g4; if ...Nf4 then Bxf4! exf4 Qxf4. Aim to improve Nf1-e3/d2 or play Bf4. Watch ...Qd4 and ...Qxf2+ (Kxf2).",
+      "thinkMs": 158551,
+      "costUsd": 0,
+      "structured": {
+        "threats": "The rook h5 attacks the queen g5, so ...Rxg5 would win the queen for a rook. Black also has ...Nf4 and ...Qd4 ideas; ...Qxf2+ is not decisive because Kxf2 answers it.",
+        "opponent_best_move": {
+          "move": "Rxg5",
+          "why": "It captures the attacked queen, and after Nxg5 Black has won queen for rook."
+        },
+        "candidates": [
+          {
+            "move": "Qg4",
+            "idea": "Retreat the queen to a safe active square, still eyeing h5/h4/g6, covering e4 and keeping the c1-h6 bishop diagonal open.",
+            "opponent_best_reply": "Qd4: 28.Qf3 keeps the queen safe; ...Nf4 can be met by Bxf4.",
+            "verdict": "Best: safe, active, and avoids the ...Nf4 trick."
+          },
+          {
+            "move": "Qd2",
+            "idea": "Attacks the d5-knight indirectly and covers c3/f4.",
+            "opponent_best_reply": "Qd4!: 28.Qxd4 exd4 forces queens off, or White retreats and Black has freed his game.",
+            "verdict": "Playable but passive; it blocks the c1-bishop and lets Black offer a queen trade."
+          }
+        ],
+        "choice": "27.Qg4 saves the queen while keeping maximum activity: it stays on the h5/h4/g6 targets, opens the c1-h6 diagonal, and makes ...Nf4 harmless because Bxf4 wins the knight.",
+        "notes": "Keep the f6 wedge. Queen g4; if ...Nf4 then Bxf4! exf4 Qxf4. Aim to improve Nf1-e3/d2 or play Bf4. Watch ...Qd4 and ...Qxf2+ (Kxf2).",
+        "move": "Qg4"
+      },
+      "eval": -413,
+      "best": "Qg4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 54,
+      "color": "b",
+      "san": "Bb7",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1029,
+      "eval": -335,
+      "best": "Bd7",
+      "loss": 78,
+      "winDrop": 4.6,
+      "accuracy": 81.2
+    },
+    {
+      "ply": 55,
+      "color": "w",
+      "san": "Bg5",
+      "requests": 1,
+      "promptTokens": 2699,
+      "completionTokens": 39913,
+      "reasoningChars": 118737,
+      "reasks": 0,
+      "notes": "Target h4/h5 with Bg5. If ...Rxg5, Qxg5 wins the exchange. If ...Qd4, play Nxd6+! Bxd6 Qxd4. Watch ...Nxc3 and keep f6 wedge; next Bxh4 or Qg3 depending on Black.",
+      "thinkMs": 174853,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's main threat is ...Nxc3!, taking the c3-pawn and hitting Ne4/a2; ...Qd4 and ...Qxf2+ are tactical tries but are currently insufficient.",
+        "opponent_best_move": {
+          "move": "Nxc3",
+          "why": "Captures c3, attacks Ne4 and a2, and lets Black meet Nxc3 with Rxc3, winning the c-pawn and opening the c-file."
+        },
+        "candidates": [
+          {
+            "move": "Bg5",
+            "idea": "Attack h4 and tie down the h5 rook; if ...Qd4, Nxd6+! vacates e4 and hits the queen.",
+            "opponent_best_reply": "Rxg5: 29.Qxg5 wins a rook for the bishop and keeps a strong attack.",
+            "verdict": "Best: wins material or the h4-pawn and keeps the initiative."
+          },
+          {
+            "move": "Ng5",
+            "idea": "Attack f7 and threaten Nxf7, but it ignores the h4/h5 complex.",
+            "opponent_best_reply": "Qd4: Black creates counterplay against f2 and e4; White has no clean forcing gain.",
+            "verdict": "Playable but less forcing than Bg5."
+          },
+          {
+            "move": "Qf3",
+            "idea": "Defend c3 and f2 while keeping the queen active.",
+            "opponent_best_reply": "Nxc3: Black wins the c3-pawn and creates messy tactical play.",
+            "verdict": "Safe but passive; misses the attack on h4."
+          }
+        ],
+        "choice": "Bg5 is the most forcing move. It attacks h4, so ...Rxg5 loses the exchange to Qxg5, while ...Qd4 fails to Nxd6+! since vacating e4 lets the queen hit d4.",
+        "notes": "Target h4/h5 with Bg5. If ...Rxg5, Qxg5 wins the exchange. If ...Qd4, play Nxd6+! Bxd6 Qxd4. Watch ...Nxc3 and keep f6 wedge; next Bxh4 or Qg3 depending on Black.",
+        "move": "Bg5"
+      },
+      "eval": -361,
+      "best": "Bd2",
+      "loss": 26,
+      "winDrop": 1.6,
+      "accuracy": 92.9
+    },
+    {
+      "ply": 56,
+      "color": "b",
+      "san": "Rc4",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1029,
+      "eval": -293,
+      "best": "Nxc3",
+      "loss": 68,
+      "winDrop": 4.4,
+      "accuracy": 81.9
+    },
+    {
+      "ply": 57,
+      "color": "w",
+      "san": "Bxh4",
+      "requests": 1,
+      "promptTokens": 2670,
+      "completionTokens": 63029,
+      "reasoningChars": 190813,
+      "reasks": 0,
+      "notes": "Play Bxh4 now. If ...Rxh4, Qxh4 wins exchange. If ...Rf5, play Qf3 and watch the pin on Rf2. Beware ...Nxc3; after Nxc3 Rxc3 White is active with h4 already won.",
+      "thinkMs": 261729,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black attacks c3/b4 and the e4 knight with ...Rc4/...Nd5; ...Nxc3 wins a pawn, and ...Rf5 can hit the pinned Rf2 once g5 is vacated.",
+        "opponent_best_move": {
+          "move": "Nxc3!",
+          "why": "The knight takes c3, hits e4 and b1/d1, and if Nxc3 then Rxc3 wins a pawn and removes White's active knight."
+        },
+        "candidates": [
+          {
+            "move": "Bxh4",
+            "idea": "Take the h4 pawn while the queen g4 supports h4, exploiting the loose rook h5.",
+            "opponent_best_reply": "Nxc3!: after 30.Nxc3 Rxc3 White has won h4 but Black has taken c3; if Black instead plays Rxh4, Qxh4 wins the exchange.",
+            "verdict": "Best practical move: wins h4 and keeps the attack; Black must defend carefully."
+          },
+          {
+            "move": "Be3",
+            "idea": "Attack the queen b6 with the bishop and vacate g5.",
+            "opponent_best_reply": "Qc6! or Qa5!: Black moves the queen and next Nxc3 wins c3.",
+            "verdict": "Only a tempo; it ignores the c3/knight tension and does not win material."
+          },
+          {
+            "move": "Nxd6+",
+            "idea": "Force a check and open the queen's line.",
+            "opponent_best_reply": "Bxd6!: after ...Bxd6 the knight is gone and the c4-rook hits Qg4; ...Kd8 is also possible.",
+            "verdict": "Loses the knight for a pawn and does not solve the attack on c3."
+          }
+        ],
+        "choice": "Bxh4 is the concrete capture: it removes h4, keeps the queen supporting the h4 square, and if Black recaptures on h4 White wins the exchange. It is better than checking without a follow-up.",
+        "notes": "Play Bxh4 now. If ...Rxh4, Qxh4 wins exchange. If ...Rf5, play Qf3 and watch the pin on Rf2. Beware ...Nxc3; after Nxc3 Rxc3 White is active with h4 already won.",
+        "move": "Bxh4"
+      },
+      "eval": -757,
+      "best": "Nfd2",
+      "loss": 464,
+      "winDrop": 19.6,
+      "accuracy": 40.8,
+      "class": "blunder"
+    },
+    {
+      "ply": 58,
+      "color": "b",
+      "san": "Nxc3",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1031,
+      "eval": -640,
+      "best": "Nxc3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 59,
+      "color": "w",
+      "san": "Nxd6+",
+      "requests": 3,
+      "promptTokens": 5977,
+      "completionTokens": 42135,
+      "reasoningChars": 327640,
+      "reasks": 1,
+      "emptyReplies": 1,
+      "stopped": 1,
+      "flagged": "Neg3",
+      "notes": "After ...Bxd6/Qxd6 retreat Qg3 (defends Bh4, eyes g6). Keep the f6 wedge; watch ...Nxa2, ...Rc2 and the c3-knight; rook f2 ready to swing to the e/f file.",
+      "thinkMs": 559685,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black attacks my e4-knight three times (Bb7, Rc4, Nc3) with only one defender; any knight move opens the 4th rank so Rc4xg4 wins my queen. My h4-bishop also hangs to Rxh4 if the queen leaves — a piece is going.",
+        "opponent_best_move": {
+          "move": "Rxg4",
+          "why": "once the e4-knight steps off the 4th rank, the c4-rook takes the queen along the rank."
+        },
+        "candidates": [
+          {
+            "move": "Nxd6+",
+            "idea": "Forcing check; the knight grabs the d6-pawn and rakes c4/b7. Black must capture (Bxd6 or Qxd6); then I retreat the queen to g3, where it still guards h4 and hits g6, keeping my strong f6 wedge.",
+            "opponent_best_reply": "Bxd6: recaptures the knight.",
+            "verdict": "Best practical value: I lose a knight but win the d6-pawn, strip the f8-bishop away from the king and keep the f6 bind — down only one pawn-worth extra."
+          },
+          {
+            "move": "Nxc3",
+            "idea": "Trade knights immediately.",
+            "opponent_best_reply": "Rxg4!: ignores the recapture and takes the queen, since hxg4 only recovers a rook.",
+            "verdict": "Queen for rook+knight — bad imbalance, the black queen dominates."
+          },
+          {
+            "move": "Qg3",
+            "idea": "Move the queen while still defending Bh4 and pressuring g6.",
+            "opponent_best_reply": "Bxe4: the knight falls for nothing.",
+            "verdict": "Passive; I lose a whole knight and gain nothing."
+          }
+        ],
+        "choice": "Nxd6+ is the only move that gets material back and keeps my queen and the cramping f6-pawn, so I take the pawn before the knight goes.",
+        "notes": "After ...Bxd6/Qxd6 retreat Qg3 (defends Bh4, eyes g6). Keep the f6 wedge; watch ...Nxa2, ...Rc2 and the c3-knight; rook f2 ready to swing to the e/f file.",
+        "move": "Nxd6+"
+      },
+      "eval": -1000,
+      "best": "Nfg3",
+      "loss": 360,
+      "winDrop": 6.2,
+      "accuracy": 75.6,
+      "class": "inaccuracy"
+    },
+    {
+      "ply": 60,
+      "color": "b",
+      "san": "Bxd6",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1032,
+      "eval": -1000,
+      "best": "Bxd6",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 61,
+      "color": "w",
+      "san": "Qg3",
+      "requests": 1,
+      "promptTokens": 2586,
+      "completionTokens": 41215,
+      "reasoningChars": 126714,
+      "reasks": 0,
+      "notes": "After Qg3, if ...Rxh4 do not recapture because the other rook recaptures on h4. Keep queen safe, watch ...Rxg4, ...Qxf2+, and the c3-knight. Next aim Rc1 or Ng3 only after the queen is secure.",
+      "thinkMs": 191613,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black attacks my queen on g4 with the c4-rook and my bishop h4 with the h5-rook; both rooks can also gang up on h4. If I do nothing, ...Rxg4 wins my queen for a rook.",
+        "opponent_best_move": {
+          "move": "Rxg4",
+          "why": "If Black were to move now, ...Rxg4 wins the queen for a rook because hxg4 only recaptures one rook."
+        },
+        "candidates": [
+          {
+            "move": "Qg3",
+            "idea": "Move the queen off the c4-rook's line and keep defending h4.",
+            "opponent_best_reply": "Rhxh4: Black wins the h4-bishop; I must not recapture with Qxh4 because ...Rcxh4 then wins my queen.",
+            "verdict": "Best practical retreat: lose the bishop but keep the queen."
+          },
+          {
+            "move": "Bg5",
+            "idea": "Save the bishop and keep it active.",
+            "opponent_best_reply": "Rxg4: Black captures my queen with the c4-rook.",
+            "verdict": "Bad: queen falls for a rook."
+          },
+          {
+            "move": "Nd2",
+            "idea": "Attack the c4-rook and try to gain time.",
+            "opponent_best_reply": "Rxg4: Black simply takes the queen.",
+            "verdict": "Bad: does not address the queen attack."
+          }
+        ],
+        "choice": "Qg3 is the only queen move that avoids immediate queen loss to a cheap capture; I accept the likely loss of the h4-bishop rather than losing the queen.",
+        "notes": "After Qg3, if ...Rxh4 do not recapture because the other rook recaptures on h4. Keep queen safe, watch ...Rxg4, ...Qxf2+, and the c3-knight. Next aim Rc1 or Ng3 only after the queen is secure.",
+        "move": "Qg3"
+      },
+      "eval": -1000,
+      "best": "Qxh5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 62,
+      "color": "b",
+      "san": "Ne2+",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1033,
+      "eval": -1000,
+      "best": "Ne2+",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 63,
+      "color": "w",
+      "san": "Kh1",
+      "requests": 2,
+      "promptTokens": 4856,
+      "completionTokens": 21023,
+      "reasoningChars": 65145,
+      "reasks": 0,
+      "flagged": "Kh2",
+      "notes": "After ...Nxg3+ play Bxg3, not Nxg3: the bishop on g3 defends f2 and can take Black's queen after ...Qxf2. Then activate the a1-rook and use the f6-pawn for counterplay. Avoid ...Rxh4 tactics and keep the king off the h-file.",
+      "thinkMs": 83149,
+      "costUsd": 0,
+      "structured": {
+        "threats": "The knight on e2 gives check and attacks the queen on g3. Black can play ...Nxg3, winning the queen; after Kh1 the knight also gives check. The f2-rook is exposed to ...Qxf2.",
+        "opponent_best_move": {
+          "move": "Nxg3+",
+          "why": "Wins the queen with check. If White recaptures with the bishop, ...Qxf2 then wins the f2-rook; if White recaptures with the king from h2, ...Rxh4 wins the bishop as well."
+        },
+        "candidates": [
+          {
+            "move": "Kh1",
+            "idea": "Step out of check while setting up Bxg3 after ...Nxg3+, so the bishop on g3 defends f2 and can recapture Black's queen after ...Qxf2.",
+            "opponent_best_reply": "Nxg3+: after Bxg3 Qxf2 Bxf2, White has traded queens and won the knight, losing only the f2-rook.",
+            "verdict": "Best: limits the loss and removes Black's queen."
+          },
+          {
+            "move": "Kh2",
+            "idea": "Move toward g3 so the king can recapture the knight after ...Nxg3.",
+            "opponent_best_reply": "Nxg3: after Kxg3 Rxh4, Black wins the bishop too; White has lost queen and bishop for only a knight.",
+            "verdict": "Bad: allows ...Rxh4 and leaves White far behind in material."
+          }
+        ],
+        "choice": "Kh1 is better than Kh2 because it allows Bxg3, which defends f2 and forces a queen trade after ...Qxf2. Kh2 lets Black follow ...Nxg3 with ...Rxh4, winning the bishop for nothing.",
+        "notes": "After ...Nxg3+ play Bxg3, not Nxg3: the bishop on g3 defends f2 and can take Black's queen after ...Qxf2. Then activate the a1-rook and use the f6-pawn for counterplay. Avoid ...Rxh4 tactics and keep the king off the h-file.",
+        "move": "Kh1"
+      },
+      "eval": -1000,
+      "best": "Kh2",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 64,
+      "color": "b",
+      "san": "Nxg3+",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1031,
+      "eval": -1000,
+      "best": "Nxg3+",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 65,
+      "color": "w",
+      "san": "Bxg3",
+      "requests": 1,
+      "promptTokens": 2180,
+      "completionTokens": 5304,
+      "reasoningChars": 14952,
+      "reasks": 0,
+      "notes": "After ...Qxf2 answer Bxf2. Keep bishop g3 defending f2; watch rooks c4/h5. Next activate the a1-rook and use the f6-pawn for counterplay.",
+      "thinkMs": 40365,
+      "costUsd": 0,
+      "structured": {
+        "threats": "White is in check from ...Ng3+, and the knight also attacks f1. Black threatens ...Qxf2 winning the f2-rook and ...Rxh4 winning the bishop if f2 falls.",
+        "opponent_best_move": {
+          "move": "Qxf2",
+          "why": "Tries to win the undefended f2-rook, but after Bxg3 it fails to Bxf2."
+        },
+        "candidates": [
+          {
+            "move": "Bxg3",
+            "idea": "Capture the checking knight; the bishop on g3 also defends f2.",
+            "opponent_best_reply": "Qxf2: 34.Bxf2 wins Black's queen.",
+            "verdict": "Best: removes check, wins the knight, and keeps f2 defended."
+          },
+          {
+            "move": "Kg1",
+            "idea": "Step out of the knight check without moving the bishop.",
+            "opponent_best_reply": "Nxf1: after 34.Kxf1, Rxh4 wins the bishop.",
+            "verdict": "Bad: Black wins the knight and bishop."
+          },
+          {
+            "move": "Nxg3",
+            "idea": "Capture the checking knight with the knight.",
+            "opponent_best_reply": "Qxf2: wins the f2-rook since the bishop is blocked and the knight does not defend f2.",
+            "verdict": "Bad: drops the f2-rook for the knight."
+          }
+        ],
+        "choice": "Bxg3 is the only move that resolves check while winning the knight and keeping f2 defended; Kg1 loses a piece and Nxg3 drops the f2-rook.",
+        "notes": "After ...Qxf2 answer Bxf2. Keep bishop g3 defending f2; watch rooks c4/h5. Next activate the a1-rook and use the f6-pawn for counterplay.",
+        "move": "Bxg3"
+      },
+      "eval": -1000,
+      "best": "Bxg3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 66,
+      "color": "b",
+      "san": "Bxb4",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1034,
+      "eval": -1000,
+      "best": "Rxh3+",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 67,
+      "color": "w",
+      "san": "Rb1",
+      "requests": 1,
+      "promptTokens": 2367,
+      "completionTokens": 33983,
+      "reasoningChars": 103495,
+      "reasks": 0,
+      "notes": "Rook b1 attacks b4 and b5. If ...Bc5, answer Re2 and aim for Rxb5 if queen leaves b6. Keep Bg3 on g3 defending Rf2; do not move the bishop. Watch ...Bxg2+ but Kxg2 is safe.",
+      "thinkMs": 208409,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's queen and bishops pressure f2/f6; the main quiet danger is ...Bc5 hitting Rf2. Checks like ...Bxg2+ and ...Rxh3+ lose to Kxg2/gxh3.",
+        "opponent_best_move": {
+          "move": "Bc5",
+          "why": "hits Rf2 while keeping pressure on f6; the most active bishop retreat."
+        },
+        "candidates": [
+          {
+            "move": "Rb1",
+            "idea": "Activate the a1-rook and attack the b4-bishop, keeping Bg3 defending Rf2 and Rf2 defending f6.",
+            "opponent_best_reply": "Bc5: attacks Rf2; White can play Re2 and later use the b-file.",
+            "verdict": "Best practical move: improves the worst piece and forces Black to react."
+          },
+          {
+            "move": "a3",
+            "idea": "Attack the b4-bishop at once and deny it the a3 retreat.",
+            "opponent_best_reply": "Bc5: again hits Rf2, while White's a1-rook remains passive.",
+            "verdict": "Playable, but slower than Rb1."
+          },
+          {
+            "move": "Re2",
+            "idea": "Attack e5 with rook and bishop and vacate f2.",
+            "opponent_best_reply": "Qxf6: covers e5 and wins the f6 pawn.",
+            "verdict": "Too loosening; the advanced f6-pawn is lost."
+          }
+        ],
+        "choice": "Rb1 activates the a1-rook, attacks the b4-bishop, and preserves the defensive setup around f2/f6.",
+        "notes": "Rook b1 attacks b4 and b5. If ...Bc5, answer Re2 and aim for Rxb5 if queen leaves b6. Keep Bg3 on g3 defending Rf2; do not move the bishop. Watch ...Bxg2+ but Kxg2 is safe.",
+        "move": "Rb1"
+      },
+      "eval": -1000,
+      "best": "Kh2",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 68,
+      "color": "b",
+      "san": "Rxh3+",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1035,
+      "eval": -1000,
+      "best": "Rxh3+",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 69,
+      "color": "w",
+      "san": "Kg1",
+      "requests": 1,
+      "promptTokens": 2182,
+      "completionTokens": 20211,
+      "reasoningChars": 62031,
+      "reasks": 0,
+      "notes": "King g1; Rf2 is pinned by Qb6 and cannot move. Keep Nf1 guarding g3; answer ...Rxg3 with Nxg3. Watch ...Qxf2+ but Kxf2 wins the queen while f2 is not defended. Next aim for Bxe5 or f7+ if possible.",
+      "thinkMs": 75083,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's rook h3 gives check and attacks Bg3; queen b6 pins/attacks Rf2. After the check is met, ...Rxg3 can win the bishop, and ...Qxf2 ideas target the pinned rook.",
+        "opponent_best_move": {
+          "move": "Rh5",
+          "why": "saves the attacked rook h3 and keeps Black's huge material advantage; ...Qxf2+ is not good because Kxf2 wins the queen."
+        },
+        "candidates": [
+          {
+            "move": "Kg1",
+            "idea": "Step off the h-file, keep Bg3 defended by Nf1, and meet ...Rxg3 with Nxg3.",
+            "opponent_best_reply": "Rh5: saves the rook and keeps Black winning; White can try Bxe5 next.",
+            "verdict": "Best practical move; avoids losing the bishop for nothing."
+          },
+          {
+            "move": "Nh2",
+            "idea": "Block the check with the knight while keeping the bishop on g3.",
+            "opponent_best_reply": "Rxg3: wins the bishop for free because Nh2 does not defend g3.",
+            "verdict": "Loses the bishop without compensation."
+          },
+          {
+            "move": "Bh2",
+            "idea": "Block the check with the bishop.",
+            "opponent_best_reply": "Qxf2: wins the rook; Bh2 no longer defends f2.",
+            "verdict": "Bad, loses material immediately."
+          }
+        ],
+        "choice": "Kg1 is the only move that answers the check without hanging the bishop; if Black takes on g3, Nxg3 wins the rook.",
+        "notes": "King g1; Rf2 is pinned by Qb6 and cannot move. Keep Nf1 guarding g3; answer ...Rxg3 with Nxg3. Watch ...Qxf2+ but Kxf2 wins the queen while f2 is not defended. Next aim for Bxe5 or f7+ if possible.",
+        "move": "Kg1"
+      },
+      "eval": -1000,
+      "best": "Kg1",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 70,
+      "color": "b",
+      "san": "Rh5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1054,
+      "eval": -1000,
+      "best": "Rh5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 71,
+      "color": "w",
+      "san": "Bh2",
+      "requests": 1,
+      "promptTokens": 2354,
+      "completionTokens": 35225,
+      "reasoningChars": 109640,
+      "reasks": 0,
+      "notes": "Trap: ...Rxh2 Nxh2 wins rook for bishop. Keep Rf2 on f-file to guard f6 unless forced. If ...Bc5, play Re2 and accept Qxf6. Watch ...Bxg2 and ...Qxf2+ (Kxf2). Next try Rb1/Rd1 activity.",
+      "thinkMs": 160985,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Qb6 pins Rf2 to Kg1 and ties it to f6; ...Bc5 would attack Rf2, and ...Rh1+ is only stopped by a piece on h2.",
+        "opponent_best_move": {
+          "move": "Bc5",
+          "why": "Attacks Rf2; White must move the rook, then ...Qxf6 wins the f6 pawn or ...Bxf2+ wins the exchange."
+        },
+        "candidates": [
+          {
+            "move": "Bh2",
+            "idea": "Blocks ...Rh1+, keeps the bishop on the b8 diagonal, and sets ...Rxh2 Nxh2 winning rook for bishop.",
+            "opponent_best_reply": "Bc5: attacks Rf2; after Re2, Qxf6 wins the f6 pawn.",
+            "verdict": "Best practical trap; only loses f6 if Black avoids it."
+          },
+          {
+            "move": "Nh2",
+            "idea": "Also blocks the h-file and sets ...Rxh2 Kxh2, while keeping Bg3 defending f2.",
+            "opponent_best_reply": "Bc5: hits Rf2; after Re2, Qxf6 wins f6.",
+            "verdict": "Safer but less active; knight on h2 does little."
+          },
+          {
+            "move": "Rb2",
+            "idea": "Attacks Bb4 and activates the rook.",
+            "opponent_best_reply": "Bc3: bishop attacks Rb2 and forces it back.",
+            "verdict": "Tempo only; rook gets pushed around."
+          }
+        ],
+        "choice": "Bh2 is the most ambitious practical move: it stops ...Rh1+, keeps the bishop controlling e5/d6, and punishes ...Rxh2 by Nxh2 winning the exchange.",
+        "notes": "Trap: ...Rxh2 Nxh2 wins rook for bishop. Keep Rf2 on f-file to guard f6 unless forced. If ...Bc5, play Re2 and accept Qxf6. Watch ...Bxg2 and ...Qxf2+ (Kxf2). Next try Rb1/Rd1 activity.",
+        "move": "Bh2"
+      },
+      "eval": -1000,
+      "best": "Rxb4",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 72,
+      "color": "b",
+      "san": "Bc5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1038,
+      "eval": -1000,
+      "best": "Bc5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 73,
+      "color": "w",
+      "san": "Rb2",
+      "requests": 2,
+      "promptTokens": 5109,
+      "completionTokens": 61774,
+      "reasoningChars": 187071,
+      "reasks": 0,
+      "flagged": "Bg3",
+      "notes": "After ...Qxf6, reply Bg3 and if ...Bxf2+ recapture Bxf2. Keep the f6 pawn if possible; watch the Qb6 diagonal. Next try Rxb5 only when the queen is tied.",
+      "thinkMs": 223561,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black threatens ...Bxf2+ winning the pinned rook f2, and ...Qxf6 winning the f6 pawn.",
+        "opponent_best_move": {
+          "move": "Bxf2+",
+          "why": "Captures the pinned rook f2; Kxf2 is impossible because Qb6 would defend f2 after the bishop moves."
+        },
+        "candidates": [
+          {
+            "move": "Rb2",
+            "idea": "Defends f2 with the rook and attacks b5; keeps Bh2 blocking the h-file.",
+            "opponent_best_reply": "Qxf6: wins the f6 pawn, then ...Bxf2+ wins the exchange.",
+            "verdict": "Best practical; avoids losing the rook for nothing and keeps the h-file blocked."
+          },
+          {
+            "move": "Bg3",
+            "idea": "Guards f2 with the bishop and vacates h2.",
+            "opponent_best_reply": "Qxf6: wins the f6 pawn; then ...Bxf2+ wins the exchange.",
+            "verdict": "Transposes to the Rb2 line but gives up the h-file block and the ...Rxh2 trap."
+          },
+          {
+            "move": "Bf4",
+            "idea": "Activates the bishop toward the centre.",
+            "opponent_best_reply": "exf4: wins the bishop because Rxf4 is illegal due the pin.",
+            "verdict": "Bad; loses a piece."
+          }
+        ],
+        "choice": "Rb2 is the best way to meet the threat: it defends f2 with the rook, keeps Bh2 on h2 to block ...Rxh2, and prepares Rxb5. Bg3 also defends but gives up that block and still allows ...Qxf6.",
+        "notes": "After ...Qxf6, reply Bg3 and if ...Bxf2+ recapture Bxf2. Keep the f6 pawn if possible; watch the Qb6 diagonal. Next try Rxb5 only when the queen is tied.",
+        "move": "Rb2"
+      },
+      "eval": -1000,
+      "best": "Rb2",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 74,
+      "color": "b",
+      "san": "Rc1",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1039,
+      "eval": -1000,
+      "best": "Rc1",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 75,
+      "color": "w",
+      "san": "Re2",
+      "requests": 2,
+      "promptTokens": 5059,
+      "completionTokens": 94998,
+      "reasoningChars": 284337,
+      "reasks": 0,
+      "flagged": "Bg3",
+      "notes": "After ...Bxf2+ Rxf2, Black's queen may pin the f2 rook from c5; use Bg3 and g3/g4 to harass the h5 rook. Keep f6 protected while the f2 rook is unpinned.",
+      "thinkMs": 418947,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black threatens ...Bxf2+, winning the pinned rook f2 for the bishop. ...Rxf1+ is also possible but loses to Kxf1.",
+        "opponent_best_move": {
+          "move": "Bxf2+",
+          "why": "wins the exchange; White must recapture with the rook, since Kxf2 is illegal after the bishop opens the queen's diagonal."
+        },
+        "candidates": [
+          {
+            "move": "Re2",
+            "idea": "attacks e5 and threatens Rxe5+; after ...Rxe5, Bxe5 wins the h5 rook",
+            "opponent_best_reply": "Bxf2+: White plays Rxf2, losing the exchange but keeping f6 defended and the bishop h2 active",
+            "verdict": "best practical move; forces Black to address the e5 tactic"
+          },
+          {
+            "move": "Bg3",
+            "idea": "defends f2 and attacks e5, and after ...Bxf2+ the bishop recaptures with tempo on the queen",
+            "opponent_best_reply": "Bxf2+: Bxf2 Qc6, when f6 is undefended and Black remains winning",
+            "verdict": "active but allows Black to win f6 and keep a large advantage"
+          },
+          {
+            "move": "g4",
+            "idea": "attacks the h5 rook and gains space",
+            "opponent_best_reply": "Bxf2+: Rxf2 Rh6!, saving the rook and keeping the exchange",
+            "verdict": "creates play but Black can consolidate with ...Rh6"
+          }
+        ],
+        "choice": "Re2 creates an immediate threat against e5 and the h5 rook, while the likely ...Bxf2+ lets White recapture with the e2 rook, saving f6 and keeping the h2 bishop for counterplay.",
+        "notes": "After ...Bxf2+ Rxf2, Black's queen may pin the f2 rook from c5; use Bg3 and g3/g4 to harass the h5 rook. Keep f6 protected while the f2 rook is unpinned.",
+        "move": "Re2"
+      },
+      "eval": -1000,
+      "best": "Re2",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 76,
+      "color": "b",
+      "san": "Qc6",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1039,
+      "eval": -1000,
+      "mate": -3,
+      "best": "Bxf2+",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 77,
+      "color": "w",
+      "san": "Kh1",
+      "requests": 2,
+      "promptTokens": 5150,
+      "completionTokens": 42630,
+      "reasoningChars": 128777,
+      "reasks": 0,
+      "flagged": "Kh1",
+      "notes": "After 39.Kh1 Bxf2 40.Rxf2, Black remains materially winning; keep f6 protected, use the bishop on h2, and avoid allowing the c1 rook to win the f1 knight.",
+      "thinkMs": 161294,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black threatens Qxg2#: the queen captures g2 with Bb7 supporting it, while Rf2 is pinned by Bc5 and cannot recapture.",
+        "opponent_best_move": {
+          "move": "Qxg2#",
+          "why": "queen takes g2; the f2 rook is pinned by Bc5 to Kg1, so the king cannot be saved."
+        },
+        "candidates": [
+          {
+            "move": "Kh1",
+            "idea": "move the king off the c5-g1 pin, so Rf2 can answer Qxg2+ with Rxg2.",
+            "opponent_best_reply": "Bxf2: Black wins the f2 rook for the bishop, but White can recapture and avoid mate.",
+            "verdict": "Best practical defense; material is lost, but immediate mate is stopped."
+          },
+          {
+            "move": "Re3",
+            "idea": "interpose on the c5-g1 diagonal to unpin Rf2.",
+            "opponent_best_reply": "Bxe3: the bishop takes the rook, and Nxe3 is illegal because Nf1 is pinned by Rc1 to Kg1.",
+            "verdict": "Worse: Black wins a rook for free."
+          },
+          {
+            "move": "Rxe5+",
+            "idea": "give check and win the e5 pawn.",
+            "opponent_best_reply": "Rxe5: Black's h5 rook captures the checking rook; after Bxe5, Qxg2# still falls.",
+            "verdict": "Loses a rook and does not stop mate."
+          }
+        ],
+        "choice": "Kh1 is the only move that stops immediate Qxg2 mate. Re3 loses a rook for free because the knight is pinned, and the checking move Rxe5+ does not solve the mating threat.",
+        "notes": "After 39.Kh1 Bxf2 40.Rxf2, Black remains materially winning; keep f6 protected, use the bishop on h2, and avoid allowing the c1 rook to win the f1 knight.",
+        "move": "Kh1"
+      },
+      "eval": -1000,
+      "mate": -2,
+      "best": "Rxe5+",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 78,
+      "color": "b",
+      "san": "b4",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1040,
+      "eval": -1000,
+      "best": "Qxg2+",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 79,
+      "color": "w",
+      "san": "Rxe5+",
+      "requests": 1,
+      "promptTokens": 2329,
+      "completionTokens": 64937,
+      "reasoningChars": 191829,
+      "reasks": 0,
+      "notes": "Black is overwhelmingly ahead. After 40.Rxe5+ Rxe5, save the f2-rook with Rf4 if possible; keep the bishop from being pinned and watch ...Rxf1+ and ...Qxg2+.",
+      "thinkMs": 255505,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black's bishops and rooks are pressing f1/f2/h2; ...Bxf2 wins an exchange and ...Rxf1+ can win the pinned knight. White's bishop on h2 is pinned by the h5-rook.",
+        "opponent_best_move": {
+          "move": "Bxf2",
+          "why": "wins the f2-rook for the bishop and keeps heavy pressure on f1/h2."
+        },
+        "candidates": [
+          {
+            "move": "Re4",
+            "idea": "sidestep the c5-bishop's attack on f2 while keeping the rook active.",
+            "opponent_best_reply": "Bxf2: wins the f2-rook, and White still has trouble unpinning.",
+            "verdict": "loses an exchange without enough compensation."
+          },
+          {
+            "move": "Rd2",
+            "idea": "keep f2 defended and prepare to recapture on f2 after ...Bxf2.",
+            "opponent_best_reply": "Bxf2: 41.Rxf2 Rxf1+ 42.Rxf1, leaving Black still winning but reducing White's pieces.",
+            "verdict": "possible, but passive and does not use the forcing check."
+          },
+          {
+            "move": "Rxe5+",
+            "idea": "force Black to address the e-file check; if Black takes, try to trade off the active h5-rook or win the e-pawn.",
+            "opponent_best_reply": "Rxe5: 41.Rf4 (best save) leaves White down a rook for a pawn, but avoids losing both rooks.",
+            "verdict": "best practical forcing try in a lost position."
+          }
+        ],
+        "choice": "Rxe5+ is the only check and the most active way to reduce Black's attack; passive rook moves let Black convert the pin and material advantage without difficulty.",
+        "notes": "Black is overwhelmingly ahead. After 40.Rxe5+ Rxe5, save the f2-rook with Rf4 if possible; keep the bishop from being pinned and watch ...Rxf1+ and ...Qxg2+.",
+        "move": "Rxe5+"
+      },
+      "eval": -1000,
+      "mate": -6,
+      "best": "Rf5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 80,
+      "color": "b",
+      "san": "Rxe5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1038,
+      "eval": -1000,
+      "mate": -3,
+      "best": "Rxe5",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 81,
+      "color": "w",
+      "san": "Bxe5",
+      "requests": 1,
+      "promptTokens": 2250,
+      "completionTokens": 18059,
+      "reasoningChars": 53817,
+      "reasks": 0,
+      "notes": "After 41.Bxe5 expect 41...Rxf1+ 42.Kh2 Rxf2; play g3 to avoid ...Qxg2 mate. Keep the bishop active and watch Black's queen and bishops.",
+      "thinkMs": 108426,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black attacks the f2-rook with Bc5 and the f1-knight with Rc1; the g2-pawn is pinned to the king, so ...Qxg2+ and ...Rxf1+ are immediate dangers.",
+        "opponent_best_move": {
+          "move": "Rxf1+",
+          "why": "Captures the knight with check; if White recaptures on f1, ...Qxg2+ can become mate because the rook leaves f2."
+        },
+        "candidates": [
+          {
+            "move": "Bxe5",
+            "idea": "Capture the undefended e5-rook while keeping the f2-rook to guard against ...Qxg2+.",
+            "opponent_best_reply": "Rxf1+: wins the knight with check.",
+            "verdict": "Best practical defence; after Kh2 Rxf2 g3 White avoids immediate mate and keeps fighting."
+          },
+          {
+            "move": "Bf4",
+            "idea": "Attack the e5-rook and keep the f2-rook on guard.",
+            "opponent_best_reply": "Rxf1+: wins the knight, then ...Rxf2.",
+            "verdict": "Less forcing; Black keeps the strong rook and attack."
+          },
+          {
+            "move": "Rf4",
+            "idea": "Save the rook from Bc5.",
+            "opponent_best_reply": "Qxg2#: the queen takes the pinned pawn and mates.",
+            "verdict": "Loses immediately."
+          }
+        ],
+        "choice": "Bxe5 is the only move that wins the e5-rook and keeps the f2-rook available to stop ...Qxg2 mate.",
+        "notes": "After 41.Bxe5 expect 41...Rxf1+ 42.Kh2 Rxf2; play g3 to avoid ...Qxg2 mate. Keep the bishop active and watch Black's queen and bishops.",
+        "move": "Bxe5"
+      },
+      "eval": -1000,
+      "mate": -2,
+      "best": "Rf3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 82,
+      "color": "b",
+      "san": "Bxf2",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 1040,
+      "eval": -1000,
+      "mate": -1,
+      "best": "Bxf2",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 83,
+      "color": "w",
+      "san": "Bf4",
+      "requests": 2,
+      "promptTokens": 4928,
+      "completionTokens": 16394,
+      "reasoningChars": 49228,
+      "reasks": 0,
+      "flagged": "Bf4",
+      "notes": "All legal moves lose to ...Qxg2#. Bf4 attacks Rc1 and keeps the bishop central. If Black errs, play Bxc1. Do not move the g2-pawn, it is pinned.",
+      "thinkMs": 85002,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black still threatens 42...Qxg2#: the queen on c6 captures the pinned g2-pawn, the b7-bishop defends g2, and the h1-king has no escape. The c1-rook also attacks the pinned knight f1.",
+        "opponent_best_move": {
+          "move": "Qxg2#",
+          "why": "The queen captures the g2-pawn, giving mate: the king cannot take g2 because the b7-bishop defends it, and all flight squares are covered."
+        },
+        "candidates": [
+          {
+            "move": "Bf4",
+            "idea": "Keep the bishop active and attack the c1-rook along f4-e3-d2-c1.",
+            "opponent_best_reply": "Qxg2#: immediate mate.",
+            "verdict": "Loses to mate, but is the most active practical try if Black errs."
+          },
+          {
+            "move": "Bh2",
+            "idea": "Move the bishop to h2 and cover g1.",
+            "opponent_best_reply": "Qxg2#: the queen mates on g2; the king cannot capture it and has no flight square.",
+            "verdict": "Still mate."
+          },
+          {
+            "move": "a3",
+            "idea": "Make a waiting pawn move.",
+            "opponent_best_reply": "Qxg2#: immediate mate.",
+            "verdict": "Still mate."
+          }
+        ],
+        "choice": "No legal move stops Qxg2#. I choose Bf4, the most active move, attacking the c1-rook in case Black fails to convert the mate.",
+        "notes": "All legal moves lose to ...Qxg2#. Bf4 attacks Rc1 and keeps the bishop central. If Black errs, play Bxc1. Do not move the g2-pawn, it is pinned.",
+        "move": "Bf4"
+      },
+      "eval": -1000,
+      "mate": -1,
+      "best": "a3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 84,
+      "color": "b",
+      "san": "g5",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 83,
+      "eval": -1000,
+      "mate": -1,
+      "best": "Qxg2#",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 85,
+      "color": "w",
+      "san": "Bxc1",
+      "requests": 2,
+      "promptTokens": 4990,
+      "completionTokens": 15867,
+      "reasoningChars": 47186,
+      "reasks": 0,
+      "flagged": "Bxc1",
+      "notes": "No defense to Qxg2# exists. If Black does not mate, keep the extra rook and watch for Qxc1 or Rxf1+.",
+      "thinkMs": 84443,
+      "costUsd": 0,
+      "structured": {
+        "threats": "Black has an immediate mate with Qxg2#: the queen captures the g2-pawn, protected by the b7-bishop, and the white king has no escape.",
+        "opponent_best_move": {
+          "move": "Qxg2#",
+          "why": "Qxg2 is checkmate because the g2-square is protected by the b7-bishop and White cannot capture or block."
+        },
+        "candidates": [
+          {
+            "move": "Bxc1",
+            "idea": "Capture the loose rook on c1 before Black mates.",
+            "opponent_best_reply": "Qxg2#: immediate checkmate.",
+            "verdict": "Loses to mate, but wins a rook if Black fails to play it."
+          },
+          {
+            "move": "Bxg5",
+            "idea": "Take the g5-pawn and attack c1 along the diagonal.",
+            "opponent_best_reply": "Qxg2#: immediate checkmate.",
+            "verdict": "Also loses to mate and gains less than Bxc1."
+          },
+          {
+            "move": "Kh2",
+            "idea": "Try to step off the mating diagonal.",
+            "opponent_best_reply": "Qxg2#: the queen still mates on g2.",
+            "verdict": "No escape from the mate."
+          }
+        ],
+        "choice": "All legal moves lose to Qxg2#, so I take the rook with Bxc1 to maximize the material gain in case Black errs.",
+        "notes": "No defense to Qxg2# exists. If Black does not mate, keep the extra rook and watch for Qxc1 or Rxf1+.",
+        "move": "Bxc1"
+      },
+      "eval": -1000,
+      "mate": -1,
+      "best": "a3",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    },
+    {
+      "ply": 86,
+      "color": "b",
+      "san": "Qxg2#",
+      "requests": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "reasoningChars": 0,
+      "reasks": 0,
+      "thinkMs": 258,
+      "eval": -1000,
+      "mate": 0,
+      "best": "Qxg2#",
+      "loss": 0,
+      "winDrop": 0,
+      "accuracy": 100
+    }
+  ],
+  "review": {
+    "engine": "Stockfish 19 lite",
+    "depth": 12,
+    "white": {
+      "accuracy": 88.5,
+      "avgLoss": 53,
+      "inaccuracies": 6,
+      "mistakes": 3,
+      "blunders": 2
+    },
+    "black": {
+      "accuracy": 92,
+      "avgLoss": 27,
+      "inaccuracies": 7,
+      "mistakes": 2,
+      "blunders": 0
+    }
+  }
+}
