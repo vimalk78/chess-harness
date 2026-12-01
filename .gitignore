@@ -29,6 +29,7 @@ reports/
 chess-agent-arena-*.json
 chess-agent-arena-*.md
 batch-logs/
+position-runs/
 
 # Stockfish engine files, copied from node_modules by vite.config.ts
 public/engine/

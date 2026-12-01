@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "results": "node --experimental-strip-types --no-warnings scripts/results.mjs",
-    "arena": "node scripts/arena.mjs"
+    "arena": "node scripts/arena.mjs",
+    "positions": "node scripts/positions.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

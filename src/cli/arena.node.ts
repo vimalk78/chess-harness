@@ -2,13 +2,10 @@
 // result files to results/, the way "Submit result…" makes them. Run it with `npm run arena`;
 // scripts/arena.mjs loads this file through Vite so it can import the site's code as it is.
 
-import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import type { Color, ReasoningEffort } from "../agents/types";
-import { UciEngine } from "../engine/uci";
 import type { GameEvent } from "../game/referee";
 import { RESULTS_DIR, validateResultFile } from "../game/resultFile";
 import type { SavedGame, SideConfig } from "../game/savedGame";
@@ -16,6 +13,7 @@ import { LIBRARY } from "../harness/presets";
 import { fetchFreeQuota } from "../llm/models";
 import { isFreeModel, OpenRouterClient } from "../llm/openrouter";
 import { buildResult, checkAgent, playGame, sideConfig } from "./batch";
+import { fmtTime, startEngine } from "./engine.node";
 
 const USAGE = `Plays games with no browser and writes their result files to results/.
 
@@ -40,25 +38,6 @@ First Ctrl-C: finish the games being played, start no more. Second Ctrl-C: stop 
 
 const EFFORTS = ["minimal", "low", "medium", "high"];
 
-/** The real engine (the lite single-threaded build the site serves), as a child process. */
-function startEngine(): { engine: UciEngine; quit: () => void } {
-  const path = createRequire(import.meta.url)("stockfish").findEngine("lite-single");
-  const child = spawn(process.execPath, [path], { stdio: "pipe" });
-  const listeners: ((l: string) => void)[] = [];
-  let buf = "";
-  child.stdout.on("data", (d: Buffer) => {
-    buf += d.toString();
-    const lines = buf.split("\n");
-    buf = lines.pop() ?? "";
-    for (const line of lines) if (line.trim()) listeners.forEach((l) => l(line.trim()));
-  });
-  return { engine: new UciEngine({ send: (c) => child.stdin.write(c + "\n"), onLine: (l) => listeners.push(l) }), quit: () => child.kill() };
-}
-
-const fmtTime = (ms: number) => {
-  const s = Math.round(ms / 1000);
-  return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m${String(s % 60).padStart(2, "0")}s`;
-};
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 
 export async function main(argv: string[], root: string, arenaVersion: string): Promise<number> {

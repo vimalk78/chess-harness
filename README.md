@@ -116,6 +116,29 @@ npm run arena -- --white planner-structured --black stockfish:1600 --model parti
 - API errors pause the game and retry after a minute; after 6 in a row the game is given up and left unfinished. First Ctrl-C finishes the games in progress and starts no more; a second stops at once.
 - Harnesses saved in your browser aren't available here: use a preset id, `community:<id>`, or `stockfish:<1320|1600|2000|2400|full>`. `npm run arena -- --help` lists every option.
 
+### Comparing harnesses on positions
+
+Games are a slow way to tell two harnesses apart: most of a game's moves are in the opening or in a position that's already decided. `npm run positions` asks each harness for one move in each of 200 fixed, undecided middlegame positions, judges the move with Stockfish, and compares the harnesses position by position:
+
+```sh
+export OPENROUTER_API_KEY=sk-or-...
+npm run positions -- --harness planner-structured,planner-structured-check --model particle-ai/particle-1:free
+npm run positions -- --harness planner-structured,planner-structured-check --model particle-ai/particle-1:free --report
+```
+
+The first harness is the baseline. Answers are saved one by one to `position-runs/` (not committed), so a run can be stopped (Ctrl-C) and continued with the same command; changing a harness's prompt starts a fresh run for it. Like the batch runner, it checks your daily free-model allowance (`--min-free`, default 20).
+
+How it avoids fitting a harness to its own test:
+
+- **The positions come from human games** (Lichess's January 2013 archive, CC0, both players rated 1500+), one per game, picked by rules and a fixed seed. Half are random; half are positions where the human to move then made a bad move, so they're harder. No harness or model had a say in the choice, and none of the arena's games are in it.
+- **Two sets, from different games.** `dev` (the default) is for trying ideas; `--set final` is for confirming one, once.
+- **The measure is fixed in advance:** bad moves, meaning 10 or more points of winning chance given away (the review's mistakes and blunders), compared pairwise with an exact McNemar test. Mean loss is shown as a second view.
+- **Nothing is judged early.** While a run is going the log says only that a position was answered, and the report shows no scores until both harnesses have answered the whole set (so not with `--limit`, which is for smoke tests).
+
+What it can't tell: a position is asked on its own, with the real move list but no notes from earlier moves, so it doesn't measure how well a harness plans across moves. A clear win here is a reason to play games (both colours, a second model), not a replacement for them. 200 positions find a large improvement (bad moves halved) most of the time, and will miss small ones.
+
+`npm run positions -- make <archive.pgn.zst>` rebuilds the sets from the [Lichess database](https://database.lichess.org/).
+
 ## Code-level agents
 
 For anything a harness config can't express (several calls per move, voting, critique loops), write an agent in code: add a file to `src/agents/` that exports an `AgentDefinition`, then add it to `CODE_AGENTS` in `src/agents/registry.ts`.
@@ -183,6 +206,7 @@ interface GameView {
 ```
 harnesses/    Built-in, retired and community harnesses (JSON), bundled into the site
 results/      Submitted game results (JSON), checked by CI
+positions/    Position sets for comparing harnesses (npm run positions)
 src/agents/   Agent interface, registry, Human and Stockfish agents, move parser
 src/engine/   UCI driver for the Stockfish Web Worker
 src/harness/  Harness config format, loading harnesses/, runner, template variables, context blocks, saving/sharing, submissions
