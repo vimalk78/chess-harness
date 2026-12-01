@@ -82,8 +82,8 @@ function loadSides(): Record<Color, Side> {
   try {
     const saved = JSON.parse(localStorage.getItem(SIDES_STORAGE) ?? "null");
     if (saved?.w && saved?.b) {
-      getAgent(saved.w.agentId);
-      getAgent(saved.b.agentId);
+      // An agent that's gone (a deleted preset) falls back to Harnessed; the rest of the setup stays.
+      for (const c of ["w", "b"] as const) if (!agentExists(saved[c].agentId)) saved[c] = { ...saved[c], agentId: "harnessed" };
       // One-time update: White was saved with the old default (often rate-limited) Gemma model.
       if (saved.w.agentId === "harnessed" && saved.w.model === "google/gemma-4-26b-a4b-it:free") {
         saved.w = { ...saved.w, model: DEFAULT_SIDES.w.model };

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ENGINE_AGENTS } from "../agents/engine";
 import { CODE_AGENTS, communityAgentId, customAgentId, getAgent, harnessConfigFor, isLibraryHarness } from "../agents/registry";
 import type { HarnessConfig } from "../harness/config";
-import { COMMUNITY, PRESETS } from "../harness/presets";
+import { COMMUNITY, PRESETS, RETIRED } from "../harness/presets";
 import type { Color, ReasoningEffort } from "../agents/types";
 import { isOftenRateLimited, type ModelInfo } from "../llm/models";
 import type { SideConfig as Side } from "./useGame";
@@ -27,6 +27,7 @@ interface Props {
 export function SideConfig({ color, value, disabled, models, freeOnly, harnesses, onChange, onHarness }: Props) {
   const def = getAgent(value.agentId);
   const author = harnessConfigFor(value.agentId)?.author;
+  const retired = RETIRED.find((h) => h.id === value.agentId);
   const id = `side-${color}`;
   const modelId = value.model.trim();
   const offered = (models ?? []).filter((m) => !freeOnly || m.free);
@@ -69,6 +70,8 @@ export function SideConfig({ color, value, disabled, models, freeOnly, harnesses
             </option>
           ))}
         </optgroup>
+        {/* A browser or saved game may still have a retired preset selected: show it rather than switching it silently. */}
+        {retired && <option value={retired.id}>{retired.name} (retired)</option>}
         {COMMUNITY.length > 0 && (
           <optgroup label="Community">
             {COMMUNITY.map((h) => (

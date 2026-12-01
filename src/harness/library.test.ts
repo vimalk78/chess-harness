@@ -2,15 +2,17 @@
 // CI runs this on every pull request, so a broken submission can't be merged unnoticed.
 
 import { describe, expect, it } from "vitest";
+import { harnessConfigFor, isLibraryHarness } from "../agents/registry";
 import { validateHarness } from "./config";
 import { ALL_VARIABLE_NAMES } from "./contextBlocks";
-import { COMMUNITY, PRESETS } from "./presets";
+import { ALL_PRESETS, COMMUNITY, LIBRARY, PRESETS, RETIRED } from "./presets";
 import { templateVariables } from "./template";
 
 // Raw file contents, read by Vite, so a file that isn't valid JSON is reported rather than skipped.
 const raw = {
   ...import.meta.glob<string>("../../harnesses/*", { eager: true, query: "?raw", import: "default" }),
   ...import.meta.glob<string>("../../harnesses/community/*", { eager: true, query: "?raw", import: "default" }),
+  ...import.meta.glob<string>("../../harnesses/retired/*", { eager: true, query: "?raw", import: "default" }),
 };
 const KNOWN_KEYS = new Set(["version", "id", "name", "description", "author", "systemPrompt", "turnPrompt", "reaskPrompt", "precheck", "maxReasks", "fallback", "keepNotes", "notesMaxChars", "analysisRounds", "replyFormat", "moveCheck", "builder"]);
 
@@ -25,7 +27,18 @@ const files = Object.entries(raw)
 
 describe("harnesses/ folder", () => {
   it("has the built-in presets", () => {
-    expect(PRESETS.map((p) => p.id)).toEqual(["raw", "harnessed", "harnessed-tactics", "harnessed-notes", "facts-as-lists", "attacker", "attacker-notes", "planner-notes", "planner-threats", "planner-safety", "planner-full-safety", "planner-structured", "planner-structured-long-notes", "planner-structured-check", "calculator"]);
+    expect(PRESETS.map((p) => p.id)).toEqual(["raw", "harnessed", "facts-as-lists", "attacker-notes", "planner-structured", "planner-structured-check", "calculator"]);
+  });
+
+  it("keeps the retired presets by id, out of the menus", () => {
+    expect(RETIRED.map((p) => p.id).sort()).toEqual(["planner-full-safety", "planner-notes", "planner-safety", "planner-structured-long-notes", "planner-threats"]);
+    expect(PRESETS.filter((p) => RETIRED.includes(p))).toEqual([]);
+    expect(ALL_PRESETS).toHaveLength(PRESETS.length + RETIRED.length);
+    for (const p of RETIRED) {
+      expect(LIBRARY).toContain(p);
+      expect(harnessConfigFor(p.id)).toBe(p);
+      expect(isLibraryHarness(p.id)).toBe(true);
+    }
   });
 
   it("has only .json harness files in community/ (plus its README)", () => {

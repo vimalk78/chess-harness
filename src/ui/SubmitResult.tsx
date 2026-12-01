@@ -4,7 +4,7 @@ import { buildResultFile, resultCommitMessage, resultFileName, RESULTS_DIR, type
 import { evaluatePositions, REVIEW_DEPTH, reviewMoves, type GameReview } from "../game/review";
 import type { SavedGame } from "../game/savedGame";
 import { buildTranscript } from "../game/transcript";
-import { COMMUNITY, PRESETS } from "../harness/presets";
+import { ALL_PRESETS, COMMUNITY } from "../harness/presets";
 import { githubNewFile, REPO } from "../harness/submit";
 import { copyText } from "./clipboard";
 
@@ -162,7 +162,7 @@ export function SubmitResult({ game, pgn, onClose, download }: Props) {
         arenaVersion: __ARENA_VERSION__,
         submittedBy: name,
         comment,
-        presets: PRESETS,
+        presets: ALL_PRESETS,
         community: COMMUNITY,
         review: review.status === "done" ? review.review : undefined,
       }),

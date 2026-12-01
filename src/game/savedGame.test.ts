@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HARNESSED_PRESET, PLANNER_NOTES_PRESET } from "../harness/presets";
+import { HARNESSED_PRESET, PLANNER_STRUCTURED_PRESET } from "../harness/presets";
 import { gameFileName, historyFromPgn, isUnfinished, parseSavedGame } from "./savedGame";
 
 const fallback = (id: string) => (id === "harnessed" ? HARNESSED_PRESET : null);
@@ -78,12 +78,12 @@ describe("gameFileName", () => {
     const startedAt = new Date(2026, 10, 28, 13, 36, 29).getTime();
     const g = {
       startedAt,
-      sides: { w: { agentId: "planner-notes", model: "particle-ai/particle-1:free", effort: "" as const }, b: { agentId: "stockfish:1320", model: "x/y", effort: "" as const } },
-      harnesses: { w: PLANNER_NOTES_PRESET, b: null },
+      sides: { w: { agentId: "planner-structured", model: "particle-ai/particle-1:free", effort: "" as const }, b: { agentId: "stockfish:1320", model: "x/y", effort: "" as const } },
+      harnesses: { w: PLANNER_STRUCTURED_PRESET, b: null },
     };
-    expect(gameFileName(g, "json")).toBe("chess-agent-arena-2026-11-28-1336-planner-notes-particle-1-vs-stockfish-1320.json");
+    expect(gameFileName(g, "json")).toBe("chess-agent-arena-2026-11-28-1336-planner-structured-particle-1-vs-stockfish-1320.json");
     expect(gameFileName({ ...g, sides: { ...g.sides, b: { agentId: "human", model: "", effort: "" as const } } }, "md")).toBe(
-      "chess-agent-arena-2026-11-28-1336-planner-notes-particle-1-vs-human.md",
+      "chess-agent-arena-2026-11-28-1336-planner-structured-particle-1-vs-human.md",
     );
   });
 });

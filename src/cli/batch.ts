@@ -12,7 +12,7 @@ import { buildResultFile, resultFileName, type ResultFile } from "../game/result
 import { evaluatePositions, REVIEW_DEPTH, reviewMoves } from "../game/review";
 import type { SavedGame, SideConfig } from "../game/savedGame";
 import { buildTranscript } from "../game/transcript";
-import { COMMUNITY, PRESETS } from "../harness/presets";
+import { ALL_PRESETS, COMMUNITY } from "../harness/presets";
 import { sideLabel } from "../ui/useGame";
 
 export interface PlayOptions {
@@ -122,7 +122,7 @@ export async function buildResult(
   const evals = await evaluatePositions(game.history, engine);
   const review = reviewMoves(game.history, evals, ENGINE_NAME, REVIEW_DEPTH);
   const pgn = pgnOf(game);
-  const built = buildResultFile(game, { pgn, review, presets: PRESETS, community: COMMUNITY, ...opts });
+  const built = buildResultFile(game, { pgn, review, presets: ALL_PRESETS, community: COMMUNITY, ...opts });
   if (!built.ok) return built;
   return { ok: true, file: built.file, name: resultFileName(built.file), transcript: buildTranscript(game, pgn) };
 }

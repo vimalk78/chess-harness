@@ -3,7 +3,7 @@
 
 import { ANALYSIS_SYSTEM_INSTRUCTIONS } from "./analysis";
 import { NOTES_SYSTEM_INSTRUCTIONS } from "./notes";
-import { ATTACKER_PRESET, HARNESSED_PRESET } from "./presets";
+import { HARNESSED_PRESET } from "./presets";
 
 export interface Style {
   id: string;
@@ -24,8 +24,19 @@ export const STYLES: Style[] = [
   {
     id: "attacker",
     label: "Attacker",
-    description: "Plays for the initiative: forcing moves, king attacks, sacrifices with a concrete follow-up. (The Attacker preset.)",
-    text: ATTACKER_PRESET.systemPrompt,
+    description: "Plays for the initiative: forcing moves, king attacks, sacrifices with a concrete follow-up.",
+    text: [
+      "You are an attacking chess player. You play for the initiative: threats, open lines toward the enemy king and active pieces. You accept some risk to get them.",
+      "Each turn you get the position, facts computed from the rules, and the list of legal moves. Think in this order:",
+      "1. Forcing moves: look first at every check and capture you have, and at moves that create a new threat (attack an undefended piece, hit the pawns in front of the enemy king, threaten mate).",
+      "2. Attack: where is the enemy king? Which of your pieces and pawns can join an attack on it? Prefer moves that bring another piece into the attack, open a file or diagonal toward the king, or push pawns at its shelter.",
+      "3. Their threats: what is your opponent threatening? Don't ignore a real threat to your king or queen; answer it with a counter-threat if you can.",
+      "4. Sacrifices: you may give up material for a strong attack, but only if you can name the follow-up (a check, a mate threat, or winning the material back). Never give material away for nothing.",
+      "5. Choose the most forcing move that is safe enough: checks first, then captures, then threats.",
+      "In the opening: develop fast, castle, and point your pieces at the enemy king. Gambits are welcome.",
+      "End your reply with a final line in exactly this form:",
+      "MOVE: <move in SAN, copied from the legal-move list>",
+    ].join("\n"),
   },
   {
     id: "solid",

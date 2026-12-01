@@ -1,5 +1,5 @@
 // Every agent a side can pick:
-//   - harness presets (Raw, Harnessed, Harnessed + tactical facts), by preset id
+//   - harness presets (Raw, Harnessed, ...), by preset id; retired presets still resolve
 //   - community harnesses from harnesses/community/, as "community:<id>"
 //   - the user's saved harnesses, as "custom:<id>"
 //   - code agents listed in CODE_AGENTS (Human, plus anything you add)
@@ -8,7 +8,7 @@
 // AgentDefinition and add it to CODE_AGENTS.
 
 import type { HarnessConfig } from "../harness/config";
-import { COMMUNITY, PRESETS } from "../harness/presets";
+import { ALL_PRESETS, COMMUNITY } from "../harness/presets";
 import { harnessDefinition } from "../harness/runner";
 import { harnessStore } from "../harness/store";
 import { ENGINE_AGENTS } from "./engine";
@@ -22,7 +22,7 @@ export const communityAgentId = (harnessId: string) => `community:${harnessId}`;
 
 /** The harness config behind an agent id, or null for code agents. */
 export function harnessConfigFor(agentId: string): HarnessConfig | null {
-  const preset = PRESETS.find((p) => p.id === agentId);
+  const preset = ALL_PRESETS.find((p) => p.id === agentId);
   if (preset) return preset;
   if (agentId.startsWith("custom:")) return harnessStore.get(agentId.slice("custom:".length)) ?? null;
   if (agentId.startsWith("community:")) return COMMUNITY.find((h) => h.id === agentId.slice("community:".length)) ?? null;
@@ -31,7 +31,7 @@ export function harnessConfigFor(agentId: string): HarnessConfig | null {
 
 /** Presets and community harnesses ship with the site: they can be viewed and duplicated, not edited. */
 export function isLibraryHarness(agentId: string): boolean {
-  return PRESETS.some((p) => p.id === agentId) || agentId.startsWith("community:");
+  return ALL_PRESETS.some((p) => p.id === agentId) || agentId.startsWith("community:");
 }
 
 export function getAgent(id: string): AgentDefinition {

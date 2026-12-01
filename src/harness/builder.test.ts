@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BUILDER_ITEMS, DEFAULT_BUILDER, buildTurnPrompt, builderFromTemplate, defaultItem, validateBuilder } from "./builder";
 import { validateHarness } from "./config";
 import { ALL_VARIABLE_NAMES, CONTEXT_BLOCKS } from "./contextBlocks";
-import { HARNESSED_PRESET, TACTICAL_PRESET } from "./presets";
+import { HARNESSED_PRESET, ATTACKER_NOTES_PRESET } from "./presets";
 import { renderPrompts } from "./runner";
 import { STYLES, matchStyle, styleText } from "./styles";
 import { templateVariables } from "./template";
@@ -34,8 +34,8 @@ describe("harness builder", () => {
   });
 
   it("picks up the blocks a hand-written prompt uses", () => {
-    const spec = builderFromTemplate(templateVariables(TACTICAL_PRESET.turnPrompt));
-    expect(spec.items.map((i) => i.name)).toEqual(["side", "pgn", "fen", "board_ascii", "attacks", "captures", "checks", "legal_moves"]);
+    const spec = builderFromTemplate(templateVariables(ATTACKER_NOTES_PRESET.turnPrompt));
+    expect(spec.items.map((i) => i.name)).toEqual(["side", "pgn", "fen", "board_ascii", "my_notes", "attacks", "captures", "checks", "legal_moves"]);
   });
 
   it("validation rejects unknown items and drops a checklist that no longer matches the prompt", () => {

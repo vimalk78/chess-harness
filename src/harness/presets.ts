@@ -1,6 +1,8 @@
 // Harnesses that ship with the site, read from the harnesses/ folder at the repo root:
 //   harnesses/*.json            the built-in presets
 //   harnesses/community/*.json  harnesses submitted by pull request (see CONTRIBUTING.md)
+//   harnesses/retired/*.json    old presets: out of the menus, but published results, saved
+//                               games and the batch runner can still find them by id
 // Each file is one harness in the same JSON format the editor exports. The file name
 // (without .json) is the harness id. src/harness/library.test.ts checks every file.
 
@@ -37,27 +39,25 @@ function preset(id: string): HarnessConfig {
 
 export const RAW_PRESET = preset("raw");
 export const HARNESSED_PRESET = preset("harnessed");
-export const TACTICAL_PRESET = preset("harnessed-tactics");
-export const NOTES_PRESET = preset("harnessed-notes");
 export const LISTS_PRESET = preset("facts-as-lists");
-export const ATTACKER_PRESET = preset("attacker");
 export const ATTACKER_NOTES_PRESET = preset("attacker-notes");
 export const CALCULATOR_PRESET = preset("calculator");
-export const PLANNER_NOTES_PRESET = preset("planner-notes");
-export const PLANNER_THREATS_PRESET = preset("planner-threats");
-export const PLANNER_SAFETY_PRESET = preset("planner-safety");
-export const PLANNER_FULL_SAFETY_PRESET = preset("planner-full-safety");
 export const PLANNER_STRUCTURED_PRESET = preset("planner-structured");
-export const PLANNER_STRUCTURED_LONG_NOTES_PRESET = preset("planner-structured-long-notes");
 export const PLANNER_STRUCTURED_CHECK_PRESET = preset("planner-structured-check");
 
 /** Built-in presets, in menu order. */
-export const PRESETS: HarnessConfig[] = [RAW_PRESET, HARNESSED_PRESET, TACTICAL_PRESET, NOTES_PRESET, LISTS_PRESET, ATTACKER_PRESET, ATTACKER_NOTES_PRESET, PLANNER_NOTES_PRESET, PLANNER_THREATS_PRESET, PLANNER_SAFETY_PRESET, PLANNER_FULL_SAFETY_PRESET, PLANNER_STRUCTURED_PRESET, PLANNER_STRUCTURED_LONG_NOTES_PRESET, PLANNER_STRUCTURED_CHECK_PRESET, CALCULATOR_PRESET];
+export const PRESETS: HarnessConfig[] = [RAW_PRESET, HARNESSED_PRESET, LISTS_PRESET, ATTACKER_NOTES_PRESET, PLANNER_STRUCTURED_PRESET, PLANNER_STRUCTURED_CHECK_PRESET, CALCULATOR_PRESET];
+
+/** Presets taken out of the menus. Results name a preset by id only, so these files keep their prompts on record. */
+export const RETIRED: HarnessConfig[] = load(import.meta.glob<string>("../../harnesses/retired/*.json", { eager: true, query: "?raw", import: "default" }));
+
+/** Presets that a game may have been played with, retired ones included. */
+export const ALL_PRESETS: HarnessConfig[] = [...PRESETS, ...RETIRED];
 
 /** Community harnesses, sorted by name. */
 export const COMMUNITY: HarnessConfig[] = load(
   import.meta.glob<string>("../../harnesses/community/*.json", { eager: true, query: "?raw", import: "default" }),
 ).sort((a, b) => a.name.localeCompare(b.name));
 
-/** Every harness that ships with the site (read-only in the editor). */
-export const LIBRARY: HarnessConfig[] = [...PRESETS, ...COMMUNITY];
+/** Every harness that ships with the site, retired ones included (read-only in the editor). */
+export const LIBRARY: HarnessConfig[] = [...ALL_PRESETS, ...COMMUNITY];

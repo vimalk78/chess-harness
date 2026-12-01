@@ -6,7 +6,7 @@ import { latestNotes } from "../game/savedGame";
 import { buildTranscript } from "../game/transcript";
 import { validateHarness } from "./config";
 import { extractNotes } from "./notes";
-import { HARNESSED_PRESET, NOTES_PRESET } from "./presets";
+import { HARNESSED_PRESET, ATTACKER_NOTES_PRESET } from "./presets";
 import { createHarnessAgent, renderPrompts } from "./runner";
 
 describe("extractNotes", () => {
@@ -40,9 +40,9 @@ describe("notes settings", () => {
   it("the preset passes notes back through {{my_notes}}", () => {
     const chess = new Chess();
     const game = { history: [], fen: chess.fen(), legalMoves: chess.moves(), myColor: "w" as const, previousAttempts: [] };
-    expect(renderPrompts(NOTES_PRESET, game).user).toContain("(check them against the position): (none yet)");
-    expect(renderPrompts(NOTES_PRESET, { ...game, myNotes: "plan: e4, Nf3" }).user).toContain("position): plan: e4, Nf3");
-    expect(NOTES_PRESET.keepNotes).toBe(true);
+    expect(renderPrompts(ATTACKER_NOTES_PRESET, game).user).toContain("(check them against the position): (none yet)");
+    expect(renderPrompts(ATTACKER_NOTES_PRESET, { ...game, myNotes: "plan: e4, Nf3" }).user).toContain("position): plan: e4, Nf3");
+    expect(ATTACKER_NOTES_PRESET.keepNotes).toBe(true);
   });
 });
 
@@ -70,7 +70,7 @@ describe("notes in a game", () => {
     const b = noteTaker("black");
     const events: GameEvent[] = [];
     const runner = new GameRunner(
-      { white: createHarnessAgent(NOTES_PRESET, { model: "m" }, deps(w.llm)), black: createHarnessAgent(NOTES_PRESET, { model: "m" }, deps(b.llm)), maxPlies: 6 },
+      { white: createHarnessAgent(ATTACKER_NOTES_PRESET, { model: "m" }, deps(w.llm)), black: createHarnessAgent(ATTACKER_NOTES_PRESET, { model: "m" }, deps(b.llm)), maxPlies: 6 },
       (e) => events.push(e),
     );
     await runner.start();
@@ -83,7 +83,7 @@ describe("notes in a game", () => {
   it("resumes with each side's saved notes", async () => {
     const w = noteTaker("white");
     const runner = new GameRunner(
-      { white: createHarnessAgent(NOTES_PRESET, { model: "m" }, deps(w.llm)), black: createHarnessAgent(NOTES_PRESET, { model: "m" }, deps(w.llm)), maxPlies: 1, startNotes: { w: "saved plan" } },
+      { white: createHarnessAgent(ATTACKER_NOTES_PRESET, { model: "m" }, deps(w.llm)), black: createHarnessAgent(ATTACKER_NOTES_PRESET, { model: "m" }, deps(w.llm)), maxPlies: 1, startNotes: { w: "saved plan" } },
       () => {},
     );
     await runner.start();
@@ -96,11 +96,11 @@ describe("notes in a game", () => {
       return { history: [], fen: c.fen(), legalMoves: c.moves(), myColor: "w", previousAttempts: [], signal: new AbortController().signal, myNotes };
     };
     const reasoned: LlmClient = { chat: async () => ({ text: "MOVE: e4", reasoning: "…\nNOTES: from reasoning\n" }) };
-    const r1 = await createHarnessAgent(NOTES_PRESET, { model: "m" }, deps(reasoned)).nextMove(game());
+    const r1 = await createHarnessAgent(ATTACKER_NOTES_PRESET, { model: "m" }, deps(reasoned)).nextMove(game());
     expect(r1.log.at(-1)).toEqual({ kind: "notes", text: "from reasoning" });
 
     const bare: LlmClient = { chat: async () => ({ text: "MOVE: e4" }) };
-    const r2 = await createHarnessAgent(NOTES_PRESET, { model: "m" }, deps(bare)).nextMove(game("old"));
+    const r2 = await createHarnessAgent(ATTACKER_NOTES_PRESET, { model: "m" }, deps(bare)).nextMove(game("old"));
     expect(r2.log.at(-1)).toMatchObject({ kind: "note", text: expect.stringMatching(/notes are kept/) });
     expect(r2.log.some((e) => e.kind === "notes")).toBe(false);
   });
@@ -109,8 +109,8 @@ describe("notes in a game", () => {
     const md = buildTranscript(
       {
         version: 1, startedAt: 0, savedAt: 0,
-        sides: { w: { agentId: "harnessed-notes", model: "m", effort: "" }, b: { agentId: "human", model: "", effort: "" } },
-        labels: { w: "W", b: "B" }, harnesses: { w: NOTES_PRESET, b: null }, history: ["e4"], result: null, reason: null,
+        sides: { w: { agentId: "attacker-notes", model: "m", effort: "" }, b: { agentId: "human", model: "", effort: "" } },
+        labels: { w: "W", b: "B" }, harnesses: { w: ATTACKER_NOTES_PRESET, b: null }, history: ["e4"], result: null, reason: null,
         events: [
           { t: 0, event: { type: "log", color: "w", entries: [{ kind: "notes", text: "plan: d4 next" }] } },
           { t: 1, event: { type: "move", color: "w", san: "e4", fen: "", history: ["e4"] } },

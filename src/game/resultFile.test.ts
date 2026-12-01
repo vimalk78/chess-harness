@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildPgn } from "./pgn";
 import { buildResultFile, resultCommitMessage, resultFileName, sideStats, terminationOf, validateResultFile, type ResultFile } from "./resultFile";
 import type { SavedGame } from "./savedGame";
-import { ATTACKER_PRESET, HARNESSED_PRESET, LIBRARY, PRESETS } from "../harness/presets";
+import { ATTACKER_NOTES_PRESET, HARNESSED_PRESET, LIBRARY, PRESETS } from "../harness/presets";
 
 const FOOLS_MATE = ["f3", "e5", "g4", "Qh4#"];
 
@@ -13,9 +13,9 @@ function game(over: Partial<SavedGame> = {}): SavedGame {
     version: 1,
     startedAt: Date.UTC(2026, 10, 27, 8, 0),
     savedAt: Date.UTC(2026, 10, 27, 8, 5),
-    sides: { w: { agentId: "harnessed", model: "acme/small-1", effort: "" }, b: { agentId: "attacker", model: "acme/big-2:free", effort: "high" } },
+    sides: { w: { agentId: "harnessed", model: "acme/small-1", effort: "" }, b: { agentId: "attacker-notes", model: "acme/big-2:free", effort: "high" } },
     labels: { w: "Harnessed · acme/small-1", b: "Attacker · acme/big-2:free (high)" },
-    harnesses: { w: HARNESSED_PRESET, b: ATTACKER_PRESET },
+    harnesses: { w: HARNESSED_PRESET, b: ATTACKER_NOTES_PRESET },
     history,
     result: "0-1",
     reason: "checkmate",
@@ -93,14 +93,14 @@ describe("result files", () => {
     expect(f.white.harness).toEqual({ id: "harnessed", name: HARNESSED_PRESET.name, source: "preset" });
     expect(f.black).toMatchObject({ model: "acme/big-2:free", effort: "high" });
     expect(validateResultFile(JSON.parse(JSON.stringify(f)), LIBRARY)).toMatchObject({ ok: true, adjudicated: false });
-    expect(resultFileName(f)).toMatch(/^2026-11-27-harnessed-small-1-vs-attacker-big-2-free-[a-z0-9]+\.json$/);
+    expect(resultFileName(f)).toMatch(/^2026-11-27-harnessed-small-1-vs-attacker-notes-big-2-free-[a-z0-9]+\.json$/);
   });
 
   it("includes the full harness for custom harnesses and changed presets", () => {
     const custom = { ...HARNESSED_PRESET, id: "abc", name: "Mine" };
-    const f = build(game({ sides: { ...game().sides, w: { agentId: "custom:abc", model: "m/x", effort: "" } }, harnesses: { w: custom, b: { ...ATTACKER_PRESET, maxReasks: 5 } } }));
+    const f = build(game({ sides: { ...game().sides, w: { agentId: "custom:abc", model: "m/x", effort: "" } }, harnesses: { w: custom, b: { ...ATTACKER_NOTES_PRESET, maxReasks: 5 } } }));
     expect(f.white.harness).toMatchObject({ source: "custom", config: custom });
-    expect(f.black.harness).toMatchObject({ source: "preset", id: "attacker", config: { maxReasks: 5 } });
+    expect(f.black.harness).toMatchObject({ source: "preset", id: "attacker-notes", config: { maxReasks: 5 } });
     expect(validateResultFile(f, LIBRARY).ok).toBe(true);
   });
 
@@ -136,10 +136,10 @@ describe("result files", () => {
   });
 
   it("records engine sides with their strength, and validates them", () => {
-    const f = build(game({ sides: { ...game().sides, w: { agentId: "stockfish:1600", model: "", effort: "" } }, harnesses: { w: null, b: ATTACKER_PRESET }, labels: { w: "Stockfish 19 lite · Elo 1600", b: "x" } }));
+    const f = build(game({ sides: { ...game().sides, w: { agentId: "stockfish:1600", model: "", effort: "" } }, harnesses: { w: null, b: ATTACKER_NOTES_PRESET }, labels: { w: "Stockfish 19 lite · Elo 1600", b: "x" } }));
     expect(f.white).toEqual({ player: "Stockfish 19 lite · Elo 1600", kind: "engine", engine: { id: "stockfish:1600", name: "Stockfish 19 lite", elo: 1600 } });
     expect(validateResultFile(f, LIBRARY).ok).toBe(true);
-    expect(resultFileName(f)).toMatch(/^2026-11-27-stockfish-1600-vs-attacker-big-2-free-/);
+    expect(resultFileName(f)).toMatch(/^2026-11-27-stockfish-1600-vs-attacker-notes-big-2-free-/);
     const full = build(game({ sides: { ...game().sides, b: { agentId: "stockfish:full", model: "", effort: "" } }, harnesses: { w: HARNESSED_PRESET, b: null } }));
     expect(full.black.engine).toEqual({ id: "stockfish:full", name: "Stockfish 19 lite", elo: null });
     expect(validateResultFile(full, LIBRARY).ok).toBe(true);
@@ -149,7 +149,7 @@ describe("result files", () => {
   });
 
   it("records humans without a model or stats", () => {
-    const f = build(game({ sides: { ...game().sides, w: { agentId: "human", model: "", effort: "" } }, harnesses: { w: null, b: ATTACKER_PRESET }, labels: { w: "Human", b: "x" } }));
+    const f = build(game({ sides: { ...game().sides, w: { agentId: "human", model: "", effort: "" } }, harnesses: { w: null, b: ATTACKER_NOTES_PRESET }, labels: { w: "Human", b: "x" } }));
     expect(f.white).toEqual({ player: "Human", kind: "human" });
     expect(validateResultFile(f, LIBRARY).ok).toBe(true);
   });
