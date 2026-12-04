@@ -27,7 +27,7 @@ const files = Object.entries(raw)
 
 describe("harnesses/ folder", () => {
   it("has the built-in presets", () => {
-    expect(PRESETS.map((p) => p.id)).toEqual(["raw", "harnessed", "facts-as-lists", "attacker-notes", "planner-structured", "planner-structured-check", "calculator"]);
+    expect(PRESETS.map((p) => p.id)).toEqual(["raw", "board-only", "harnessed", "facts-as-lists", "attacker-notes", "planner-structured", "planner-structured-check", "calculator"]);
   });
 
   it("keeps the retired presets by id, out of the menus", () => {

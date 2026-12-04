@@ -38,6 +38,7 @@ function preset(id: string): HarnessConfig {
 }
 
 export const RAW_PRESET = preset("raw");
+export const BOARD_ONLY_PRESET = preset("board-only");
 export const HARNESSED_PRESET = preset("harnessed");
 export const LISTS_PRESET = preset("facts-as-lists");
 export const ATTACKER_NOTES_PRESET = preset("attacker-notes");
@@ -46,7 +47,7 @@ export const PLANNER_STRUCTURED_PRESET = preset("planner-structured");
 export const PLANNER_STRUCTURED_CHECK_PRESET = preset("planner-structured-check");
 
 /** Built-in presets, in menu order. */
-export const PRESETS: HarnessConfig[] = [RAW_PRESET, HARNESSED_PRESET, LISTS_PRESET, ATTACKER_NOTES_PRESET, PLANNER_STRUCTURED_PRESET, PLANNER_STRUCTURED_CHECK_PRESET, CALCULATOR_PRESET];
+export const PRESETS: HarnessConfig[] = [RAW_PRESET, BOARD_ONLY_PRESET, HARNESSED_PRESET, LISTS_PRESET, ATTACKER_NOTES_PRESET, PLANNER_STRUCTURED_PRESET, PLANNER_STRUCTURED_CHECK_PRESET, CALCULATOR_PRESET];
 
 /** Presets taken out of the menus. Results name a preset by id only, so these files keep their prompts on record. */
 export const RETIRED: HarnessConfig[] = load(import.meta.glob<string>("../../harnesses/retired/*.json", { eager: true, query: "?raw", import: "default" }));

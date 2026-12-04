@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "board-only",
+  "name": "Board only",
+  "description": "Harnessed's position (FEN, board, moves so far, legal moves) and its move checking, without its thinking procedure: isolates what the procedure adds.",
+  "systemPrompt": "You are playing chess. Each turn you get the position and the list of legal moves.\nEnd your reply with a final line in exactly this form:\nMOVE: <move in SAN, copied from the legal-move list>",
+  "turnPrompt": "You are playing {{side}}.\n\nFEN: {{fen}}\n\nBoard (uppercase = White, lowercase = Black):\n{{board_ascii}}\n\nMoves so far: {{pgn}}\n\nLegal moves: {{legal_moves}}",
+  "reaskPrompt": "{{problem}} Choose one move from this list and end with \"MOVE: <san>\": {{legal_moves}}",
+  "precheck": true,
+  "maxReasks": 2,
+  "fallback": "random"
+}
